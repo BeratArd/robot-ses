@@ -1,5 +1,5 @@
 {
- "version": 5,
+ "version": 6,
  "talk": [
   {
    "h": "Merhaba",
@@ -724,6 +724,62 @@
      "c": "#B2EBF2"
     }
    ]
+  }
+ ],
+ "songIntro": [
+  "Hadi {ad}, hadi şarkı söyleyelim!",
+  "Hadi {ad}, hep birlikte şarkı söyleyelim!",
+  "Hazır mısın {ad}? Hadi şarkı söyleyelim!",
+  "Hadi {ad}, el çırparak şarkı söyleyelim!"
+ ],
+ "songs": [
+  {
+   "n": "Gökteki Yıldız",
+   "f": "sarki_yildiz",
+   "c": "#FFF59D",
+   "lyr": "Gökte bir minik yıldız\nPırıl pırıl parlıyor\nAyla birlikte güler\nBize tatlı göz kırpar\nGökte bir minik yıldız\nPırıl pırıl parlıyor"
+  },
+  {
+   "n": "Robot Amca",
+   "f": "sarki_robot",
+   "c": "#B3E5FC",
+   "lyr": "Robot amca\nRobot amca\nKalk artık\nKalk artık\nBip bip bip bop bop bop\nBip bip bip bop bop bop\nDing dang dong\nDing dang dong\nRobot amca\nRobot amca\nDans edelim\nDans edelim\nBip bip bip bop bop bop\nBip bip bip bop bop bop\nDing dang dong\nDing dang dong"
+  },
+  {
+   "n": "Çiftlik Şarkısı",
+   "f": "sarki_ciftlik",
+   "c": "#C8E6C9",
+   "lyr": "Çiftliğimiz pek güzel\nİ a i a o\nOrada bir ineği var\nİ a i a o\nBurada mö orada mö\nÇiftliğimiz pek güzel\nİ a i a o\nÇiftliğimiz pek güzel\nİ a i a o\nOrada bir kedisi var\nİ a i a o\nMiyav miyav miyav miyav\nÇiftliğimiz pek güzel\nİ a i a o\nÇiftliğimiz pek güzel\nİ a i a o\nOrada bir köpeği var\nİ a i a o\nBurada hav orada hav\nÇiftliğimiz pek güzel\nİ a i a o"
+  },
+  {
+   "n": "Minik Kuzu",
+   "f": "sarki_kuzu",
+   "c": "#F8BBD0",
+   "lyr": "Minik kuzu koşuyor\nKoşuyor me me der\nYeşil çimende koşuyor\nMe me me me der\nMinik kuzu acıktı\nAcıktı ot yiyor\nHam hum ham hum otları yer\nMe me me me der\nMinik kuzu yoruldu\nYoruldu uyuyor\nAnnesine sarılıyor\nİyi geceler"
+  },
+  {
+   "n": "Kürek Çek",
+   "f": "sarki_kurek",
+   "c": "#B2EBF2",
+   "lyr": "Çek çek küreği\nMavi denizde\nŞap şap şap şap şap şap şıp şıp şıp şıp şıp şıp\nNe güzel bir gün\nBak bak balıklar\nSuda yüzüyor\nBlup blup blup blup blup blup blup blup blup blup blup blup\nBize el sallar"
+  },
+  {
+   "n": "Ninni",
+   "f": "sarki_ninni",
+   "c": "#D1C4E9",
+   "lyr": "Nini ni\nNini ni\nYattacığın sıcakcık\nYastığın yumuşacık\nKapa gözünü artık\nAy dede gülüyor\nYıldızlar parlıyor\nNini nini nini\nGüzel rüyalar gör"
+  },
+  {
+   "n": "Diş Fırçalama",
+   "f": "sarki_dis",
+   "c": "#E0F7FA",
+   "lyr": "Fırça fırça dişlerim\nPırıl pırıl olsunlar\nYukarıdan aşağı\nSağa sola fırç fırç fırç\nŞır şır şır çalkalarım\nBembeyaz oldu dişler"
+  },
+  {
+   "n": "Robot Dansı",
+   "f": "sarki_dans",
+   "c": "#FFCCBC",
+   "lyr": "Başımı sallarım\nSalla salla salla\nRobot gibi dans et\nBip bop bip bop bip bop\nEllerim şap şap şap\nÇırpa çırpa çırpa\nRobot gibi dans et\nBip bop bip bop bip bop\nAyaklarım tap tap\nTepin tepin tepin\nRobot gibi dans et\nBip bop bip bop bip bop\nDönerim dönerim\nFır fır fır fır fır fır\nRobot gibi dans et\nBip bop bip bop bip bop"
   }
  ]
 }

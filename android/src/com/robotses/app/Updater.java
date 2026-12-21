@@ -121,7 +121,35 @@ public final class Updater {
                 }
             }
         }
+        JSONArray sg = o.optJSONArray("songs");
+        if (sg != null) {
+            if (sg.length() > 60) throw new Exception("içerik çok büyük");
+            for (int i = 0; i < sg.length(); i++) {
+                JSONObject x = sg.getJSONObject(i);
+                str(x.getString("n"), 40);
+                str(x.optString("lyr", ""), 4000);
+                if (!x.getString("f").matches("[a-z0-9_]{1,30}")) throw new Exception("geçersiz şarkı adı");
+                if (!x.optString("c", "#FFFFFF").matches("#[0-9A-Fa-f]{6}")) throw new Exception("geçersiz renk");
+            }
+        }
+        JSONArray si = o.optJSONArray("songIntro");
+        if (si != null) {
+            if (si.length() > 30) throw new Exception("içerik çok büyük");
+            for (int i = 0; i < si.length(); i++) str(si.getString(i), 200);
+        }
         return ver;
+    }
+
+    /** Depodaki songs/AD.ogg dosyasını indirir ve OGG olduğunu denetler. */
+    public static void fetchSong(final String name, final Result<byte[]> r) {
+        new Thread(new Runnable() { @Override public void run() {
+            try {
+                if (!name.matches("[a-z0-9_]{1,30}")) throw new Exception("geçersiz şarkı adı");
+                byte[] b = get(BASE + "songs/" + name + ".ogg", 4 * 1024 * 1024, null);
+                if (b.length < 64 || b[0] != 'O' || b[1] != 'g' || b[2] != 'g' || b[3] != 'S') throw new Exception("şarkı dosyası bozuk");
+                post(r, b, null);
+            } catch (Throwable t) { post(r, null, msg(t)); }
+        } }).start();
     }
 
     /** Depodaki sounds/AD.wav dosyasını indirir ve WAV olduğunu denetler. */

@@ -50,3 +50,21 @@ Android ayrıca yeni APK'nın aynı anahtarla imzalandığını denetler; başka
 | saat_g.wav | [clock_tick_close.wav](http://www.freesound.org/people/life_interconnected/sounds/62849/) | life_interconnected |
 | tavuk_g.wav | [Polish hen cackling.wav](http://www.freesound.org/people/eksaa/sounds/232495/) | eksaa |
 | ucak_g.wav | [VHCL_S_Airplane_Prop_001.wav](http://www.freesound.org/people/conleec/sounds/193767/) | conleec |
+
+## Şarkılar
+
+`songs/*.ogg` dosyaları `tools/sarkilar.py` ile üretilir (eSpeak NG + WORLD vokoderi + basit eşlik).
+Bütün Türkçe sözler bu proje için yazılmıştır. Ezgiler:
+
+| Şarkı | Ezgi |
+|---|---|
+| Gökteki Yıldız | "Ah! vous dirai-je, maman" (18. yy halk ezgisi, kamu malı) |
+| Robot Amca | "Frère Jacques" (geleneksel, kamu malı) |
+| Çiftlik Şarkısı | "Old MacDonald Had a Farm" (geleneksel, kamu malı) + ESC-50 CC0 hayvan sesleri |
+| Minik Kuzu | "Mary Had a Little Lamb" (19. yy, kamu malı) |
+| Kürek Çek | "Row, Row, Row Your Boat" (1852, kamu malı) |
+| Ninni | Brahms, Wiegenlied op. 49/4 (1868, kamu malı) |
+| Diş Fırçalama | Bu proje için yazıldı |
+| Robot Dansı | Bu proje için yazıldı |
+
+Yeniden üretmek için: `python3 tools/sarkilar.py ÇIKIŞ` ve ardından `oggenc -q 3`.

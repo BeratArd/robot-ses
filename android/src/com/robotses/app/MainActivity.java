@@ -113,6 +113,25 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
     final ArrayList<String[][]> sndItems = new ArrayList<String[][]>();
     final HashMap<String, RobotFx.Pcm> sndCache = new HashMap<String, RobotFx.Pcm>();
     final ArrayList<Runnable> chain = new ArrayList<Runnable>();
+
+    /* şarkılar: her öğe {ad, dosya, renk, sözler} */
+    final ArrayList<String[]> songs = new ArrayList<String[]>();
+    final ArrayList<String> songIntro = new ArrayList<String>();
+    LinearLayout songBox;
+    TextView songNow, songLyr;
+    Button songStop;
+    android.media.MediaPlayer mp;
+    int songIdx = -1;
+    boolean songIntroOn = true, songNext = false;
+    final Runnable mouth = new Runnable() {
+        float ph = 0;
+        @Override public void run() {
+            if (mp == null) return;
+            ph += 0.9f + rnd.nextFloat() * 0.8f;
+            face.setLevel(0.25f + 0.55f * Math.abs((float) Math.sin(ph)));
+            face.postDelayed(this, 90);
+        }
+    };
     final Random rnd = new Random();
     String[] quizItem;
     boolean sayName = true, btLead = true, keepScreen = true, autoNext = false;
@@ -162,6 +181,7 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
     }
 
     @Override protected void onDestroy() {
+        stopSong();
         if (speaker != null) speaker.shutdown();
         super.onDestroy();
     }
@@ -302,6 +322,9 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
         storyBox.addView(stTip, lp(-1, -2, 10));
         card.addView(storyBox, lp(-1, -2, 8));
 
+        songBox = col();
+        card.addView(songBox, lp(-1, -2, 8));
+
         soundBox = col();
         card.addView(soundBox, lp(-1, -2, 8));
 
@@ -334,10 +357,10 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
 
         /* olaylar */
         speakBtn.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { speakInput(); } });
-        stop.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { storyOn = false; chain.clear(); speaker.stop(); renderPlayer(); } });
+        stop.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { storyOn = false; chain.clear(); speaker.stop(); stopSong(); renderPlayer(); } });
         add.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
             String t = input.getText().toString().trim();
-            if (t.length() > 0) { boards.get(board).add(t); input.setText(""); tab = 3; save(); renderTabs(); renderPads(); toast("Düğme eklendi: " + t); }
+            if (t.length() > 0) { boards.get(board).add(t); input.setText(""); tab = 4; save(); renderTabs(); renderPads(); toast("Düğme eklendi: " + t); }
             else editDialog("Yeni düğme", "", -1);
         } });
         input.setOnEditorActionListener(new TextView.OnEditorActionListener() {
@@ -508,7 +531,7 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
         box.addView(sb, lp(-1, px(44), 0));
     }
 
-    void renderAll() { renderMode(); renderFx(); renderTabs(); renderTalk(); renderStories(); renderPlayer(); renderSounds(); renderBoards(); renderPads(); renderHistory(); }
+    void renderAll() { renderMode(); renderFx(); renderTabs(); renderTalk(); renderStories(); renderPlayer(); renderSongs(); renderSounds(); renderBoards(); renderPads(); renderHistory(); }
 
     void renderMode() {
         modeRow.removeAllViews();
@@ -544,7 +567,7 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
         }
     }
 
-    static final String[] TABS = {"Sohbet", "Hikaye", "Sesler", "Benim"};
+    static final String[] TABS = {"Sohbet", "Hikaye", "Şarkı", "Sesler", "Benim"};
 
     void renderTabs() {
         tabRow.removeAllViews();
@@ -554,15 +577,17 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
             Button b = button(TABS[i], on ? KEY : LINE, INK);
             b.setBackground(ripple(on ? KEY : LINE, 14, 0, 0));
             b.setTypeface(Typeface.DEFAULT_BOLD);
-            b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
-            b.setPadding(px(4), 0, px(4), 0);
+            b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+            b.setPadding(px(2), 0, px(2), 0);
+            b.setSingleLine(true);
             b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { tab = k; save(); renderTabs(); } });
             tabRow.addView(b, new LinearLayout.LayoutParams(0, px(46), 1));
         }
         talkBox.setVisibility(tab == 0 ? View.VISIBLE : View.GONE);
         storyBox.setVisibility(tab == 1 ? View.VISIBLE : View.GONE);
-        soundBox.setVisibility(tab == 2 ? View.VISIBLE : View.GONE);
-        mineBox.setVisibility(tab == 3 ? View.VISIBLE : View.GONE);
+        songBox.setVisibility(tab == 2 ? View.VISIBLE : View.GONE);
+        soundBox.setVisibility(tab == 3 ? View.VISIBLE : View.GONE);
+        mineBox.setVisibility(tab == 4 ? View.VISIBLE : View.GONE);
     }
 
     String fill(String t) { return t.replace("{ad}", childName.length() > 0 ? childName : "dostum"); }
@@ -767,6 +792,7 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
 
     void speakLine() {
         if (story < 0) return;
+        stopSong();
         String[] ls = stLines.get(story);
         renderPlayer();
         said.setText(stTitles.get(story));
@@ -841,7 +867,7 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
 
     boolean parseContent(String js) {
         talkHeads.clear(); talkItems.clear(); talkVoice.clear(); stTitles.clear(); stDescs.clear(); stLines.clear();
-        sndHeads.clear(); sndQuiz.clear(); sndItems.clear();
+        sndHeads.clear(); sndQuiz.clear(); sndItems.clear(); songs.clear(); songIntro.clear();
         if (js == null) return false;
         try {
             JSONObject o = new JSONObject(js);
@@ -879,11 +905,176 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
                 sndQuiz.add(g.optBoolean("quiz", false));
                 sndItems.add(a);
             }
+            JSONArray sg = o.optJSONArray("songs");
+            if (sg != null) for (int i = 0; i < sg.length(); i++) {
+                JSONObject x = sg.getJSONObject(i);
+                songs.add(new String[]{x.getString("n"), x.getString("f"), x.optString("c", "#FFFFFF"), x.optString("lyr", "")});
+            }
+            JSONArray si = o.optJSONArray("songIntro");
+            if (si != null) for (int i = 0; i < si.length(); i++) songIntro.add(si.getString(i));
             return true;
         } catch (Exception e) {
             talkHeads.clear(); talkItems.clear(); stTitles.clear(); stDescs.clear(); stLines.clear();
             return false;
         }
+    }
+
+    /* ================= şarkılar ================= */
+
+    void renderSongs() {
+        songBox.removeAllViews();
+        LinearLayout top = row();
+        songNow = text(songIdx >= 0 && mp != null ? "♪ " + songs.get(songIdx)[0] : "Bir şarkı seç, robot söylesin!", 17, INK, true);
+        top.addView(songNow, new LinearLayout.LayoutParams(0, -2, 1));
+        songStop = button("Dur", RED, Color.WHITE);
+        songStop.setTypeface(Typeface.DEFAULT_BOLD);
+        songStop.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { chain.clear(); speaker.stop(); stopSong(); renderSongs(); } });
+        top.addView(songStop, new LinearLayout.LayoutParams(px(90), px(48)));
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        songBox.addView(top, lp(-1, -2, 4));
+        boolean on = mp != null || (songIdx >= 0 && !chain.isEmpty());
+        songStop.setEnabled(on);
+        songStop.setAlpha(on ? 1f : 0.4f);
+
+        CheckBox in = check(fill("Önce “Hadi {ad}, şarkı söyleyelim!” desin"), songIntroOn);
+        in.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override public void onCheckedChanged(CompoundButton b, boolean c) { songIntroOn = c; save(); }
+        });
+        songBox.addView(in, lp(-1, px(46), 4));
+        CheckBox nx = check("Şarkı bitince sıradakini söylesin", songNext);
+        nx.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override public void onCheckedChanged(CompoundButton b, boolean c) { songNext = c; save(); }
+        });
+        songBox.addView(nx, lp(-1, px(46), 0));
+
+        ArrayList<String> names = new ArrayList<String>();
+        int[] colors = new int[songs.size()];
+        for (int i = 0; i < songs.size(); i++) {
+            names.add("♪ " + songs.get(i)[0]);
+            try { colors[i] = Color.parseColor(songs.get(i)[2]); } catch (Exception e) { colors[i] = KEY; }
+        }
+        LinearLayout gb = col();
+        songBox.addView(gb, lp(-1, -2, 10));
+        grid(gb, names, colors, new PadAction() {
+            public void tap(int i) { startSong(i, songIntroOn); }
+            public void hold(int i) { startSong(i, false); }
+        });
+        if (songs.isEmpty()) songBox.addView(text("Şarkılar yükleniyor…", 15, SOFT, false), lp(-1, -2, 10));
+
+        songLyr = text(songIdx >= 0 && songIdx < songs.size() ? songs.get(songIdx)[3] : "", 18, INK, false);
+        songLyr.setLineSpacing(0, 1.25f);
+        songLyr.setBackground(round(LINE, 16, 0, 0));
+        songLyr.setPadding(px(14), px(12), px(14), px(12));
+        songLyr.setVisibility(songLyr.getText().length() > 0 ? View.VISIBLE : View.GONE);
+        songBox.addView(songLyr, lp(-1, -2, 12));
+        TextView tip = text("Dokununca robot önce seni çağırır, sonra şarkıyı söyler. Uzun basınca hemen başlar. Ezgiler halk ezgisi ya da bu uygulama için yazıldı; sözler bu uygulamaya özel.", 14, SOFT, false);
+        songBox.addView(tip, lp(-1, -2, 12));
+    }
+
+    void startSong(final int i, boolean intro) {
+        if (i < 0 || i >= songs.size()) return;
+        storyOn = false; renderPlayer();
+        stopSong();
+        speaker.stop();
+        chain.clear();
+        songIdx = i;
+        final String[] sg = songs.get(i);
+        if (intro) {
+            String hi = songIntro.isEmpty() ? "Hadi {ad}, hadi şarkı söyleyelim!" : songIntro.get(rnd.nextInt(songIntro.size()));
+            chain.add(new Runnable() { @Override public void run() { if (songIdx == i) playSong(i); } });
+            speakPlain(fill(hi) + " " + sg[0] + " şarkısı geliyor!");
+        } else playSong(i);
+        renderSongs();
+    }
+
+    /** Şarkı dosyası: önce indirilmiş olan, sonra uygulamanın içindeki. */
+    File songFile(String f) {
+        if (!f.matches("[a-z0-9_]{1,30}")) return null;
+        File df = new File(new File(getFilesDir(), "songs"), f + ".ogg");
+        return df.exists() ? df : null;
+    }
+
+    boolean songInAssets(String f) {
+        try { getAssets().openFd("songs/" + f + ".ogg").close(); return true; } catch (Exception e) { return false; }
+    }
+
+    boolean saveSong(String f, byte[] b) {
+        try {
+            File dir = new File(getFilesDir(), "songs");
+            dir.mkdirs();
+            File tmp = new File(dir, f + ".tmp");
+            FileOutputStream os = new FileOutputStream(tmp);
+            try { os.write(b); } finally { os.close(); }
+            return tmp.renameTo(new File(dir, f + ".ogg"));
+        } catch (Exception e) { return false; }
+    }
+
+    void prefetchSongs(final int i) {
+        if (i >= songs.size()) return;
+        final String f = songs.get(i)[1];
+        if (songFile(f) != null || songInAssets(f)) { prefetchSongs(i + 1); return; }
+        Updater.fetchSong(f, new Updater.Result<byte[]>() {
+            public void ok(byte[] b) { saveSong(f, b); prefetchSongs(i + 1); }
+            public void fail(String m) { prefetchSongs(i + 1); }
+        });
+    }
+
+    void playSong(final int i) {
+        final String[] sg = songs.get(i);
+        stopSong();
+        songIdx = i;
+        File df = songFile(sg[1]);
+        if (df == null && !songInAssets(sg[1])) {
+            said.setText("“" + sg[0] + "” indiriliyor…");
+            said.setTextColor(INK);
+            Updater.fetchSong(sg[1], new Updater.Result<byte[]>() {
+                public void ok(byte[] b) { if (songIdx == i && saveSong(sg[1], b)) playSong(i); }
+                public void fail(String m) { if (songIdx == i) { said.setText("Şarkı indirilemedi: " + m); said.setTextColor(RED); } }
+            });
+            return;
+        }
+        android.media.MediaPlayer p = new android.media.MediaPlayer();
+        try {
+            if (df != null) p.setDataSource(df.getAbsolutePath());
+            else {
+                android.content.res.AssetFileDescriptor fd = getAssets().openFd("songs/" + sg[1] + ".ogg");
+                try { p.setDataSource(fd.getFileDescriptor(), fd.getStartOffset(), fd.getLength()); } finally { fd.close(); }
+            }
+            p.setAudioStreamType(AudioManager.STREAM_MUSIC);
+            p.prepare();
+        } catch (Exception e) {
+            p.release();
+            if (df != null) df.delete();
+            said.setText("Şarkı açılamadı.");
+            said.setTextColor(RED);
+            return;
+        }
+        p.setOnCompletionListener(new android.media.MediaPlayer.OnCompletionListener() {
+            @Override public void onCompletion(android.media.MediaPlayer m) {
+                stopSong();
+                if (songNext && i + 1 < songs.size()) {
+                    face.postDelayed(new Runnable() { @Override public void run() { if (mp == null && songIdx == i) startSong(i + 1, false); } }, 1500);
+                }
+            }
+        });
+        mp = p;
+        said.setText("♪ " + sg[0] + " ♪");
+        said.setTextColor(INK);
+        face.setTalking(true);
+        p.start();
+        face.post(mouth);
+        renderSongs();
+    }
+
+    void stopSong() {
+        if (mp == null) return;
+        android.media.MediaPlayer p = mp;
+        mp = null;
+        face.removeCallbacks(mouth);
+        try { p.stop(); } catch (Exception ignored) {}
+        p.release();
+        face.setTalking(false);
+        if (songBox != null) renderSongs();
     }
 
     /* ================= sesler ================= */
@@ -976,6 +1167,7 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
 
     void playAnimal(final String[] it, final String after) {
         storyOn = false; renderPlayer();
+        stopSong();
         chain.clear();
         final RobotFx.Pcm p = sound(it[1]);
         said.setText(it[0]);
@@ -1011,6 +1203,7 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
         quizAnswer.setEnabled(true);
         quizAnswer.setAlpha(1f);
         storyOn = false; renderPlayer();
+        stopSong();
         chain.clear();
         final String[] it = pick;
         chain.add(new Runnable() { @Override public void run() { playAnimal(it, null); said.setText("Bu hangi hayvan?"); } });
@@ -1065,8 +1258,8 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
                         try { os.write(js.getBytes("UTF-8")); } finally { os.close(); }
                         if (!storyOn && parseContent(js)) {
                             story = -1; idx = 0; fin = false;
-                            renderTalk(); renderStories(); renderPlayer(); renderSounds();
-                            prefetchSounds(0, 0);
+                            renderTalk(); renderStories(); renderPlayer(); renderSongs(); renderSounds();
+                            prefetchSounds(0, 0); prefetchSongs(0);
                             toast("Yeni sohbet cümleleri ve hikayeler geldi.");
                         }
                     }
@@ -1337,6 +1530,7 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
         int st = speaker.state();
         if (st == RobotSpeaker.ST_LOADING) { toast("Ses motoru hâlâ açılıyor, bir saniye…"); }
         if (storyOn) { storyOn = false; renderPlayer(); }
+        stopSong();
         chain.clear();
         lead();
         speaker.speak(t, eff(true));
@@ -1552,7 +1746,10 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
             S.echo = o.optBoolean("echo", S.echo);
             mode = Math.max(0, Math.min(3, o.optInt("mode", 0)));
             cols = Math.max(2, Math.min(5, o.optInt("cols", 3)));
-            tab = Math.max(0, Math.min(3, o.optInt("tab4", 0)));
+            if (o.has("tab5")) tab = Math.max(0, Math.min(4, o.optInt("tab5", 0)));
+            else { int t4 = Math.max(0, Math.min(3, o.optInt("tab4", 0))); tab = t4 >= 2 ? t4 + 1 : t4; }
+            songIntroOn = o.optBoolean("songIntro", songIntroOn);
+            songNext = o.optBoolean("songNext", songNext);
             sayName = o.optBoolean("sayName", sayName);
             btLead = o.optBoolean("btLead", btLead);
             keepScreen = o.optBoolean("keepScreen", keepScreen);
@@ -1587,7 +1784,7 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
             o.put("voice", S.voice); o.put("rate", S.rate); o.put("pitch", S.pitch);
             o.put("amount", S.amount); o.put("tone", S.tone); o.put("fx", S.fx);
             o.put("beep", S.beep); o.put("echo", S.echo);
-            o.put("mode", mode); o.put("cols", cols); o.put("tab4", tab); o.put("sayName", sayName); o.put("btLead", btLead); o.put("keepScreen", keepScreen); o.put("autoNext", autoNext); o.put("incePitch", incePitch); o.put("name", childName);
+            o.put("mode", mode); o.put("cols", cols); o.put("tab5", tab); o.put("songIntro", songIntroOn); o.put("songNext", songNext); o.put("sayName", sayName); o.put("btLead", btLead); o.put("keepScreen", keepScreen); o.put("autoNext", autoNext); o.put("incePitch", incePitch); o.put("name", childName);
             prefs.edit().putString("state", o.toString()).apply();
         } catch (Exception ignored) {}
     }
