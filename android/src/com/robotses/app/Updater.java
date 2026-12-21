@@ -16,15 +16,17 @@ import java.security.MessageDigest;
 
 /**
  * Güncellemeler GitHub deposundan gelir:
- *  - content.json : sohbet cümleleri ve hikayeler (APK kurmadan güncellenir)
- *  - update.json  : en yeni APK sürümü, adresi ve SHA-256 özeti
- * Yalnızca aşağıdaki HTTPS adreslerinden indirilir.
+ *  - pokapu.json      : Pokapu'nun düğmeleri ve cümleleri (APK kurmadan güncellenir)
+ *  - pokapu/AD.ogg    : Pokapu'nun ses dosyaları
+ *  - update.json      : en yeni APK sürümü, adresi ve SHA-256 özeti
+ * Yalnızca aşağıdaki HTTPS adreslerinden indirilir; yönlendirmeler izlenmez.
  */
 public final class Updater {
 
     public static final String BASE = "https://raw.githubusercontent.com/BeratArd/robot-ses/main/";
     static final String ALLOWED_PREFIX = "https://raw.githubusercontent.com/BeratArd/robot-ses/";
-    static final int MAX_JSON = 512 * 1024, MAX_APK = 30 * 1024 * 1024;
+    static final int MAX_JSON = 512 * 1024, MAX_APK = 30 * 1024 * 1024, MAX_CLIP = 3 * 1024 * 1024;
+    static final String NAME_RE = "[a-z0-9_]{1,40}";
 
     public interface Result<T> { void ok(T value); void fail(String message); }
 
@@ -38,10 +40,22 @@ public final class Updater {
     public static void fetchContent(final Result<String> r) {
         new Thread(new Runnable() { @Override public void run() {
             try {
-                byte[] b = get(BASE + "content.json?t=" + System.currentTimeMillis(), MAX_JSON, null);
+                byte[] b = get(BASE + "pokapu.json?t=" + System.currentTimeMillis(), MAX_JSON, null);
                 final String js = new String(b, "UTF-8");
-                validateContent(js);
+                validate(js);
                 post(r, js, null);
+            } catch (Throwable t) { post(r, null, msg(t)); }
+        } }).start();
+    }
+
+    /** Depodaki pokapu/AD.ogg dosyasını indirir ve OGG olduğunu denetler. */
+    public static void fetchClip(final String name, final Result<byte[]> r) {
+        new Thread(new Runnable() { @Override public void run() {
+            try {
+                if (!name.matches(NAME_RE)) throw new Exception("geçersiz ses adı");
+                byte[] b = get(BASE + "pokapu/" + name + ".ogg", MAX_CLIP, null);
+                if (b.length < 64 || b[0] != 'O' || b[1] != 'g' || b[2] != 'g' || b[3] != 'S') throw new Exception("ses dosyası bozuk");
+                post(r, b, null);
             } catch (Throwable t) { post(r, null, msg(t)); }
         } }).start();
     }
@@ -82,87 +96,53 @@ public final class Updater {
         } }).start();
     }
 
-    /** İçeriğin biçimini ve boyutlarını denetler. */
-    public static int validateContent(String js) throws Exception {
+    /** İçeriğin biçimini ve boyutlarını denetler; sürüm numarasını döndürür. */
+    public static int validate(String js) throws Exception {
         JSONObject o = new JSONObject(js);
         int ver = o.getInt("version");
-        JSONArray t = o.getJSONArray("talk");
-        JSONArray s = o.getJSONArray("stories");
-        if (t.length() > 60 || s.length() > 200) throw new Exception("içerik çok büyük");
-        for (int i = 0; i < t.length(); i++) {
-            JSONObject g = t.getJSONObject(i);
-            str(g.getString("h"), 60);
-            JSONArray it = g.getJSONArray("items");
-            if (it.length() > 150) throw new Exception("içerik çok büyük");
-            for (int j = 0; j < it.length(); j++) str(it.getString(j), 400);
+        JSONArray secs = o.getJSONArray("sections");
+        if (secs.length() > 30) throw new Exception("içerik çok büyük");
+        for (int i = 0; i < secs.length(); i++) {
+            JSONObject s = secs.getJSONObject(i);
+            str(s.getString("h"), 40);
+            color(s);
+            items(s.getJSONArray("items"), true);
         }
-        for (int i = 0; i < s.length(); i++) {
-            JSONObject x = s.getJSONObject(i);
-            str(x.getString("t"), 80);
-            str(x.optString("d", ""), 120);
-            JSONArray l = x.getJSONArray("s");
-            if (l.length() == 0 || l.length() > 300) throw new Exception("hikaye boyutu geçersiz");
-            for (int j = 0; j < l.length(); j++) str(l.getString(j), 600);
-        }
-        JSONArray snd = o.optJSONArray("sounds");
-        if (snd != null) {
-            if (snd.length() > 20) throw new Exception("içerik çok büyük");
-            for (int i = 0; i < snd.length(); i++) {
-                JSONObject g = snd.getJSONObject(i);
-                str(g.getString("h"), 60);
-                JSONArray it = g.getJSONArray("items");
-                if (it.length() > 100) throw new Exception("içerik çok büyük");
-                for (int j = 0; j < it.length(); j++) {
-                    JSONObject x = it.getJSONObject(j);
-                    str(x.getString("n"), 30);
-                    str(x.getString("say"), 200);
-                    if (!x.getString("f").matches("[a-z0-9_]{1,30}")) throw new Exception("geçersiz ses adı");
-                    if (!x.optString("c", "#FFFFFF").matches("#[0-9A-Fa-f]{6}")) throw new Exception("geçersiz renk");
-                }
-            }
-        }
-        JSONArray sg = o.optJSONArray("songs");
-        if (sg != null) {
-            if (sg.length() > 60) throw new Exception("içerik çok büyük");
-            for (int i = 0; i < sg.length(); i++) {
-                JSONObject x = sg.getJSONObject(i);
-                str(x.getString("n"), 40);
-                str(x.optString("lyr", ""), 4000);
-                if (!x.getString("f").matches("[a-z0-9_]{1,30}")) throw new Exception("geçersiz şarkı adı");
-                if (!x.optString("c", "#FFFFFF").matches("#[0-9A-Fa-f]{6}")) throw new Exception("geçersiz renk");
-            }
-        }
-        JSONArray si = o.optJSONArray("songIntro");
-        if (si != null) {
-            if (si.length() > 30) throw new Exception("içerik çok büyük");
-            for (int i = 0; i < si.length(); i++) str(si.getString(i), 200);
+        JSONObject dock = o.optJSONObject("dock");
+        if (dock != null) {
+            str(dock.optString("h", ""), 40);
+            color(dock);
+            JSONArray it = dock.getJSONArray("items");
+            if (it.length() > 12) throw new Exception("çok fazla tepki düğmesi");
+            items(it, false);
         }
         return ver;
     }
 
-    /** Depodaki songs/AD.ogg dosyasını indirir ve OGG olduğunu denetler. */
-    public static void fetchSong(final String name, final Result<byte[]> r) {
-        new Thread(new Runnable() { @Override public void run() {
-            try {
-                if (!name.matches("[a-z0-9_]{1,30}")) throw new Exception("geçersiz şarkı adı");
-                byte[] b = get(BASE + "songs/" + name + ".ogg", 4 * 1024 * 1024, null);
-                if (b.length < 64 || b[0] != 'O' || b[1] != 'g' || b[2] != 'g' || b[3] != 'S') throw new Exception("şarkı dosyası bozuk");
-                post(r, b, null);
-            } catch (Throwable t) { post(r, null, msg(t)); }
-        } }).start();
+    private static void items(JSONArray it, boolean allowThen) throws Exception {
+        if (it.length() == 0 || it.length() > 60) throw new Exception("düğme sayısı geçersiz");
+        for (int j = 0; j < it.length(); j++) {
+            JSONObject x = it.getJSONObject(j);
+            str(x.getString("n"), 40);
+            str(x.optString("t", ""), 1200);
+            str(x.optString("ask", ""), 60);
+            if (!x.getString("f").matches(NAME_RE)) throw new Exception("geçersiz ses adı");
+            JSONArray th = x.optJSONArray("then");
+            if (th != null) {
+                if (!allowThen || th.length() > 6) throw new Exception("geçersiz cevap düğmeleri");
+                for (int k = 0; k < th.length(); k++) {
+                    JSONObject y = th.getJSONObject(k);
+                    str(y.getString("n"), 40);
+                    str(y.optString("t", ""), 1200);
+                    if (y.has("then")) throw new Exception("iç içe cevap olamaz");
+                    if (!y.getString("f").matches(NAME_RE)) throw new Exception("geçersiz ses adı");
+                }
+            }
+        }
     }
 
-    /** Depodaki sounds/AD.wav dosyasını indirir ve WAV olduğunu denetler. */
-    public static void fetchSound(final String name, final Result<byte[]> r) {
-        new Thread(new Runnable() { @Override public void run() {
-            try {
-                if (!name.matches("[a-z0-9_]{1,30}")) throw new Exception("geçersiz ses adı");
-                byte[] b = get(BASE + "sounds/" + name + ".wav", 2 * 1024 * 1024, null);
-                if (b.length < 44 || b[0] != 'R' || b[1] != 'I' || b[2] != 'F' || b[3] != 'F'
-                        || b[8] != 'W' || b[9] != 'A' || b[10] != 'V' || b[11] != 'E') throw new Exception("ses dosyası bozuk");
-                post(r, b, null);
-            } catch (Throwable t) { post(r, null, msg(t)); }
-        } }).start();
+    private static void color(JSONObject s) throws Exception {
+        if (!s.optString("c", "#FFFFFF").matches("#[0-9A-Fa-f]{6}")) throw new Exception("geçersiz renk");
     }
 
     private static void str(String v, int max) throws Exception {

@@ -1,0 +1,195 @@
+{
+ "version": 1,
+ "sections": [
+  {
+   "h": "Tanışma",
+   "c": "#FFD95A",
+   "items": [
+    {
+     "n": "👋 Pokapu kendini tanıtsın",
+     "f": "pk_tanitim",
+     "t": "Poka poka puuu! Merhaba Yusuf! Benim adım Pokapu! Ben bir robotum. Hem de çok tatlı, çok neşeli bir robotum! … Puku puku puku! Tanıştığımıza çok sevindim Yusuf! Poka poka puuu!"
+    }
+   ]
+  },
+  {
+   "h": "Selamlaşma",
+   "c": "#FFB4A2",
+   "items": [
+    {
+     "n": "☀️ Günaydın",
+     "f": "pk_gunaydin",
+     "t": "Günaydın Yusuf! Benim hâlâ uykum var… Biraz daha uyuyalım mı?",
+     "ask": "Yusuf ne dedi?",
+     "then": [
+      {
+       "n": "👍 Evet dedi",
+       "f": "pk_gunaydin_evet",
+       "t": "Puku puku puku! Tamam, azıcık daha… Hırr, hırr…"
+      },
+      {
+       "n": "👎 Hayır dedi",
+       "f": "pk_gunaydin_hayir",
+       "t": "Haklısın Yusuf, uyanmak daha eğlenceli! Poka poka puuu! Hadi kalkalım, bugün çok güzel bir gün olacak!"
+      }
+     ]
+    },
+    {
+     "n": "🏠 Hoş geldin",
+     "f": "pk_hosgeldin",
+     "t": "Hoş geldin Yusuf! Poka poka puuu! Seni çok özledim!"
+    },
+    {
+     "n": "🙂 Nasılsın?",
+     "f": "pk_nasilsin",
+     "t": "Yusuf, bugün kendini nasıl hissediyorsun?"
+    }
+   ]
+  },
+  {
+   "h": "Okul sohbeti",
+   "c": "#A0E7E5",
+   "seq": true,
+   "items": [
+    {
+     "n": "Okulda neler yaptın?",
+     "f": "pk_okul01",
+     "t": "Bugün okulda neler yaptın? Çok merak ediyorum, bana anlatır mısın?"
+    },
+    {
+     "n": "Başka ne yaptın?",
+     "f": "pk_okul02",
+     "t": "Başka ne yaptın?"
+    },
+    {
+     "n": "En çok ne hoşuna gitti?",
+     "f": "pk_okul03",
+     "t": "Bugün en çok ne yapmak hoşuna gitti?"
+    },
+    {
+     "n": "Kiminle oynadın?",
+     "f": "pk_okul04",
+     "t": "Bugün kiminle oynadın?"
+    },
+    {
+     "n": "Okulda ne yedin?",
+     "f": "pk_okul05",
+     "t": "Okulda ne yedin? Yemek güzel miydi?"
+    },
+    {
+     "n": "Resim yaptın mı?",
+     "f": "pk_okul06",
+     "t": "Bugün resim yaptın mı? Ne çizdin?"
+    },
+    {
+     "n": "Şarkı söylediniz mi?",
+     "f": "pk_okul07",
+     "t": "Bugün şarkı söylediniz mi? Bana da söyler misin?"
+    },
+    {
+     "n": "Öğretmenin ne anlattı?",
+     "f": "pk_okul08",
+     "t": "Öğretmenin bugün neler anlattı?"
+    },
+    {
+     "n": "Seni ne güldürdü?",
+     "f": "pk_okul09",
+     "t": "Bugün seni güldüren bir şey oldu mu?"
+    },
+    {
+     "n": "Seni üzen oldu mu?",
+     "f": "pk_okul10",
+     "t": "Bugün seni üzen bir şey oldu mu?"
+    },
+    {
+     "n": "Yarın ne yapmak istersin?",
+     "f": "pk_okul11",
+     "t": "Yarın okulda ne yapmak istersin?"
+    }
+   ]
+  },
+  {
+   "h": "Üzüldüyse",
+   "c": "#C3B8F5",
+   "items": [
+    {
+     "n": "🤗 Robot sarılması",
+     "f": "pk_uzgun1",
+     "t": "Ah, buna üzüldün demek. Sana kocaman bir robot sarılması gönderiyorum!"
+    },
+    {
+     "n": "❤️ Hep yanındayız",
+     "f": "pk_uzgun2",
+     "t": "Üzülmek normal. Annen, baban ve ben seni çok seviyoruz ve hep senin yanındayız."
+    },
+    {
+     "n": "💬 Anneye babaya anlatalım",
+     "f": "pk_uzgun3",
+     "t": "Bunu annene ya da babana da anlatalım mı? Onlar sana yardım eder."
+    },
+    {
+     "n": "🌈 Daha iyi misin?",
+     "f": "pk_uzgun4",
+     "t": "Şimdi nasılsın? Biraz daha iyi misin?"
+    }
+   ]
+  },
+  {
+   "h": "Bitiş",
+   "c": "#B5EAD7",
+   "items": [
+    {
+     "n": "🙏 Teşekkür ederim",
+     "f": "pk_bitis1",
+     "t": "Bana anlattığın için çok teşekkür ederim Yusuf! Seni dinlemeyi çok seviyorum."
+    },
+    {
+     "n": "🌟 Ne güzel bir gün!",
+     "f": "pk_bitis2",
+     "t": "Ne güzel bir gün geçirmişsin!"
+    }
+   ]
+  }
+ ],
+ "dock": {
+  "h": "Tepkiler",
+  "c": "#FFE8A3",
+  "items": [
+   {
+    "n": "😮 Sonra ne oldu?",
+    "f": "pk_tepki1",
+    "t": "Vay canına! Sonra ne oldu?"
+   },
+   {
+    "n": "🤩 Çok ilginç!",
+    "f": "pk_tepki2",
+    "t": "Gerçekten mi? Çok ilginç!"
+   },
+   {
+    "n": "😂 Puku puku!",
+    "f": "pk_tepki3",
+    "t": "Puku puku puku! Çok komikmiş!"
+   },
+   {
+    "n": "🎉 Harika!",
+    "f": "pk_tepki4",
+    "t": "Poka poka puuu! Harika!"
+   },
+   {
+    "n": "👂 Biraz daha anlat",
+    "f": "pk_tepki5",
+    "t": "Ne güzel! Biraz daha anlat!"
+   },
+   {
+    "n": "🤔 Hımm, anlıyorum",
+    "f": "pk_tepki6",
+    "t": "Hımm, anlıyorum."
+   },
+   {
+    "n": "⭐ Aferin!",
+    "f": "pk_tepki7",
+    "t": "Aferin sana Yusuf!"
+   }
+  ]
+ }
+}

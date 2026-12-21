@@ -1,7 +1,7 @@
 {
- "versionCode": 6,
- "versionName": "2.4",
+ "versionCode": 7,
+ "versionName": "3.0",
  "apk": "https://raw.githubusercontent.com/BeratArd/robot-ses/main/apk/RobotSes.apk",
- "sha256": "b5b23f936f336e6f4edf30d08c1911e126698ae9497d9bbc9fd469f83b44404c",
- "notes": "Yeni: Şarkı sekmesi! Robot 8 çocuk şarkısı söylüyor (Gökteki Yıldız, Robot Amca, Çiftlik Şarkısı, Minik Kuzu, Kürek Çek, Ninni, Diş Fırçalama, Robot Dansı). Şarkıdan önce çocuğun adıyla 'Hadi, şarkı söyleyelim!' der."
+ "sha256": "1af5b1f68743aa5b87081a5f16052c7733d991558375a9812088a4a50d6bc734",
+ "notes": "Yeni: Pokapu! Uygulama baştan yenilendi. Pokapu kendini tanıtıyor, Yusuf'la selamlaşıyor, okulda neler yaptığını soruyor ve anlattıklarına tepki veriyor. Ekranda konuşurken ağzı oynayan sevimli bir yüz var. Eski sesler, şarkılar ve hikayeler kaldırıldı."
 }
