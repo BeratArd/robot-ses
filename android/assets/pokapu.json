@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "sections": [
   {
    "h": "Tanışma",
@@ -10,7 +10,8 @@
      "f": "pk_tanitim",
      "t": "Poka poka puuu! Merhaba Yusuf! Benim adım Pokapu! Ben bir robotum. Hem de çok tatlı, çok neşeli bir robotum! … Puku puku puku! Tanıştığımıza çok sevindim Yusuf! Poka poka puuu!"
     }
-   ]
+   ],
+   "tab": 0
   },
   {
    "h": "Selamlaşma",
@@ -44,7 +45,8 @@
      "f": "pk_nasilsin",
      "t": "Yusuf, bugün kendini nasıl hissediyorsun?"
     }
-   ]
+   ],
+   "tab": 0
   },
   {
    "h": "Okul sohbeti",
@@ -106,7 +108,25 @@
      "f": "pk_okul11",
      "t": "Yarın okulda ne yapmak istersin?"
     }
-   ]
+   ],
+   "tab": 1
+  },
+  {
+   "h": "Bitiş",
+   "c": "#B5EAD7",
+   "items": [
+    {
+     "n": "🙏 Teşekkür ederim",
+     "f": "pk_bitis1",
+     "t": "Bana anlattığın için çok teşekkür ederim Yusuf! Seni dinlemeyi çok seviyorum."
+    },
+    {
+     "n": "🌟 Ne güzel bir gün!",
+     "f": "pk_bitis2",
+     "t": "Ne güzel bir gün geçirmişsin!"
+    }
+   ],
+   "tab": 1
   },
   {
    "h": "Üzüldüyse",
@@ -132,21 +152,48 @@
      "f": "pk_uzgun4",
      "t": "Şimdi nasılsın? Biraz daha iyi misin?"
     }
-   ]
+   ],
+   "tab": 2
   },
   {
-   "h": "Bitiş",
-   "c": "#B5EAD7",
+   "h": "Günlük işler",
+   "c": "#BDE0FE",
+   "tab": 3,
    "items": [
     {
-     "n": "🙏 Teşekkür ederim",
-     "f": "pk_bitis1",
-     "t": "Bana anlattığın için çok teşekkür ederim Yusuf! Seni dinlemeyi çok seviyorum."
+     "n": "🪥 Diş fırçalama",
+     "f": "pk_dis",
+     "t": "Hadi dişlerimizi fırçalayalım! Fırçala, fırçala, pırıl pırıl!"
     },
     {
-     "n": "🌟 Ne güzel bir gün!",
-     "f": "pk_bitis2",
-     "t": "Ne güzel bir gün geçirmişsin!"
+     "n": "🧼 El yıkama",
+     "f": "pk_el",
+     "t": "Hadi ellerimizi yıkayalım! Şıpır şıpır!"
+    },
+    {
+     "n": "🍽️ Yemek vakti",
+     "f": "pk_yemek",
+     "t": "Yemek vakti! Hadi sofraya!"
+    },
+    {
+     "n": "🧸 Oyuncak toplama",
+     "f": "pk_oyuncak",
+     "t": "Oyuncakları toplayalım mı? Kim daha hızlı toplayacak?"
+    },
+    {
+     "n": "👕 Giyinme",
+     "f": "pk_giyin",
+     "t": "Hadi giyinelim! Önce çoraplar!"
+    },
+    {
+     "n": "🛏️ Uyku vakti",
+     "f": "pk_uyku",
+     "t": "Uyku vakti geldi. Ben de uyuyorum."
+    },
+    {
+     "n": "🥱 Uykum geldi",
+     "f": "pk_uykum",
+     "t": "Uykum geldi… Haaaa…"
     }
    ]
   }
@@ -191,5 +238,107 @@
     "t": "Aferin sana Yusuf!"
    }
   ]
- }
+ },
+ "tabs": [
+  {
+   "h": "Merhaba",
+   "e": "👋",
+   "c": "#FFD95A"
+  },
+  {
+   "h": "Okul",
+   "e": "🏫",
+   "c": "#A0E7E5"
+  },
+  {
+   "h": "Üzgün",
+   "e": "🤗",
+   "c": "#C3B8F5"
+  },
+  {
+   "h": "Günlük",
+   "e": "🪥",
+   "c": "#BDE0FE"
+  }
+ ],
+ "more": [
+  {
+   "h": "Kısa cevaplar",
+   "c": "#D6F5D6",
+   "items": [
+    {
+     "n": "✅ Evet",
+     "f": "pk_evet",
+     "t": "Evet!"
+    },
+    {
+     "n": "❌ Hayır",
+     "f": "pk_hayir",
+     "t": "Hayır!"
+    },
+    {
+     "n": "🤷 Belki",
+     "f": "pk_belki",
+     "t": "Belki!"
+    },
+    {
+     "n": "👍 Tabii ki",
+     "f": "pk_tabii",
+     "t": "Tabii ki!"
+    },
+    {
+     "n": "🙈 Bilmiyorum",
+     "f": "pk_bilmiyorum",
+     "t": "Bilmiyorum!"
+    },
+    {
+     "n": "💭 Düşünüyorum",
+     "f": "pk_dusun",
+     "t": "Hımm… düşünüyorum… düşünüyorum…"
+    }
+   ]
+  },
+  {
+   "h": "Nezaket",
+   "c": "#FFD6E7",
+   "items": [
+    {
+     "n": "💐 Teşekkür ederim",
+     "f": "pk_tesekkur",
+     "t": "Teşekkür ederim!"
+    },
+    {
+     "n": "🥺 Lütfen",
+     "f": "pk_lutfen",
+     "t": "Lütfen!"
+    },
+    {
+     "n": "😔 Özür dilerim",
+     "f": "pk_ozur",
+     "t": "Özür dilerim."
+    },
+    {
+     "n": "😊 Rica ederim",
+     "f": "pk_rica",
+     "t": "Rica ederim!"
+    }
+   ]
+  },
+  {
+   "h": "Vedalaşma",
+   "c": "#FFE3C2",
+   "items": [
+    {
+     "n": "👋 Görüşürüz",
+     "f": "pk_gorusuruz",
+     "t": "Görüşürüz Yusuf! Poka poka puuu!"
+    },
+    {
+     "n": "🌜 İyi geceler",
+     "f": "pk_iyigeceler",
+     "t": "İyi geceler Yusuf, tatlı rüyalar!"
+    }
+   ]
+  }
+ ]
 }

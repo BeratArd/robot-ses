@@ -2,6 +2,7 @@ package com.robotses.app;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.Dialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -10,6 +11,7 @@ import android.content.res.AssetFileDescriptor;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.media.AudioDeviceCallback;
@@ -64,10 +66,16 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
     }
 
     static final class Section {
-        String h; int c; boolean seq; Clip[] items;
+        String h; int c; boolean seq; Clip[] items; int tab = -1;
     }
 
+    static final class Tab {
+        String h, e; int c;
+    }
+
+    final ArrayList<Tab> tabs = new ArrayList<Tab>();
     final ArrayList<Section> sections = new ArrayList<Section>();
+    final ArrayList<Section> more = new ArrayList<Section>();
     Section dock;
     int contentVersion = 0;
 
@@ -79,7 +87,10 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
     String playingKey = null, waitingKey = null, askOpen = null;
     final HashMap<Section, Integer> nextIdx = new HashMap<Section, Integer>();
     final HashSet<String> asked = new HashSet<String>();
-    final HashMap<String, ArrayList<Button>> buttons = new HashMap<String, ArrayList<Button>>();
+    /* çalan düğmeyi işaretlemek için: ana bölüm, alt şerit ve "Daha fazla" paneli ayrı tutulur */
+    final HashMap<String, ArrayList<Button>> bodyBtns = new HashMap<String, ArrayList<Button>>(),
+            dockBtns = new HashMap<String, ArrayList<Button>>(), sheetBtns = new HashMap<String, ArrayList<Button>>();
+    int curTab = 0;
     Updater.Release pending;
     Object deviceCallback;
 
@@ -87,7 +98,8 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
     PokapuFaceView face;
     TextView subtitle, btChip, updText, settingsInfo;
     Button stopBtn, updBtn;
-    LinearLayout body, dockBox, updBanner;
+    LinearLayout body, dockBox, updBanner, tabBar;
+    Dialog moreDialog;
     ScrollView scroll;
 
     /* ================= yaşam döngüsü ================= */
@@ -98,6 +110,7 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         prefs = getSharedPreferences("pokapu", MODE_PRIVATE);
         btLead = prefs.getBoolean("btLead", true);
         keepScreen = prefs.getBoolean("keepScreen", true);
+        curTab = prefs.getInt("tab", 0);
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
         styleWindow();
         cleanupOldFiles();
@@ -225,6 +238,12 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         stg.setMargins(px(12), px(6), px(12), 0);
         root.addView(stage, stg);
 
+        // sekmeler
+        tabBar = row();
+        LinearLayout.LayoutParams tbl = new LinearLayout.LayoutParams(-1, -2);
+        tbl.setMargins(px(12), px(8), px(12), 0);
+        root.addView(tabBar, tbl);
+
         // bölümler
         scroll = new ScrollView(this);
         scroll.setClipToPadding(false);
@@ -243,15 +262,57 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         setContentView(root);
     }
 
-    void renderAll() { renderBody(); renderDock(); refreshBt(); }
+    void renderAll() { renderTabs(); renderBody(); renderDock(); refreshBt(); }
+
+    void renderTabs() {
+        tabBar.removeAllViews();
+        if (tabs.isEmpty()) { tabBar.setVisibility(View.GONE); return; }
+        tabBar.setVisibility(View.VISIBLE);
+        if (curTab < 0 || curTab >= tabs.size()) curTab = 0;
+        for (int i = 0; i < tabs.size(); i++) {
+            final int idx = i;
+            Tab t = tabs.get(i);
+            boolean on = i == curTab;
+            Button b = button((t.e.length() > 0 ? t.e + "\n" : "") + t.h, CARD, on ? INK : SOFT);
+            b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+            b.setTypeface(Typeface.DEFAULT_BOLD);
+            b.setGravity(Gravity.CENTER);
+            b.setPadding(px(2), px(4), px(2), px(4));
+            b.setMinWidth(0); b.setMinimumWidth(0);
+            b.setMinHeight(px(54)); b.setMinimumHeight(px(54));
+            b.setBackground(on ? ripple(t.c, 16, 2, darker(t.c)) : ripple(CARD, 16, 1, LINE));
+            b.setElevation(on ? px(2) : 0);
+            b.setContentDescription(t.h + (on ? ", seçili" : ""));
+            b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+                if (idx == curTab) return;
+                v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+                curTab = idx;
+                prefs.edit().putInt("tab", idx).apply();
+                renderTabs();
+                renderBody();
+                scroll.scrollTo(0, 0);
+            } });
+            LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(0, -2, 1);
+            if (i > 0) l.leftMargin = px(6);
+            tabBar.addView(b, l);
+        }
+    }
+
+    /** Bölüm hangi sekmede? Sekmesi yazılmamışsa ilk sekmede görünür. */
+    boolean onCurrentTab(Section s) {
+        if (tabs.isEmpty()) return true;
+        int t = s.tab >= 0 && s.tab < tabs.size() ? s.tab : 0;
+        return t == curTab;
+    }
 
     void renderBody() {
-        buttons.clear();
+        bodyBtns.clear();
         body.removeAllViews();
         if (sections.isEmpty()) {
             body.addView(text("Pokapu'nun sesleri yüklenemedi. İnternete bağlanıp uygulamayı yeniden açın.", 16, SOFT, false), lp(-1, -2, 16));
         }
         for (final Section s : sections) {
+            if (!onCurrentTab(s)) continue;
             LinearLayout card = col();
             card.setBackground(round(CARD, 22, 1, LINE));
             card.setPadding(px(14), px(12), px(14), px(14));
@@ -310,7 +371,7 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
             int cols = s.items.length == 1 ? 1 : s.items.length == 3 ? 3 : 2;
             LinearLayout grid = col();
             card.addView(grid, lp(-1, -2, 10));
-            grid(grid, s, s.items, cols, s.c, s.items.length == 1 ? 18 : 16);
+            grid(grid, s, s.items, cols, s.c, s.items.length == 1 ? 18 : 16, bodyBtns, null);
 
             for (final Clip c : s.items) {
                 if (c.then == null || !c.f.equals(askOpen)) continue;
@@ -321,17 +382,18 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
                 fb.addView(q);
                 LinearLayout g2 = col();
                 fb.addView(g2, lp(-1, -2, 8));
-                grid(g2, s, c.then, Math.min(3, c.then.length), 0, 17);
+                grid(g2, s, c.then, Math.min(3, c.then.length), 0, 17, bodyBtns, null);
                 card.addView(fb, lp(-1, -2, 12));
             }
         }
-        TextView tip = text("İpucu: Yusuf anlatırken alttaki tepki düğmelerine basın. Çalan düğmeye yeniden basınca susar.", 13, SOFT, false);
+        TextView tip = text("İpucu: Yusuf anlatırken alttaki tepkilere basın; daha fazlası “➕ Daha fazla”da. Çalan düğmeye yeniden basınca susar.", 13, SOFT, false);
         tip.setGravity(Gravity.CENTER);
         body.addView(tip, lp(-1, -2, 16));
         highlight();
     }
 
     void renderDock() {
+        dockBtns.clear();
         dockBox.removeAllViews();
         if (dock == null) { dockBox.setVisibility(View.GONE); return; }
         dockBox.setVisibility(View.VISIBLE);
@@ -340,16 +402,28 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         dockBox.addView(h);
         LinearLayout g = col();
         dockBox.addView(g, lp(-1, -2, 6));
-        grid(g, dock, dock.items, 4, dock.c, 13);
+        Button moreBtn = null;
+        if (!more.isEmpty()) {
+            moreBtn = button("➕ Daha fazla", STAGE, TEAL_D);
+            moreBtn.setTag(new int[]{STAGE});
+            moreBtn.setContentDescription("Daha fazla tepki");
+            moreBtn.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+                v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+                showMore();
+            } });
+        }
+        grid(g, dock, dock.items, 4, dock.c, 13, dockBtns, moreBtn);
         ((LinearLayout.LayoutParams) g.getLayoutParams()).topMargin = px(4);
         highlight();
     }
 
     /** Düğmeleri sütunlara dizer. */
-    void grid(LinearLayout box, final Section s, final Clip[] items, int cols, int color, int sp) {
+    void grid(LinearLayout box, final Section s, final Clip[] items, int cols, int color, int sp,
+              HashMap<String, ArrayList<Button>> map, Button extra) {
         LinearLayout r = null;
         int gap = px(8);
-        for (int i = 0; i < items.length; i++) {
+        int total = items.length + (extra != null ? 1 : 0);
+        for (int i = 0; i < total; i++) {
             if (i % cols == 0) {
                 r = row();
                 r.setGravity(Gravity.FILL_VERTICAL);
@@ -357,28 +431,29 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
                 if (i > 0) rl.topMargin = gap;
                 box.addView(r, rl);
             }
+            if (i >= items.length) {
+                styleGridButton(extra, sp);
+                LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1);
+                if (i % cols != 0) l.leftMargin = gap;
+                r.addView(extra, l);
+                continue;
+            }
             final Clip c = items[i];
             int bg = color != 0 ? color : (c.f.endsWith("hayir") ? NO : YES);
             boolean done = s.seq && asked.contains(c.f);
             final Button b = button((done ? "✓ " : "") + c.n, bg, INK);
             b.setTag(new int[]{bg});
-            b.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
-            b.setTypeface(Typeface.DEFAULT_BOLD);
-            b.setGravity(Gravity.CENTER);
-            b.setPadding(px(6), px(6), px(6), px(6));
-            b.setMinHeight(px(sp <= 13 ? 48 : 56));
-            b.setMinimumHeight(px(sp <= 13 ? 48 : 56));
-            b.setMinWidth(0); b.setMinimumWidth(0);
+            styleGridButton(b, sp);
             if (done) b.setAlpha(0.6f);
             b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { tap(s, c, v); } });
             LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1);
             if (i % cols != 0) l.leftMargin = gap;
             r.addView(b, l);
-            ArrayList<Button> list = buttons.get(c.f);
-            if (list == null) { list = new ArrayList<Button>(); buttons.put(c.f, list); }
+            ArrayList<Button> list = map.get(c.f);
+            if (list == null) { list = new ArrayList<Button>(); map.put(c.f, list); }
             list.add(b);
         }
-        int rest = items.length % cols;
+        int rest = total % cols;
         if (rest != 0 && r != null) for (int j = rest; j < cols; j++) {
             LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(0, 1, 1);
             l.leftMargin = gap;
@@ -386,9 +461,82 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         }
     }
 
+    void styleGridButton(Button b, int sp) {
+        b.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
+        b.setTypeface(Typeface.DEFAULT_BOLD);
+        b.setGravity(Gravity.CENTER);
+        b.setPadding(px(6), px(6), px(6), px(6));
+        b.setMinHeight(px(sp <= 13 ? 48 : 56));
+        b.setMinimumHeight(px(sp <= 13 ? 48 : 56));
+        b.setMinWidth(0); b.setMinimumWidth(0);
+    }
+
+    /** "Daha fazla" paneli: alttan açılır, bir tepkiye basınca ses çalar ve panel kapanır. */
+    void showMore() {
+        if (more.isEmpty() || moreDialog != null) return;
+        final Dialog d = new Dialog(this);
+        d.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        LinearLayout sheet = col();
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(CARD);
+        float r = px(24);
+        bg.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
+        sheet.setBackground(bg);
+        sheet.setPadding(px(14), px(8), px(14), px(16));
+
+        View handle = new View(this);
+        handle.setBackground(round(LINE, 3, 0, 0));
+        LinearLayout.LayoutParams hl = new LinearLayout.LayoutParams(px(44), px(5));
+        hl.gravity = Gravity.CENTER_HORIZONTAL;
+        sheet.addView(handle, hl);
+
+        LinearLayout head = row();
+        head.addView(text("Daha fazla tepki", 18, INK, true), new LinearLayout.LayoutParams(0, -2, 1));
+        Button close = button("✕", STAGE, INK);
+        close.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
+        close.setPadding(0, 0, 0, 0);
+        close.setMinWidth(0); close.setMinimumWidth(0);
+        close.setBackground(ripple(STAGE, 22, 0, 0));
+        close.setContentDescription("Kapat");
+        close.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { d.dismiss(); } });
+        head.addView(close, new LinearLayout.LayoutParams(px(44), px(44)));
+        sheet.addView(head, lp(-1, -2, 6));
+
+        ScrollView sv = new ScrollView(this);
+        LinearLayout inner = col();
+        sheetBtns.clear();
+        for (final Section g : more) {
+            TextView h = text(g.h, 14, SOFT, true);
+            inner.addView(h, lp(-1, -2, 12));
+            LinearLayout gr = col();
+            inner.addView(gr, lp(-1, -2, 6));
+            grid(gr, g, g.items, g.items.length % 3 == 0 ? 3 : 2, g.c, 15, sheetBtns, null);
+        }
+        sv.addView(inner, new FrameLayout.LayoutParams(-1, -2));
+        sheet.addView(sv, new LinearLayout.LayoutParams(-1, -2));
+
+        d.setContentView(sheet);
+        Window w = d.getWindow();
+        if (w != null) {
+            w.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            w.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            w.setGravity(Gravity.BOTTOM);
+            w.setWindowAnimations(android.R.style.Animation_InputMethod);
+        }
+        d.setOnDismissListener(new DialogInterface.OnDismissListener() { @Override public void onDismiss(DialogInterface di) {
+            sheetBtns.clear();
+            moreDialog = null;
+        } });
+        moreDialog = d;
+        highlight();
+        d.show();
+    }
+
     /** Çalan düğmeyi belirgin yapar. */
-    void highlight() {
-        for (java.util.Map.Entry<String, ArrayList<Button>> e : buttons.entrySet()) {
+    void highlight() { highlight(bodyBtns); highlight(dockBtns); highlight(sheetBtns); }
+
+    void highlight(HashMap<String, ArrayList<Button>> map) {
+        for (java.util.Map.Entry<String, ArrayList<Button>> e : map.entrySet()) {
             boolean on = e.getKey().equals(playingKey) || e.getKey().equals(waitingKey);
             for (Button b : e.getValue()) {
                 int bg = ((int[]) b.getTag())[0];
@@ -420,9 +568,10 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
             rerender = true;
         }
         if (c.then != null) { askOpen = c.f; rerender = true; }
-        else if (s != dock && askOpen != null && !isAnswerOf(askOpen, c)) { askOpen = null; rerender = true; }
+        else if (sections.contains(s) && askOpen != null && !isAnswerOf(askOpen, c)) { askOpen = null; rerender = true; }
         play(c);
         if (rerender) renderBody();
+        if (moreDialog != null && more.contains(s)) moreDialog.dismiss();
     }
 
     boolean isAnswerOf(String parent, Clip c) {
@@ -557,8 +706,25 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
             JSONArray secs = o.getJSONArray("sections");
             for (int i = 0; i < secs.length(); i++) list.add(section(secs.getJSONObject(i)));
             JSONObject d = o.optJSONObject("dock");
+            ArrayList<Tab> tl = new ArrayList<Tab>();
+            JSONArray ta = o.optJSONArray("tabs");
+            if (ta != null) for (int i = 0; i < ta.length(); i++) {
+                JSONObject x = ta.getJSONObject(i);
+                Tab t = new Tab();
+                t.h = x.getString("h");
+                t.e = x.optString("e", "");
+                t.c = parseColor(x.optString("c", "#FFFFFF"));
+                tl.add(t);
+            }
+            ArrayList<Section> ml = new ArrayList<Section>();
+            JSONArray ma = o.optJSONArray("more");
+            if (ma != null) for (int i = 0; i < ma.length(); i++) ml.add(section(ma.getJSONObject(i)));
             sections.clear();
             sections.addAll(list);
+            tabs.clear();
+            tabs.addAll(tl);
+            more.clear();
+            more.addAll(ml);
             dock = d == null ? null : section(d);
             contentVersion = o.optInt("version", 0);
             nextIdx.clear();
@@ -571,6 +737,7 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         s.h = o.optString("h", "");
         s.c = parseColor(o.optString("c", "#FFFFFF"));
         s.seq = o.optBoolean("seq", false);
+        s.tab = o.optInt("tab", -1);
         s.items = clips(o.getJSONArray("items"));
         return s;
     }
@@ -606,6 +773,7 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         final ArrayList<String> need = new ArrayList<String>();
         ArrayList<Section> all = new ArrayList<Section>(sections);
         if (dock != null) all.add(dock);
+        all.addAll(more);
         for (Section s : all) for (Clip c : s.items) {
             need.add(c.f);
             if (c.then != null) for (Clip t : c.then) need.add(t.f);

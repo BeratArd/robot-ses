@@ -1,7 +1,7 @@
 {
- "versionCode": 7,
- "versionName": "3.0",
+ "versionCode": 8,
+ "versionName": "3.1",
  "apk": "https://raw.githubusercontent.com/BeratArd/robot-ses/main/apk/RobotSes.apk",
- "sha256": "1af5b1f68743aa5b87081a5f16052c7733d991558375a9812088a4a50d6bc734",
- "notes": "Yeni: Pokapu! Uygulama baştan yenilendi. Pokapu kendini tanıtıyor, Yusuf'la selamlaşıyor, okulda neler yaptığını soruyor ve anlattıklarına tepki veriyor. Ekranda konuşurken ağzı oynayan sevimli bir yüz var. Eski sesler, şarkılar ve hikayeler kaldırıldı."
+ "sha256": "0fd506a64a0d1f1d893f2a676fc6039c48562f17be1f2d097921175fec4953f1",
+ "notes": "Yeni: Sekmeler! Merhaba, Okul, Üzgün ve Günlük bölümleri artık üstteki sekmelerde, kaydırmadan bir arada. Yeni Günlük sekmesi: diş fırçalama, el yıkama, yemek, oyuncak toplama, giyinme, uyku vakti. Tepkilere “➕ Daha fazla” paneli: Evet, Hayır, Belki, Tabii ki, Bilmiyorum, Teşekkür ederim, Lütfen, Özür dilerim, Görüşürüz, İyi geceler…"
 }

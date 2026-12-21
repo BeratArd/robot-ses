@@ -100,13 +100,38 @@ public final class Updater {
     public static int validate(String js) throws Exception {
         JSONObject o = new JSONObject(js);
         int ver = o.getInt("version");
+        JSONArray tabs = o.optJSONArray("tabs");
+        int nTabs = tabs == null ? 0 : tabs.length();
+        if (nTabs > 6) throw new Exception("çok fazla sekme");
+        for (int i = 0; i < nTabs; i++) {
+            JSONObject t = tabs.getJSONObject(i);
+            str(t.getString("h"), 20);
+            str(t.optString("e", ""), 8);
+            color(t);
+        }
         JSONArray secs = o.getJSONArray("sections");
         if (secs.length() > 30) throw new Exception("içerik çok büyük");
         for (int i = 0; i < secs.length(); i++) {
             JSONObject s = secs.getJSONObject(i);
             str(s.getString("h"), 40);
             color(s);
+            if (s.has("tab")) {
+                int t = s.getInt("tab");
+                if (t < 0 || t >= nTabs) throw new Exception("geçersiz sekme");
+            }
             items(s.getJSONArray("items"), true);
+        }
+        JSONArray more = o.optJSONArray("more");
+        if (more != null) {
+            if (more.length() > 6) throw new Exception("çok fazla tepki grubu");
+            for (int i = 0; i < more.length(); i++) {
+                JSONObject g = more.getJSONObject(i);
+                str(g.getString("h"), 40);
+                color(g);
+                JSONArray it = g.getJSONArray("items");
+                if (it.length() > 24) throw new Exception("çok fazla tepki düğmesi");
+                items(it, false);
+            }
         }
         JSONObject dock = o.optJSONObject("dock");
         if (dock != null) {

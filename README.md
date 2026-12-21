@@ -6,22 +6,25 @@ basar, Pokapu hoparlörden konuşur ve ekrandaki yüzün ağzı sesle birlikte o
 
 Uygulamada telefonun ses motoru kullanılmaz: bütün cümleler önceden hazırlanmış ses dosyalarıdır.
 
-## Bölümler
+## Ekran
 
-| Bölüm | İçerik |
+Üstte Pokapu'nun yüzü, altında dört sekme, en altta hep görünen tepki şeridi vardır.
+
+| Sekme | İçerik |
 |---|---|
-| Tanışma | Pokapu kendini tanıtır (bir kerelik). |
-| Selamlaşma | Günaydın (Evet / Hayır cevabına göre iki ayrı karşılık), Hoş geldin, Nasılsın? |
-| Okul sohbeti | 11 soru; “Sıradaki soru” düğmesi sırayla ilerler. |
-| Üzüldüyse | Teselli cümleleri. |
-| Bitiş | Teşekkür ve kapanış. |
-| Tepkiler | Alttaki sabit şerit: “Sonra ne oldu?”, “Puku puku!”, “Aferin!” … |
+| 👋 Merhaba | Tanışma, Günaydın (Evet / Hayır cevabına göre iki ayrı karşılık), Hoş geldin, Nasılsın? |
+| 🏫 Okul | 11 soru (“Sıradaki soru” düğmesi sırayla ilerler) ve bitiş cümleleri |
+| 🤗 Üzgün | Teselli cümleleri |
+| 🪥 Günlük | Diş fırçalama, el yıkama, yemek, oyuncak toplama, giyinme, uyku vakti |
+
+Tepki şeridi: “Sonra ne oldu?”, “Puku puku!”, “Aferin!” … ve “➕ Daha fazla” paneli
+(kısa cevaplar, nezaket sözleri, vedalaşma).
 
 ## Dosyalar
 
 | Dosya | Ne işe yarar |
 |---|---|
-| `pokapu.json` | Bölümler, düğme adları ve hangi düğmenin hangi sesi çaldığı. `version` artırılınca uygulama yeni listeyi APK kurmadan alır. |
+| `pokapu.json` | Sekmeler, bölümler, düğme adları ve hangi düğmenin hangi sesi çaldığı. `version` artırılınca uygulama yeni listeyi APK kurmadan alır. |
 | `pokapu/*.ogg` | Pokapu'nun sesleri (mono, 44,1 kHz Ogg Vorbis). Uygulamada olmayan bir ses ilk basışta buradan indirilir. |
 | `update.json` | En yeni APK'nın sürümü, adresi ve SHA-256 özeti. |
 | `apk/RobotSes.apk` | En yeni APK. |
