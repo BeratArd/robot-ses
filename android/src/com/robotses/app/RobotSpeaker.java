@@ -293,8 +293,24 @@ public final class RobotSpeaker {
         });
     }
 
+    /** Bluetooth hoparlörler uykudan uyanırken sesin başını yutmasın diye başa eklenen sessizlik (ms). */
+    public volatile int leadMs = 0;
+
+    /** Hazır bir sesi (ör. hayvan sesi) çalar; bitince onDone çağrılır. */
+    public void playPcm(final float[] y, final int sr) {
+        final int seq = ++playSeq;
+        stopTrack();
+        ArrayList<Req> keep = new ArrayList<Req>();
+        for (Req q : queue) if (q.mode != PLAY) keep.add(q);
+        queue.clear(); queue.addAll(keep);
+        ui.onBusy(false);
+        exec.execute(new Runnable() { @Override public void run() { play(y, sr, seq); } });
+    }
+
     private void play(float[] y, int sr, int seq) {
         if (seq != playSeq) return;
+        int lead = (int) ((long) leadMs * sr / 1000);
+        if (lead > 0) { float[] z = new float[lead + y.length]; System.arraycopy(y, 0, z, lead, y.length); y = z; }
         short[] s = RobotFx.toShorts(y);
         int min = AudioTrack.getMinBufferSize(sr, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT);
         AudioTrack t = new AudioTrack(AudioManager.STREAM_MUSIC, sr, AudioFormat.CHANNEL_OUT_MONO,

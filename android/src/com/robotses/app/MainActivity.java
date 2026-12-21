@@ -13,6 +13,7 @@ import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
+import android.media.AudioDeviceInfo;
 import android.media.AudioManager;
 import android.net.Uri;
 import android.os.Build;
@@ -61,7 +62,9 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.HashMap;
 import java.util.Locale;
+import java.util.Random;
 
 public final class MainActivity extends Activity implements RobotSpeaker.Listener {
 
@@ -100,6 +103,18 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
 
     /* hikaye oynatıcı */
     int story = -1, idx = 0, contentVersion = 0;
+
+    /* sesler (hayvanlar, taşıtlar): her öğe {ad, dosya, söylenecek, renk} */
+    final ArrayList<String> sndHeads = new ArrayList<String>();
+    final ArrayList<Boolean> sndQuiz = new ArrayList<Boolean>();
+    final ArrayList<String[][]> sndItems = new ArrayList<String[][]>();
+    final HashMap<String, RobotFx.Pcm> sndCache = new HashMap<String, RobotFx.Pcm>();
+    final ArrayList<Runnable> chain = new ArrayList<Runnable>();
+    final Random rnd = new Random();
+    String[] quizItem;
+    boolean sayName = true, btLead = true, keepScreen = true, autoNext = false;
+    LinearLayout soundBox;
+    Button quizAnswer;
     Updater.Release pending;
     LinearLayout updBanner;
     TextView updText, updInfo;
@@ -137,6 +152,7 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
         getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE | WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN);
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
         setContentView(build());
+        applyKeepScreen();
         renderAll();
         speaker = new RobotSpeaker(this, this);
         checkUpdates(false);
@@ -272,11 +288,19 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
 
         storyBox = col();
         buildPlayer(storyBox);
+        CheckBox next = check("Hikaye bitince sıradakine geç", autoNext);
+        next.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override public void onCheckedChanged(CompoundButton b, boolean c) { autoNext = c; save(); }
+        });
+        storyBox.addView(next, lp(-1, px(46), 4));
         storyGrid = col();
         storyBox.addView(storyGrid, lp(-1, -2, 4));
         TextView stTip = text("Hikayeler cümle cümle okunur; okunan cümle üstte büyük yazıyla görünür.", 14, SOFT, false);
         storyBox.addView(stTip, lp(-1, -2, 10));
         card.addView(storyBox, lp(-1, -2, 8));
+
+        soundBox = col();
+        card.addView(soundBox, lp(-1, -2, 8));
 
         mineBox = col();
         HorizontalScrollView bs = new HorizontalScrollView(this);
@@ -307,10 +331,10 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
 
         /* olaylar */
         speakBtn.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { speakInput(); } });
-        stop.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { storyOn = false; speaker.stop(); renderPlayer(); } });
+        stop.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { storyOn = false; chain.clear(); speaker.stop(); renderPlayer(); } });
         add.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
             String t = input.getText().toString().trim();
-            if (t.length() > 0) { boards.get(board).add(t); input.setText(""); tab = 2; save(); renderTabs(); renderPads(); toast("Düğme eklendi: " + t); }
+            if (t.length() > 0) { boards.get(board).add(t); input.setText(""); tab = 3; save(); renderTabs(); renderPads(); toast("Düğme eklendi: " + t); }
             else editDialog("Yeni düğme", "", -1);
         } });
         input.setOnEditorActionListener(new TextView.OnEditorActionListener() {
@@ -352,6 +376,19 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
             @Override public void onTextChanged(CharSequence c, int a, int b, int d) {}
             @Override public void afterTextChanged(Editable e) { childName = e.toString().trim(); save(); renderTalk(); }
         });
+
+        CheckBox bt = check("Bluetooth hoparlörde konuşmanın başı kesilmesin", btLead);
+        bt.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override public void onCheckedChanged(CompoundButton b, boolean c) { btLead = c; save(); }
+        });
+        box.addView(bt, lp(-1, -2, 12));
+        TextView btTip = text("Bluetooth hoparlör bağlıyken her konuşmadan önce çok kısa bir sessizlik eklenir; hoparlör uyanırken ilk hece kaybolmaz.", 13, SOFT, false);
+        box.addView(btTip, lp(-1, -2, 2));
+        CheckBox ks = check("Uygulama açıkken ekran kapanmasın", keepScreen);
+        ks.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override public void onCheckedChanged(CompoundButton b, boolean c) { keepScreen = c; save(); applyKeepScreen(); }
+        });
+        box.addView(ks, lp(-1, -2, 8));
 
         slider(box, "İnce ses tonu", 120, 250, Math.round(incePitch * 100), new Slide() {
             public String set(int v, boolean user) { incePitch = v / 100f; if (user && mode == 1) warmLater(); return v < 160 ? "biraz ince" : v < 205 ? "ince" : "çok ince"; }
@@ -468,7 +505,7 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
         box.addView(sb, lp(-1, px(44), 0));
     }
 
-    void renderAll() { renderMode(); renderFx(); renderTabs(); renderTalk(); renderStories(); renderPlayer(); renderBoards(); renderPads(); renderHistory(); }
+    void renderAll() { renderMode(); renderFx(); renderTabs(); renderTalk(); renderStories(); renderPlayer(); renderSounds(); renderBoards(); renderPads(); renderHistory(); }
 
     void renderMode() {
         modeRow.removeAllViews();
@@ -504,7 +541,7 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
         }
     }
 
-    static final String[] TABS = {"Sohbet", "Hikayeler", "Düğmelerim"};
+    static final String[] TABS = {"Sohbet", "Hikaye", "Sesler", "Benim"};
 
     void renderTabs() {
         tabRow.removeAllViews();
@@ -521,7 +558,8 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
         }
         talkBox.setVisibility(tab == 0 ? View.VISIBLE : View.GONE);
         storyBox.setVisibility(tab == 1 ? View.VISIBLE : View.GONE);
-        mineBox.setVisibility(tab == 2 ? View.VISIBLE : View.GONE);
+        soundBox.setVisibility(tab == 2 ? View.VISIBLE : View.GONE);
+        mineBox.setVisibility(tab == 3 ? View.VISIBLE : View.GONE);
     }
 
     String fill(String t) { return t.replace("{ad}", childName.length() > 0 ? childName : "dostum"); }
@@ -529,7 +567,9 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
     interface PadAction { void tap(int i); void hold(int i); }
 
     /** Düğmeleri seçilen sütun sayısına göre satırlara dizer. */
-    void grid(LinearLayout box, List<String> items, final PadAction act) {
+    void grid(LinearLayout box, List<String> items, final PadAction act) { grid(box, items, null, act); }
+
+    void grid(LinearLayout box, List<String> items, int[] colors, final PadAction act) {
         int sp = cols <= 2 ? 17 : cols == 3 ? 15 : cols == 4 ? 14 : 13;
         int minH = cols <= 2 ? 76 : cols == 3 ? 68 : cols == 4 ? 62 : 58;
         int pad = cols <= 2 ? 14 : cols == 3 ? 10 : 7;
@@ -539,9 +579,11 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
             if (i % cols == 0) { r = row(); r.setGravity(Gravity.FILL_VERTICAL); box.addView(r, lp(-1, -2, i == 0 ? 0 : gap)); }
             final int k = i;
             Button b = button(items.get(i), KEY, INK);
-            b.setBackground(ripple(KEY, cols >= 4 ? 12 : 16, 2, LINE));
+            int bg = colors != null && i < colors.length ? colors[i] : KEY;
+            b.setBackground(ripple(bg, cols >= 4 ? 12 : 16, 2, LINE));
             b.setElevation(px(2));
             b.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp);
+            if (colors != null) { b.setTypeface(Typeface.DEFAULT_BOLD); b.setGravity(Gravity.CENTER); }
             b.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
             b.setPadding(px(pad), px(8), px(pad), px(8));
             b.setMinHeight(px(minH));
@@ -719,11 +761,18 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
         renderPlayer();
         said.setText(stTitles.get(story));
         said.setTextColor(INK);
+        chain.clear();
+        lead();
         speaker.speak(ls[idx], eff(idx == 0));
         if (idx + 1 < ls.length) speaker.warm(ls[idx + 1], eff(false));
     }
 
     @Override public void onDone() {
+        if (!chain.isEmpty()) {
+            final Runnable r = chain.remove(0);
+            player.postDelayed(r, 250);
+            return;
+        }
         if (!storyOn || story < 0) return;
         String[] ls = stLines.get(story);
         if (idx < ls.length - 1) {
@@ -734,6 +783,10 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
             storyOn = false; fin = true;
             renderPlayer();
             said.setText("Hikaye bitti. Bir tane daha?");
+            if (autoNext && story + 1 < stTitles.size()) {
+                final int nx = story + 1;
+                player.postDelayed(new Runnable() { @Override public void run() { if (!storyOn && fin && autoNext) openStory(nx); } }, 2000);
+            }
         }
     }
 
@@ -771,6 +824,7 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
 
     boolean parseContent(String js) {
         talkHeads.clear(); talkItems.clear(); stTitles.clear(); stDescs.clear(); stLines.clear();
+        sndHeads.clear(); sndQuiz.clear(); sndItems.clear();
         if (js == null) return false;
         try {
             JSONObject o = new JSONObject(js);
@@ -794,11 +848,182 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
                 for (int j = 0; j < a.length; j++) a[j] = ls.getString(j);
                 stLines.add(a);
             }
+            JSONArray sn = o.optJSONArray("sounds");
+            if (sn != null) for (int i = 0; i < sn.length(); i++) {
+                JSONObject g = sn.getJSONObject(i);
+                JSONArray it = g.getJSONArray("items");
+                String[][] a = new String[it.length()][];
+                for (int j = 0; j < a.length; j++) {
+                    JSONObject x = it.getJSONObject(j);
+                    a[j] = new String[]{x.getString("n"), x.getString("f"), x.getString("say"), x.optString("c", "#FFFFFF")};
+                }
+                sndHeads.add(g.getString("h"));
+                sndQuiz.add(g.optBoolean("quiz", false));
+                sndItems.add(a);
+            }
             return true;
         } catch (Exception e) {
             talkHeads.clear(); talkItems.clear(); stTitles.clear(); stDescs.clear(); stLines.clear();
             return false;
         }
+    }
+
+    /* ================= sesler ================= */
+
+    void renderSounds() {
+        soundBox.removeAllViews();
+        CheckBox sn = check("Sesten sonra robot adını söylesin", sayName);
+        sn.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override public void onCheckedChanged(CompoundButton b, boolean c) { sayName = c; save(); }
+        });
+        soundBox.addView(sn, lp(-1, px(46), 4));
+
+        LinearLayout q = row();
+        Button quiz = button("Bilmece: Bu hangi hayvan?", BLUE, Color.WHITE);
+        quiz.setTypeface(Typeface.DEFAULT_BOLD);
+        q.addView(quiz, new LinearLayout.LayoutParams(0, px(52), 1.6f));
+        quizAnswer = button("Cevap", KEY, INK);
+        quizAnswer.setBackground(ripple(KEY, 14, 2, LINE));
+        LinearLayout.LayoutParams ql = new LinearLayout.LayoutParams(0, px(52), 1);
+        ql.leftMargin = px(8);
+        q.addView(quizAnswer, ql);
+        quizAnswer.setEnabled(quizItem != null);
+        quizAnswer.setAlpha(quizItem != null ? 1f : 0.4f);
+        soundBox.addView(q, lp(-1, -2, 6));
+        quiz.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { quiz(); } });
+        quizAnswer.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { answer(); } });
+
+        for (int g = 0; g < sndHeads.size(); g++) {
+            TextView h = text(sndHeads.get(g), 17, SOFT, true);
+            soundBox.addView(h, lp(-1, -2, 16));
+            final String[][] it = sndItems.get(g);
+            ArrayList<String> names = new ArrayList<String>();
+            int[] colors = new int[it.length];
+            for (int i = 0; i < it.length; i++) {
+                names.add(it[i][0]);
+                try { colors[i] = Color.parseColor(it[i][3]); } catch (Exception e) { colors[i] = KEY; }
+            }
+            LinearLayout gb = col();
+            soundBox.addView(gb, lp(-1, -2, 8));
+            grid(gb, names, colors, new PadAction() {
+                public void tap(int i) { playAnimal(it[i], sayName ? it[i][2] : null); }
+                public void hold(int i) { speakPlain(it[i][2]); }
+            });
+        }
+        if (sndHeads.isEmpty()) soundBox.addView(text("Sesler yükleniyor…", 15, SOFT, false), lp(-1, -2, 10));
+        TextView tip = text("Dokununca sesi çıkar. Uzun basınca robot yalnızca adını söyler.", 14, SOFT, false);
+        soundBox.addView(tip, lp(-1, -2, 12));
+    }
+
+    /** Ses dosyasını bulur: önce indirilmiş olan, sonra uygulamanın içindeki. */
+    RobotFx.Pcm sound(String f) {
+        if (!f.matches("[a-z0-9_]{1,30}")) return null;
+        RobotFx.Pcm p = sndCache.get(f);
+        if (p != null) return p;
+        byte[] b = null;
+        try {
+            File df = new File(new File(getFilesDir(), "sounds"), f + ".wav");
+            if (df.exists()) b = readStream(new java.io.FileInputStream(df));
+        } catch (Exception ignored) {}
+        if (b == null) try { b = readStream(getAssets().open("sounds/" + f + ".wav")); } catch (Exception ignored) {}
+        if (b == null) return null;
+        try { p = RobotFx.readWav(b); } catch (Exception e) { return null; }
+        if (p == null || p.data.length == 0) return null;
+        sndCache.put(f, p);
+        return p;
+    }
+
+    boolean saveSound(String f, byte[] b) {
+        try {
+            File dir = new File(getFilesDir(), "sounds");
+            dir.mkdirs();
+            FileOutputStream os = new FileOutputStream(new File(dir, f + ".wav"));
+            try { os.write(b); } finally { os.close(); }
+            sndCache.remove(f);
+            return true;
+        } catch (Exception e) { return false; }
+    }
+
+    /** Yeni içerikte olup telefonda bulunmayan sesleri sırayla indirir. */
+    void prefetchSounds(final int g, final int i) {
+        if (g >= sndItems.size()) return;
+        if (i >= sndItems.get(g).length) { prefetchSounds(g + 1, 0); return; }
+        final String f = sndItems.get(g)[i][1];
+        if (sound(f) != null) { prefetchSounds(g, i + 1); return; }
+        Updater.fetchSound(f, new Updater.Result<byte[]>() {
+            public void ok(byte[] b) { saveSound(f, b); prefetchSounds(g, i + 1); }
+            public void fail(String m) { prefetchSounds(g, i + 1); }
+        });
+    }
+
+    void playAnimal(final String[] it, final String after) {
+        storyOn = false; renderPlayer();
+        chain.clear();
+        final RobotFx.Pcm p = sound(it[1]);
+        said.setText(it[0]);
+        said.setTextColor(INK);
+        if (p == null) {
+            said.setText(it[0] + " sesi indiriliyor…");
+            Updater.fetchSound(it[1], new Updater.Result<byte[]>() {
+                public void ok(byte[] b) { if (saveSound(it[1], b) && sound(it[1]) != null) playAnimal(it, after); }
+                public void fail(String m) { speakPlain(it[2]); }
+            });
+            return;
+        }
+        if (after != null) chain.add(new Runnable() { @Override public void run() { speakPlain(after); } });
+        lead();
+        speaker.playPcm(p.data, p.sr);
+    }
+
+    /** Bip sesi olmadan konuşur; sıradaki adımları silmez. */
+    void speakPlain(String t) {
+        said.setText("“" + t + "”");
+        said.setTextColor(INK);
+        lead();
+        speaker.speak(t, eff(false));
+    }
+
+    void quiz() {
+        ArrayList<String[]> pool = new ArrayList<String[]>();
+        for (int g = 0; g < sndItems.size(); g++) if (sndQuiz.get(g)) for (String[] it : sndItems.get(g)) pool.add(it);
+        if (pool.isEmpty()) return;
+        String[] pick = pool.get(rnd.nextInt(pool.size()));
+        if (pool.size() > 1 && quizItem != null) while (pick[1].equals(quizItem[1])) pick = pool.get(rnd.nextInt(pool.size()));
+        quizItem = pick;
+        quizAnswer.setEnabled(true);
+        quizAnswer.setAlpha(1f);
+        storyOn = false; renderPlayer();
+        chain.clear();
+        final String[] it = pick;
+        chain.add(new Runnable() { @Override public void run() { playAnimal(it, null); said.setText("Bu hangi hayvan?"); } });
+        speakPlain(fill("Dinle bakalım {ad}! Bu hangi hayvan?"));
+    }
+
+    void answer() {
+        if (quizItem == null) return;
+        String name = quizItem[0].toLowerCase(new Locale("tr", "TR"));
+        playAnimal(quizItem, "Bu bir " + name + "! " + quizItem[2] + " Bildin mi?");
+    }
+
+    /** Bluetooth hoparlör bağlıysa konuşmanın başına kısa sessizlik ekler. */
+    void lead() { if (speaker != null) speaker.leadMs = btLead && bluetoothOut() ? 450 : 0; }
+
+    boolean bluetoothOut() {
+        try {
+            AudioManager am = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+            if (am == null) return false;
+            if (Build.VERSION.SDK_INT >= 23) {
+                for (AudioDeviceInfo d : am.getDevices(AudioManager.GET_DEVICES_OUTPUTS))
+                    if (d.getType() == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP) return true;
+                return false;
+            }
+            return am.isBluetoothA2dpOn();
+        } catch (Exception e) { return false; }
+    }
+
+    void applyKeepScreen() {
+        if (keepScreen) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
     }
 
     /* ================= güncelleme ================= */
@@ -822,7 +1047,8 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
                         try { os.write(js.getBytes("UTF-8")); } finally { os.close(); }
                         if (!storyOn && parseContent(js)) {
                             story = -1; idx = 0; fin = false;
-                            renderTalk(); renderStories(); renderPlayer();
+                            renderTalk(); renderStories(); renderPlayer(); renderSounds();
+                            prefetchSounds(0, 0);
                             toast("Yeni sohbet cümleleri ve hikayeler geldi.");
                         }
                     }
@@ -1093,6 +1319,8 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
         int st = speaker.state();
         if (st == RobotSpeaker.ST_LOADING) { toast("Ses motoru hâlâ açılıyor, bir saniye…"); }
         if (storyOn) { storyOn = false; renderPlayer(); }
+        chain.clear();
+        lead();
         speaker.speak(t, eff(true));
     }
 
@@ -1281,7 +1509,11 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
             S.echo = o.optBoolean("echo", S.echo);
             mode = Math.max(0, Math.min(2, o.optInt("mode", 0)));
             cols = Math.max(2, Math.min(5, o.optInt("cols", 3)));
-            tab = Math.max(0, Math.min(2, o.optInt("tab", 0)));
+            tab = Math.max(0, Math.min(3, o.optInt("tab4", 0)));
+            sayName = o.optBoolean("sayName", sayName);
+            btLead = o.optBoolean("btLead", btLead);
+            keepScreen = o.optBoolean("keepScreen", keepScreen);
+            autoNext = o.optBoolean("autoNext", autoNext);
             incePitch = Math.max(1.2f, Math.min(2.5f, (float) o.optDouble("incePitch", incePitch)));
             childName = o.optString("name", "");
             if (childName.length() > 30) childName = childName.substring(0, 30);
@@ -1312,7 +1544,7 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
             o.put("voice", S.voice); o.put("rate", S.rate); o.put("pitch", S.pitch);
             o.put("amount", S.amount); o.put("tone", S.tone); o.put("fx", S.fx);
             o.put("beep", S.beep); o.put("echo", S.echo);
-            o.put("mode", mode); o.put("cols", cols); o.put("tab", tab); o.put("incePitch", incePitch); o.put("name", childName);
+            o.put("mode", mode); o.put("cols", cols); o.put("tab4", tab); o.put("sayName", sayName); o.put("btLead", btLead); o.put("keepScreen", keepScreen); o.put("autoNext", autoNext); o.put("incePitch", incePitch); o.put("name", childName);
             prefs.edit().putString("state", o.toString()).apply();
         } catch (Exception ignored) {}
     }

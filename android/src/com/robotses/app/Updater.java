@@ -104,7 +104,37 @@ public final class Updater {
             if (l.length() == 0 || l.length() > 300) throw new Exception("hikaye boyutu geçersiz");
             for (int j = 0; j < l.length(); j++) str(l.getString(j), 600);
         }
+        JSONArray snd = o.optJSONArray("sounds");
+        if (snd != null) {
+            if (snd.length() > 20) throw new Exception("içerik çok büyük");
+            for (int i = 0; i < snd.length(); i++) {
+                JSONObject g = snd.getJSONObject(i);
+                str(g.getString("h"), 60);
+                JSONArray it = g.getJSONArray("items");
+                if (it.length() > 100) throw new Exception("içerik çok büyük");
+                for (int j = 0; j < it.length(); j++) {
+                    JSONObject x = it.getJSONObject(j);
+                    str(x.getString("n"), 30);
+                    str(x.getString("say"), 200);
+                    if (!x.getString("f").matches("[a-z0-9_]{1,30}")) throw new Exception("geçersiz ses adı");
+                    if (!x.optString("c", "#FFFFFF").matches("#[0-9A-Fa-f]{6}")) throw new Exception("geçersiz renk");
+                }
+            }
+        }
         return ver;
+    }
+
+    /** Depodaki sounds/AD.wav dosyasını indirir ve WAV olduğunu denetler. */
+    public static void fetchSound(final String name, final Result<byte[]> r) {
+        new Thread(new Runnable() { @Override public void run() {
+            try {
+                if (!name.matches("[a-z0-9_]{1,30}")) throw new Exception("geçersiz ses adı");
+                byte[] b = get(BASE + "sounds/" + name + ".wav", 2 * 1024 * 1024, null);
+                if (b.length < 44 || b[0] != 'R' || b[1] != 'I' || b[2] != 'F' || b[3] != 'F'
+                        || b[8] != 'W' || b[9] != 'A' || b[10] != 'V' || b[11] != 'E') throw new Exception("ses dosyası bozuk");
+                post(r, b, null);
+            } catch (Throwable t) { post(r, null, msg(t)); }
+        } }).start();
     }
 
     private static void str(String v, int max) throws Exception {

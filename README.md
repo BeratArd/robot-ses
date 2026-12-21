@@ -20,3 +20,9 @@ Android ayrıca yeni APK'nın aynı anahtarla imzalandığını denetler; başka
 
 `android/build.sh` (aapt, javac, dalvik-exchange, zipalign, apksigner). İmza anahtarı depoda **yoktur**;
 `KEYSTORE=/yol/robotses.keystore ./android/build.sh` ile verilir.
+
+## Sesler
+
+`sounds/` klasöründeki hayvan ve taşıt sesleri kayıt değildir; `tools/sesler.py` ile sıfırdan sentezlenir
+(`python3 tools/sesler.py sounds`). `content.json` içindeki `sounds` listesine yeni bir öğe eklenip
+`sounds/AD.wav` dosyası konunca uygulama yeni sesi APK kurmadan indirir.

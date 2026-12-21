@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "talk": [
   {
    "h": "Merhaba",
@@ -15,6 +15,21 @@
    ]
   },
   {
+   "h": "Robot",
+   "items": [
+    "Bip bop! Ben konuşan bir robotum.",
+    "Pilim doldu, oynamaya hazırım!",
+    "Sen benim en iyi arkadaşımsın {ad}.",
+    "Robot dansı yapalım mı? Bip, bop, bip, bop!",
+    "Gözlerim ışık saçıyor, görüyor musun?",
+    "Robotlar da gülmeyi sever: ha ha ha, bip!",
+    "Bana bir şarkı söyler misin?",
+    "Robot gibi yürüyelim: tak, tak, tak!",
+    "Biraz dinlenmem lazım. Hıııı, uyku modu.",
+    "Uyandım! Günaydın {ad}!"
+   ]
+  },
+  {
    "h": "Oyun",
    "items": [
     "Hadi saklambaç oynayalım! Bir, iki, üç, sobe!",
@@ -27,6 +42,19 @@
     "Burnun nerede? Göster bakalım!",
     "Hadi dans edelim!",
     "Birlikte kule yapalım mı?"
+   ]
+  },
+  {
+   "h": "Tekerlemeler",
+   "items": [
+    "Bir iki, kalk ayağa. Üç dört, el çırp hadi. Beş altı, zıpla zıpla. Yedi sekiz, dön bir kere. Dokuz on, otur yere!",
+    "Ellerim tap tap tap, ayaklarım tak tak tak. Ben küçük bir robotum, bip bop bip bop yap!",
+    "Yağmur yağıyor tıp tıp, şemsiyemi aç hop hop. Su birikintisi şap şap, çizmelerim bak bak!",
+    "Kedicik miyav der, köpecik hav hav der, inekçik möö der, sen ne dersin?",
+    "Küçük balık yüzer yüzer, kuyruğunu sallar sallar, blup blup blup!",
+    "Ay dede, ay dede, yıldızlar nerede? Burada, burada, gökyüzünde!",
+    "Başım, omzum, dizim, ayağım. Dizim, ayağım! Gözüm, kulağım, ağzım, burnum!",
+    "Bir varmış bir yokmuş, küçük bir fare varmış. Peynir bulmuş, yemiş yemiş, karnı tok tok olmuş!"
    ]
   },
   {
@@ -253,6 +281,463 @@
     "Amca her çocuğa bir balon vermiş.",
     "Çocuklar balonlarıyla koşmuş, gülmüş.",
     "Sen hangi rengi seçerdin?"
+   ]
+  },
+  {
+   "t": "Üç Küçük Domuzcuk",
+   "d": "Klasik masal, uzun",
+   "s": [
+    "Bir varmış, bir yokmuş. Ormanın kenarında üç küçük domuzcuk yaşarmış.",
+    "Bir gün anneleri demiş ki: Artık büyüdünüz, her biriniz kendi evini yapsın.",
+    "Domuzcuklar annelerine sarılmış ve yola çıkmışlar.",
+    "Birinci domuzcuk çok acele ediyormuş. Hemen oynamak istiyormuş.",
+    "Bir çiftçiden saman almış ve samandan küçük bir ev yapmış.",
+    "Bitti! demiş. Şimdi oyun oynayabilirim. Ve şarkı söyleyerek dans etmiş.",
+    "İkinci domuzcuk da biraz acele ediyormuş.",
+    "Ormandan dallar toplamış ve dallardan bir ev yapmış.",
+    "Bitti! demiş. Ben de oyun oynayabilirim. Ve o da zıplayıp oynamış.",
+    "Üçüncü domuzcuk ise sabırlıymış.",
+    "Tuğlaları tek tek dizmiş, tak, tak, tak. Çok çalışmış.",
+    "Kardeşleri gelip demişler ki: Hadi gel oyna! Neden bu kadar uğraşıyorsun?",
+    "Üçüncü domuzcuk gülümsemiş: Sağlam bir ev yapıyorum, demiş.",
+    "Günler sonra tuğladan güzel, sağlam bir ev bitmiş. Bacası bile varmış.",
+    "Bir gün ormandan aç ve huysuz bir kurt gelmiş.",
+    "Kurt saman evin kapısını çalmış: Küçük domuzcuk, aç kapıyı!",
+    "Hayır, açmam! demiş birinci domuzcuk.",
+    "O zaman üflerim, püflerim, evini uçururum! demiş kurt.",
+    "Kurt üflemiş, püflemiş, fuuuu! Saman ev havaya uçmuş.",
+    "Birinci domuzcuk koşa koşa ikinci domuzcuğun dal evine kaçmış.",
+    "Kurt dal evin kapısını çalmış: Küçük domuzcuklar, açın kapıyı!",
+    "Hayır, açmayız! demiş iki kardeş.",
+    "Kurt üflemiş, püflemiş, fuuuu! Dal ev de dağılıvermiş.",
+    "İki domuzcuk koşa koşa üçüncü domuzcuğun tuğla evine kaçmış.",
+    "Üçüncü domuzcuk kapıyı açmış, kardeşlerini içeri almış ve kapıyı kilitlemiş.",
+    "Kurt gelmiş: Küçük domuzcuklar, açın kapıyı!",
+    "Hayır, açmayız! demiş üç kardeş birden.",
+    "Kurt üflemiş, püflemiş, fuuuu! Ev kıpırdamamış bile.",
+    "Bir daha üflemiş, püflemiş, fuuuuuu! Tuğla ev yine dimdik ayaktaymış.",
+    "Kurt o kadar çok üflemiş ki yorulmuş, nefesi tükenmiş.",
+    "Bu ev çok sağlam, demiş ve ormana geri dönmüş. Bir daha da gelmemiş.",
+    "Üç kardeş sevinçle sarılmışlar.",
+    "Birinci ve ikinci domuzcuk demişler ki: Sen haklıydın kardeşim. Sabırla çalışmak çok iyiymiş.",
+    "Sonra üçü birlikte iki yeni tuğla ev yapmışlar.",
+    "Ve hep birlikte mutlu mesut yaşamışlar.",
+    "Sen de bir ev yapsan neden yapardın? Saman mı, dal mı, tuğla mı?"
+   ]
+  },
+  {
+   "t": "Kırmızı Başlıklı Kız",
+   "d": "Klasik masal, uzun",
+   "s": [
+    "Bir varmış, bir yokmuş. Küçük bir köyde, kırmızı başlığını hiç çıkarmayan tatlı bir kız yaşarmış.",
+    "Herkes ona Kırmızı Başlıklı Kız dermiş.",
+    "Bir sabah annesi demiş ki: Büyükannen biraz hasta. Ona bu sepetteki çorbayı ve kurabiyeleri götürür müsün?",
+    "Tabii anneciğim! demiş Kırmızı Başlıklı Kız.",
+    "Annesi demiş ki: Yoldan hiç ayrılma ve yabancılarla konuşma, tamam mı?",
+    "Tamam anneciğim, demiş ve sepetini alıp yola çıkmış.",
+    "Orman çok güzelmiş. Kuşlar cik cik ötüyor, kelebekler uçuşuyormuş.",
+    "Yolun kenarında rengârenk çiçekler görmüş: kırmızı, sarı, mor.",
+    "Büyükanneme çiçek toplasam ne güzel olur, diye düşünmüş.",
+    "O sırada ağacın arkasından bir kurt çıkmış.",
+    "Merhaba küçük kız, nereye gidiyorsun? diye sormuş kurt.",
+    "Kırmızı Başlıklı Kız annesinin sözünü unutmuş ve demiş ki: Büyükanneme gidiyorum.",
+    "Kurt hemen kestirme yoldan koşmuş ve büyükannenin evine ondan önce varmış.",
+    "Tık tık tık! Kapıyı çalmış.",
+    "Büyükanne pencereden bakmış ve kurdu görmüş.",
+    "Büyükanne çok akıllıymış. Hemen büyük dolabın içine saklanmış ve kapısını kapatmış.",
+    "Kurt içeri girmiş, büyükannenin geceliğini giymiş ve yatağa yatmış.",
+    "Biraz sonra Kırmızı Başlıklı Kız gelmiş. Tık tık tık!",
+    "Gel yavrum, gel, demiş kurt kalın bir sesle.",
+    "Kırmızı Başlıklı Kız yatağa yaklaşmış ve şaşırmış.",
+    "Büyükanne, kulakların ne kadar büyük! Seni daha iyi duymak için yavrum.",
+    "Büyükanne, gözlerin ne kadar büyük! Seni daha iyi görmek için yavrum.",
+    "Büyükanne, dişlerin ne kadar büyük!",
+    "Tam o sırada dolabın içinden büyükanne seslenmiş: İmdat! Yardım edin!",
+    "Yakında odun kesen bir oduncu sesi duymuş ve koşa koşa gelmiş.",
+    "Oduncu kapıdan girince kurt çok korkmuş.",
+    "Kurt yataktan fırlamış, pencereden atlamış ve ormanın en uzak köşesine kaçmış.",
+    "Bir daha da o köye hiç gelmemiş.",
+    "Büyükanne dolaptan çıkmış ve torununa sımsıkı sarılmış.",
+    "Kırmızı Başlıklı Kız demiş ki: Annemi dinlemeliydim. Bir daha yabancılarla konuşmayacağım.",
+    "Sonra hep birlikte oturmuşlar, sıcak çorbayı içmiş, kurabiyeleri yemişler.",
+    "Büyükanne de çorbayı içince iyileşmiş.",
+    "Akşam olunca oduncu Kırmızı Başlıklı Kız'ı evine kadar götürmüş.",
+    "Annesi onu kapıda kocaman bir sarılmayla karşılamış.",
+    "Sen de yabancılarla konuşmaz, annenin sözünü dinlersin, değil mi?"
+   ]
+  },
+  {
+   "t": "Altın Saçlı Kız ve Üç Ayı",
+   "d": "Klasik masal, uzun",
+   "s": [
+    "Bir varmış, bir yokmuş. Ormanın içinde küçük, şirin bir evde üç ayı yaşarmış.",
+    "Kocaman bir Baba Ayı, orta boy bir Anne Ayı ve minicik bir Yavru Ayı.",
+    "Bir sabah Anne Ayı kahvaltı için sıcak bir çorba pişirmiş.",
+    "Çorba çok sıcakmış. Ayılar demişler ki: Çorba soğuyana kadar ormanda yürüyüş yapalım.",
+    "O sırada altın sarısı saçlı küçük bir kız ormanda dolaşıyormuş.",
+    "Ayıların evini görmüş, kapı açıkmış, içeri girmiş.",
+    "Masada üç kase çorba varmış: kocaman bir kase, orta boy bir kase, minicik bir kase.",
+    "Kocaman kasedeki çorbayı tatmış: Ay, bu çok sıcak!",
+    "Orta boy kasedeki çorbayı tatmış: Ay, bu çok soğuk!",
+    "Minicik kasedeki çorbayı tatmış: Mmm, bu tam yerinde! Ve hepsini yemiş.",
+    "Sonra oturmak istemiş. Üç sandalye varmış.",
+    "Kocaman sandalye çok sertmiş. Orta boy sandalye çok yumuşakmış.",
+    "Minicik sandalye tam yerindeymiş. Ama Altın Saçlı Kız oturunca, çat! Sandalye kırılmış.",
+    "Kız yorulmuş, yukarı çıkmış. Orada üç yatak varmış.",
+    "Kocaman yatak çok yüksekmiş. Orta boy yatak çok alçakmış.",
+    "Minicik yatak tam yerindeymiş. Kız yatmış ve mışıl mışıl uyumuş.",
+    "Biraz sonra üç ayı eve dönmüş.",
+    "Baba Ayı kalın sesiyle demiş ki: Biri benim çorbamı tatmış!",
+    "Anne Ayı demiş ki: Biri benim çorbamı da tatmış!",
+    "Yavru Ayı ince sesiyle demiş ki: Biri benim çorbamı tatmış ve hepsini bitirmiş!",
+    "Sonra sandalyelere bakmışlar.",
+    "Yavru Ayı demiş ki: Biri benim sandalyeme oturmuş ve kırmış! Ve biraz ağlamış.",
+    "Sonra yukarı çıkmışlar.",
+    "Yavru Ayı bağırmış: Biri benim yatağımda yatıyor, hem de hâlâ orada!",
+    "Altın Saçlı Kız uyanmış ve üç ayıyı görünce çok şaşırmış.",
+    "Ama ayılar ona kızmamış, sadece merakla bakıyorlarmış.",
+    "Altın Saçlı Kız demiş ki: Özür dilerim. İzin almadan girdim, çorbanı yedim ve sandalyeni kırdım.",
+    "Yavru Ayı demiş ki: Özür dilediğin için teşekkür ederim.",
+    "Altın Saçlı Kız, Baba Ayı ile birlikte minicik sandalyeyi tamir etmiş.",
+    "Anne Ayı yeni bir çorba pişirmiş ve dördü birlikte yemişler.",
+    "Altın Saçlı Kız ile Yavru Ayı çok iyi arkadaş olmuşlar.",
+    "O günden sonra Altın Saçlı Kız ayıların evine hep kapıyı çalarak gelmiş.",
+    "Sen de bir yere girmeden önce kapıyı çalar mısın? Hadi çalalım: tık tık tık!"
+   ]
+  },
+  {
+   "t": "Kocaman Şalgam",
+   "d": "Halk masalı, uzun",
+   "s": [
+    "Bir varmış, bir yokmuş. Bir köyde bir dede yaşarmış.",
+    "Dede bahçesine küçük bir şalgam tohumu ekmiş.",
+    "Her gün sulamış: şırıl şırıl. Güneş de her gün ısıtmış.",
+    "Şalgam büyümüş, büyümüş, büyümüş ve kocaman olmuş!",
+    "Dede demiş ki: Bu şalgamı çıkarıp akşam yemeği yapalım.",
+    "Dede şalgamı tutmuş ve çekmiş. Çekmiş, çekmiş, hıııh! Ama şalgam çıkmamış.",
+    "Dede nineyi çağırmış: Nine, nine, gel yardım et!",
+    "Nine dedeyi tutmuş, dede şalgamı tutmuş.",
+    "Çekmişler, çekmişler, hıııh! Ama şalgam yine çıkmamış.",
+    "Nine torunu çağırmış: Torun, torun, gel yardım et!",
+    "Torun nineyi tutmuş, nine dedeyi tutmuş, dede şalgamı tutmuş.",
+    "Çekmişler, çekmişler, hıııh! Ama şalgam yine çıkmamış.",
+    "Torun köpeği çağırmış: Köpek, köpek, gel yardım et! Hav hav, gelmiş köpek.",
+    "Köpek torunu tutmuş, torun nineyi tutmuş, nine dedeyi tutmuş, dede şalgamı tutmuş.",
+    "Çekmişler, çekmişler, hıııh! Ama şalgam yine çıkmamış.",
+    "Köpek kediyi çağırmış: Kedi, kedi, gel yardım et! Miyav, gelmiş kedi.",
+    "Kedi köpeği tutmuş, köpek torunu tutmuş, torun nineyi, nine dedeyi, dede şalgamı tutmuş.",
+    "Çekmişler, çekmişler, hıııh! Ama şalgam yine çıkmamış.",
+    "Kedi minik fareyi çağırmış: Fare, fare, gel yardım et! Cik cik, gelmiş fare.",
+    "Herkes gülmüş: Bu minicik fare ne yapabilir ki?",
+    "Fare kediyi tutmuş, kedi köpeği, köpek torunu, torun nineyi, nine dedeyi, dede şalgamı tutmuş.",
+    "Hep birlikte çekmişler, çekmişler, hıııııh!",
+    "Ve pat! Kocaman şalgam topraktan çıkmış.",
+    "Herkes yere yuvarlanmış ve kahkahalarla gülmüş.",
+    "Dede demiş ki: Minicik fare olmasaydı başaramazdık!",
+    "Nine şalgamdan kocaman bir tencere çorba yapmış.",
+    "Dede, nine, torun, köpek, kedi ve fare hep birlikte oturup çorbayı içmişler.",
+    "Birlikte çalışınca en zor işler bile kolaylaşırmış.",
+    "Hadi sen de çek bakalım: hıııh! Çok güçlüsün!"
+   ]
+  },
+  {
+   "t": "Tavşan ile Kaplumbağa",
+   "d": "Ezop masalı, uzun",
+   "s": [
+    "Bir varmış, bir yokmuş. Yeşil bir çayırda hızlı mı hızlı bir tavşan yaşarmış.",
+    "Tavşan her gün herkese demiş ki: Ben dünyanın en hızlısıyım!",
+    "Aynı çayırda yavaş yavaş yürüyen bir kaplumbağa da varmış.",
+    "Tavşan kaplumbağaya gülmüş: Sen çok yavaşsın, bir yere vardığın yok!",
+    "Kaplumbağa sakin sakin demiş ki: Gel o zaman yarışalım.",
+    "Tavşan kahkaha atmış: Benimle mi? Peki, yarışalım!",
+    "Bütün hayvanlar yarışı izlemeye gelmiş. Baykuş hakem olmuş.",
+    "Bitiş çizgisi tepedeki büyük ağacın yanıymış.",
+    "Baykuş saymış: Bir, iki, üç, başla!",
+    "Tavşan rüzgâr gibi fırlamış: vınnn! Bir anda gözden kaybolmuş.",
+    "Kaplumbağa ise adım adım yürümeye başlamış: tıpış, tıpış, tıpış.",
+    "Tavşan yolun yarısına gelince arkasına bakmış. Kaplumbağa görünmüyormuş bile.",
+    "Kaplumbağa çok yavaş, demiş tavşan. Biraz dinleneyim.",
+    "Bir ağacın gölgesine uzanmış. Rüzgâr serinmiş, kuşlar ninni söylüyormuş.",
+    "Tavşanın gözleri kapanmış ve horul horul uyumuş.",
+    "Kaplumbağa ise hiç durmamış. Tıpış, tıpış, tıpış.",
+    "Güneş yükselmiş, kaplumbağa yürümüş. Biraz yorulmuş ama yine de yürümüş.",
+    "Uyuyan tavşanın yanından sessizce geçmiş.",
+    "Adım adım, adım adım, tepeye doğru tırmanmış.",
+    "Hayvanlar bağırmaya başlamış: Hadi kaplumbağa, hadi, az kaldı!",
+    "Bu sesler tavşanı uyandırmış. Gözlerini açmış ve kaplumbağayı tepede görmüş.",
+    "Eyvah! demiş ve var gücüyle koşmuş: vınnnn!",
+    "Ama kaplumbağa bitiş çizgisini çoktan geçmiş!",
+    "Bütün hayvanlar alkışlamış: Yaşasın kaplumbağa!",
+    "Tavşan nefes nefese gelmiş ve utanmış.",
+    "Kaplumbağayı tebrik etmiş: Sen kazandın. Ben de bir şey öğrendim.",
+    "Kaplumbağa gülümsemiş: Yavaş da olsa, vazgeçmeden devam eden kazanır.",
+    "O günden sonra tavşan kimseye gülmemiş ve kaplumbağayla en iyi arkadaş olmuşlar.",
+    "Sen de bir işi bitirene kadar vazgeçmez misin? Aferin sana!"
+   ]
+  },
+  {
+   "t": "Aslan ile Fare",
+   "d": "Ezop masalı",
+   "s": [
+    "Bir varmış, bir yokmuş. Ormanın kralı kocaman bir aslan varmış.",
+    "Bir gün aslan bir ağacın altında uyuyormuş.",
+    "Minicik bir fare oynarken yanlışlıkla aslanın burnunun üstünden geçmiş.",
+    "Aslan uyanmış ve fareyi kocaman patisiyle yakalamış.",
+    "Fare titremiş: Lütfen beni bırak, aslan kral. Bir gün sana yardım ederim.",
+    "Aslan gülmüş: Sen mi? Bu kadar minicikken bana nasıl yardım edeceksin?",
+    "Ama aslan iyi kalpliymiş. Patisini açmış ve fareyi bırakmış.",
+    "Teşekkür ederim! demiş fare ve koşarak gitmiş.",
+    "Birkaç gün sonra aslan ormanda yürürken bir avcının ağına takılmış.",
+    "Ağdan kurtulmaya çalışmış ama ağ iyice dolanmış.",
+    "Aslan yardım istemek için kocaman kükremiş: Rooaaar!",
+    "Fare bu sesi duymuş ve hemen koşmuş: Geliyorum aslan kral!",
+    "Fare minik keskin dişleriyle ağın iplerini kemirmeye başlamış: kırt kırt kırt.",
+    "Bir ip kopmuş, iki ip kopmuş, üç ip kopmuş.",
+    "Sonunda ağda kocaman bir delik açılmış ve aslan dışarı çıkmış.",
+    "Aslan çok sevinmiş: Teşekkür ederim minik dostum! Sen beni kurtardın.",
+    "Fare gülümsemiş: Gördün mü? Küçükler de büyük yardımlar yapabilir.",
+    "O günden sonra aslan ile fare en iyi arkadaş olmuşlar.",
+    "Aslan fareyi sırtına bindirmiş ve birlikte ormanı gezmişler.",
+    "Sen de küçücüksün ama çok yardımseversin, değil mi?"
+   ]
+  },
+  {
+   "t": "Çirkin Ördek Yavrusu",
+   "d": "Andersen masalı, uzun",
+   "s": [
+    "Bir varmış, bir yokmuş. Bir gölün kenarında anne ördek yumurtalarının üstünde oturuyormuş.",
+    "Bir gün yumurtalar çatlamaya başlamış: çıt, çıt, çıt!",
+    "Minik sarı ördek yavruları çıkmış: vak, vak, vak!",
+    "Ama bir yumurta daha büyükmüş ve hâlâ çatlamamış.",
+    "Sonunda o da çatlamış ve içinden gri, büyük, farklı bir yavru çıkmış.",
+    "Diğer yavrular demiş ki: Bu bize hiç benzemiyor!",
+    "Gri yavru çok üzülmüş. Kimse onunla oynamak istemiyormuş.",
+    "Bir gün gri yavru gölden uzaklaşmış ve yalnız başına yola çıkmış.",
+    "Kurbağaya sormuş: Benimle arkadaş olur musun? Kurbağa vırak deyip suya atlamış.",
+    "Tavuklara sormuş: Benimle oynar mısınız? Tavuklar gıt gıt gıdak deyip gitmiş.",
+    "Sonbahar gelmiş, yapraklar sararmış.",
+    "Gri yavru gökyüzünde uçan, kocaman beyaz kuşlar görmüş.",
+    "Ne kadar güzeller! Keşke ben de onlar gibi olsaydım, diye düşünmüş.",
+    "Sonra kış gelmiş. Kar yağmış, göl buz tutmuş.",
+    "İyi kalpli bir çiftçi gri yavruyu bulmuş ve sıcak evine götürmüş.",
+    "Gri yavru bütün kış orada ısınmış, yemek yemiş ve büyümüş.",
+    "Sonra bahar gelmiş. Çiçekler açmış, güneş parlamış.",
+    "Gri yavru göle gitmiş ve kanatlarını açmış. Kanatları ne kadar da büyümüş!",
+    "Gölde o güzel beyaz kuşları görmüş. Bunlar kuğuymuş.",
+    "Kuğular ona doğru yüzmüş ve demişler ki: Hoş geldin kardeşimiz!",
+    "Gri yavru şaşırmış ve suya bakmış.",
+    "Suda kendi yansımasını görmüş: Artık gri değilmiş, bembeyaz, güzel bir kuğu olmuş!",
+    "Meğer o hiç ördek değilmiş, bir kuğu yavrusuymuş.",
+    "Yeni kardeşleriyle birlikte gölde yüzmüş, gökyüzünde uçmuş.",
+    "Gölün kenarındaki çocuklar alkışlamış: Bakın, ne güzel bir kuğu!",
+    "Kuğu çok mutluymuş. Ama hiç kibirlenmemiş, herkese nazik davranmış.",
+    "Herkes farklıdır ve herkes güzeldir. Sen de çok güzelsin!"
+   ]
+  },
+  {
+   "t": "Küçük Kırmızı Tavuk",
+   "d": "Halk masalı",
+   "s": [
+    "Bir varmış, bir yokmuş. Bir çiftlikte küçük kırmızı bir tavuk yaşarmış.",
+    "Tavuğun arkadaşları bir kedi, bir köpek ve bir ördekmiş.",
+    "Bir gün tavuk yerde birkaç buğday tanesi bulmuş.",
+    "Bu buğdayı kim ekecek? diye sormuş.",
+    "Ben değil, demiş kedi. Ben değil, demiş köpek. Ben değil, demiş ördek.",
+    "O zaman ben ekerim, demiş küçük kırmızı tavuk. Ve buğdayı ekmiş.",
+    "Buğday büyümüş, sararmış. Bu buğdayı kim biçecek? diye sormuş tavuk.",
+    "Ben değil, demiş kedi. Ben değil, demiş köpek. Ben değil, demiş ördek.",
+    "O zaman ben biçerim, demiş tavuk. Ve buğdayı biçmiş.",
+    "Bu buğdayı değirmene kim götürecek? diye sormuş tavuk.",
+    "Ben değil, ben değil, ben değil, demiş üç arkadaş.",
+    "O zaman ben götürürüm, demiş tavuk. Değirmende buğday un olmuş.",
+    "Bu unla ekmeği kim yapacak? diye sormuş tavuk.",
+    "Ben değil, ben değil, ben değil, demiş üç arkadaş yine.",
+    "O zaman ben yaparım, demiş tavuk. Hamuru yoğurmuş ve fırına koymuş.",
+    "Biraz sonra çiftliği nefis bir ekmek kokusu sarmış. Mmm!",
+    "Bu sıcacık ekmeği kim yiyecek? diye sormuş tavuk.",
+    "Ben! Ben! Ben! demiş kedi, köpek ve ördek.",
+    "Tavuk demiş ki: Bana hiç yardım etmediniz ama.",
+    "Üç arkadaş utanmış: Haklısın, özür dileriz. Bir dahakine yardım edeceğiz.",
+    "Küçük kırmızı tavuk iyi kalpliymiş: Peki, bu sefer paylaşalım, demiş.",
+    "Hepsi birlikte sıcak ekmeği yemişler.",
+    "Ertesi gün tavuk yine buğday ekerken kedi, köpek ve ördek koşa koşa gelmiş: Biz de yardım edelim!",
+    "Birlikte çalışmışlar, birlikte gülmüşler, birlikte yemişler.",
+    "Sen de evde yardım eder misin? Oyuncaklarını toplamak da bir yardımdır!"
+   ]
+  }
+ ],
+ "sounds": [
+  {
+   "h": "Hayvanlar",
+   "quiz": true,
+   "items": [
+    {
+     "n": "Kedi",
+     "f": "kedi",
+     "say": "Kedi miyav der!",
+     "c": "#FFE0B2"
+    },
+    {
+     "n": "Köpek",
+     "f": "kopek",
+     "say": "Köpek hav hav der!",
+     "c": "#D7CCC8"
+    },
+    {
+     "n": "İnek",
+     "f": "inek",
+     "say": "İnek möö der!",
+     "c": "#F5F5F5"
+    },
+    {
+     "n": "Koyun",
+     "f": "koyun",
+     "say": "Koyun mee der!",
+     "c": "#ECEFF1"
+    },
+    {
+     "n": "Keçi",
+     "f": "keci",
+     "say": "Keçi meee der!",
+     "c": "#E6EE9C"
+    },
+    {
+     "n": "Ördek",
+     "f": "ordek",
+     "say": "Ördek vak vak der!",
+     "c": "#FFF59D"
+    },
+    {
+     "n": "Civciv",
+     "f": "civciv",
+     "say": "Civciv cik cik der!",
+     "c": "#FFF176"
+    },
+    {
+     "n": "Kuş",
+     "f": "kus",
+     "say": "Kuş cik cik öter!",
+     "c": "#B3E5FC"
+    },
+    {
+     "n": "Horoz",
+     "f": "horoz",
+     "say": "Horoz üürüü üüü diye öter!",
+     "c": "#FFCCBC"
+    },
+    {
+     "n": "Baykuş",
+     "f": "baykus",
+     "say": "Baykuş huu huu der!",
+     "c": "#C5CAE9"
+    },
+    {
+     "n": "Kurbağa",
+     "f": "kurbaga",
+     "say": "Kurbağa vırak vırak der!",
+     "c": "#C8E6C9"
+    },
+    {
+     "n": "Arı",
+     "f": "ari",
+     "say": "Arı vızz vızz der!",
+     "c": "#FFE082"
+    },
+    {
+     "n": "At",
+     "f": "at",
+     "say": "At iiihihi diye kişner!",
+     "c": "#D7B899"
+    },
+    {
+     "n": "Aslan",
+     "f": "aslan",
+     "say": "Aslan rooar diye kükrer!",
+     "c": "#FFD180"
+    },
+    {
+     "n": "Domuz",
+     "f": "domuz",
+     "say": "Domuz oink oink der!",
+     "c": "#F8BBD0"
+    },
+    {
+     "n": "Fil",
+     "f": "fil",
+     "say": "Fil hortumuyla tuuu der!",
+     "c": "#CFD8DC"
+    },
+    {
+     "n": "Yılan",
+     "f": "yilan",
+     "say": "Yılan tısss der!",
+     "c": "#DCEDC8"
+    },
+    {
+     "n": "Fare",
+     "f": "fare",
+     "say": "Fare cik cik der!",
+     "c": "#E0E0E0"
+    }
+   ]
+  },
+  {
+   "h": "Taşıtlar ve eğlenceli sesler",
+   "items": [
+    {
+     "n": "Tren",
+     "f": "tren",
+     "say": "Tren çuf çuf, düüüt!",
+     "c": "#BBDEFB"
+    },
+    {
+     "n": "Araba",
+     "f": "araba",
+     "say": "Araba korna çalar: dıt dıııt!",
+     "c": "#FFCDD2"
+    },
+    {
+     "n": "İtfaiye",
+     "f": "itfaiye",
+     "say": "İtfaiye geliyor: diii duuu diii duuu!",
+     "c": "#EF9A9A"
+    },
+    {
+     "n": "Uçak",
+     "f": "ucak",
+     "say": "Uçak gökyüzünde vınnn diye uçar!",
+     "c": "#E1F5FE"
+    },
+    {
+     "n": "Saat",
+     "f": "saat",
+     "say": "Saat tik tak, tik tak!",
+     "c": "#F0F4C3"
+    },
+    {
+     "n": "Zil",
+     "f": "zil",
+     "say": "Ding dong, kapıda kim var?",
+     "c": "#FFF9C4"
+    },
+    {
+     "n": "Boing",
+     "f": "boing",
+     "say": "Boing boing, zıpla zıpla!",
+     "c": "#E1BEE7"
+    },
+    {
+     "n": "Alkış",
+     "f": "alkis",
+     "say": "Yaşasın! Alkışlar sana!",
+     "c": "#FFECB3"
+    },
+    {
+     "n": "Robot",
+     "f": "robot",
+     "say": "Bip bop, ben bir robotum!",
+     "c": "#B2EBF2"
+    }
    ]
   }
  ]

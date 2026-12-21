@@ -3,3 +3,4 @@ android/RobotSes.apk
 *.keystore
 *.jks
 android/*.idsig
+__pycache__/
