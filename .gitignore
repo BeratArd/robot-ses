@@ -1,0 +1,5 @@
+android/build/
+android/RobotSes.apk
+*.keystore
+*.jks
+android/*.idsig

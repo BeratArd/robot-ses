@@ -1,0 +1,259 @@
+{
+ "version": 1,
+ "talk": [
+  {
+   "h": "Merhaba",
+   "items": [
+    "Merhaba {ad}! Ben robot arkadaşın.",
+    "Günaydın {ad}! İyi uyudun mu?",
+    "Bugün nasılsın?",
+    "Bana el sallar mısın?",
+    "Çak bir beşlik!",
+    "Bir sarılma alabilir miyim?",
+    "Hoş geldin {ad}!",
+    "Görüşürüz, hoşça kal!"
+   ]
+  },
+  {
+   "h": "Oyun",
+   "items": [
+    "Hadi saklambaç oynayalım! Bir, iki, üç, sobe!",
+    "Birlikte sayalım: bir, iki, üç, dört, beş!",
+    "Hadi zıplayalım! Hop, hop, hop!",
+    "Kedi nasıl ses çıkarır? Miyav!",
+    "Köpek nasıl havlar? Hav hav!",
+    "İnek ne der? Möö!",
+    "Bana kırmızı bir şey gösterir misin?",
+    "Burnun nerede? Göster bakalım!",
+    "Hadi dans edelim!",
+    "Birlikte kule yapalım mı?"
+   ]
+  },
+  {
+   "h": "Yemek ve su",
+   "items": [
+    "Yemek zamanı! Afiyet olsun.",
+    "Bir yudum su içer misin?",
+    "Bir kaşık daha, aferin!",
+    "Sebzeler seni güçlü yapar.",
+    "Yemekten önce ellerimizi yıkayalım."
+   ]
+  },
+  {
+   "h": "Temizlik",
+   "items": [
+    "Çişin geldi mi? Hadi tuvalete gidelim.",
+    "Dişlerimizi fırçalayalım: fırça fırça, pırıl pırıl!",
+    "Banyo zamanı! Köpükler geliyor.",
+    "Oyuncakları birlikte toplayalım mı?",
+    "Ayakkabılarını giyelim."
+   ]
+  },
+  {
+   "h": "Uyku",
+   "items": [
+    "Uyku zamanı geldi {ad}.",
+    "Pijamalarını giyelim mi?",
+    "Gözlerini kapat, derin bir nefes al.",
+    "İyi geceler {ad}, tatlı rüyalar.",
+    "Seni çok seviyorum."
+   ]
+  },
+  {
+   "h": "Duygular",
+   "items": [
+    "Mutlu musun, üzgün müsün?",
+    "Üzüldün mü? Gel sarılalım.",
+    "Ağlamak sorun değil, ben buradayım.",
+    "Kızınca nefes alalım: çiçeği koklayalım, mumu üfleyelim.",
+    "Sen çok güzel gülüyorsun!"
+   ]
+  },
+  {
+   "h": "Aferin",
+   "items": [
+    "Aferin sana!",
+    "Harika iş çıkardın!",
+    "Çok cesursun!",
+    "Paylaştığın için teşekkür ederim.",
+    "Bip bop! Süpersin!"
+   ]
+  },
+  {
+   "h": "Sorular",
+   "items": [
+    "Bugün ne yaptın?",
+    "En sevdiğin renk hangisi?",
+    "En sevdiğin hayvan hangisi?",
+    "Karnın aç mı?",
+    "Bu ne renk?",
+    "Kaç parmağın var? Sayalım mı?"
+   ]
+  }
+ ],
+ "stories": [
+  {
+   "t": "Robot Bip uyuyamıyor",
+   "d": "Uyku öncesi, sakin",
+   "s": [
+    "Bir varmış, bir yokmuş.",
+    "Küçük bir robot varmış, adı Bip.",
+    "Bir gece Bip bir türlü uyuyamamış.",
+    "Işıkları yanıp sönüyormuş: bip, bip, bip.",
+    "Annesi Robot Bop gelmiş ve demiş ki: Hadi birlikte nefes alalım.",
+    "Bip burnundan yavaşça nefes almış.",
+    "Sonra ağzından yavaşça üflemiş: fuuu.",
+    "Işıkları bir yanmış, bir sönmüş, sonra iyice yavaşlamış.",
+    "Bop ona bir şarkı mırıldanmış: mmm, mmm.",
+    "Bip’in gözleri ağır ağır kapanmış.",
+    "İyi geceler Bip, iyi geceler Bop.",
+    "Sen de gözlerini kapatıp nefes almak ister misin?"
+   ]
+  },
+  {
+   "t": "Tavşan Pıtpıt’ın havucu",
+   "d": "Paylaşmak",
+   "s": [
+    "Ormanda Pıtpıt adında küçük bir tavşan yaşarmış.",
+    "Pıtpıt bahçesinde kocaman, turuncu bir havuç bulmuş.",
+    "Çekmiş, çekmiş, havuç çıkmamış.",
+    "Kirpi gelmiş, o da çekmiş. Havuç yine çıkmamış.",
+    "Sincap gelmiş, hep birlikte çekmişler: hıııh!",
+    "Havuç pat diye çıkmış, hepsi yere yuvarlanmış.",
+    "Hepsi kahkahalarla gülmüş.",
+    "Pıtpıt demiş ki: Bu havucu birlikte çıkardık, birlikte yiyelim.",
+    "Havucu üçe bölmüşler, kıtır kıtır yemişler.",
+    "Paylaşınca havuç daha da tatlı olmuş."
+   ]
+  },
+  {
+   "t": "Kedi Minnoş ve kırmızı top",
+   "d": "Renkler ve oyun",
+   "s": [
+    "Minnoş adında beyaz bir kedi varmış.",
+    "Minnoş’un kırmızı bir topu varmış.",
+    "Top yuvarlanmış, yuvarlanmış, mavi kanepenin altına girmiş.",
+    "Minnoş patisini uzatmış: miyav, gel topum!",
+    "Top bu sefer sarı halının üstüne kaçmış.",
+    "Minnoş zıplamış: hop!",
+    "Sonra top yeşil yastığın arkasına saklanmış.",
+    "Minnoş yastığı itmiş ve topu bulmuş.",
+    "Buldum! demiş Minnoş, mırr mırr.",
+    "Senin de bir topun var mı? Ne renk?"
+   ]
+  },
+  {
+   "t": "Ayıcık Bal dişlerini fırçalıyor",
+   "d": "Diş fırçalama",
+   "s": [
+    "Ayıcık Bal akşam yemeğini bitirmiş.",
+    "Annesi demiş ki: Dişlerimizi fırçalama zamanı.",
+    "Bal fırçasını almış, üstüne biraz macun koymuş.",
+    "Önce üst dişler: fırça fırça, yukarı aşağı.",
+    "Sonra alt dişler: fırça fırça, ileri geri.",
+    "Dili de unutmamış: gıdı gıdı!",
+    "Sonra suyla ağzını çalkalamış: gargara.",
+    "Aynaya bakmış, dişleri pırıl pırıl parlıyormuş.",
+    "Bal kocaman gülümsemiş.",
+    "Sen de dişlerini Bal gibi fırçalar mısın?"
+   ]
+  },
+  {
+   "t": "Yağmur damlası Damla",
+   "d": "Doğa ve yağmur",
+   "s": [
+    "Gökyüzünde bir bulut varmış.",
+    "Bulutun içinde minik bir damla yaşarmış, adı Damla.",
+    "Bir gün Damla aşağı süzülmüş: tıp, tıp, tıp.",
+    "Bir yaprağın üstüne düşmüş, kaymış.",
+    "Sonra bir çiçeğe konmuş.",
+    "Çiçek demiş ki: Teşekkürler Damla, çok susamıştım.",
+    "Damla küçük bir su birikintisine katılmış.",
+    "Çocuklar çizmeleriyle gelip zıplamış: şap, şap!",
+    "Sonra güneş çıkmış, Damla ısınmış.",
+    "Ve yavaşça yine buluta uçmuş. Görüşürüz Damla!"
+   ]
+  },
+  {
+   "t": "Küçük tren Çuf Çuf",
+   "d": "Saymak",
+   "s": [
+    "Çuf Çuf adında küçük, mavi bir tren varmış.",
+    "Çuf Çuf her sabah istasyona gidermiş.",
+    "İlk durakta bir ördek binmiş. Bir!",
+    "İkinci durakta iki kuzu binmiş. Bir, iki!",
+    "Üçüncü durakta üç tavşan binmiş. Bir, iki, üç!",
+    "Tren biraz ağırlaşmış ama Çuf Çuf pes etmemiş.",
+    "Yapabilirim, yapabilirim! demiş.",
+    "Tepeyi çıkmış ve düüüt diye öttürmüş.",
+    "Bütün yolcular el sallamış.",
+    "Hadi sen de düdük çal: düüüt düüüt!"
+   ]
+  },
+  {
+   "t": "Ördek Vakvak arkadaş arıyor",
+   "d": "Arkadaşlık",
+   "s": [
+    "Gölde küçük bir ördek varmış, adı Vakvak.",
+    "Vakvak bir arkadaş arıyormuş.",
+    "Önce kurbağaya sormuş: Benimle oynar mısın?",
+    "Kurbağa vırak vırak demiş ve suya atlamış.",
+    "Sonra balığa sormuş. Balık blup demiş ve yüzüp gitmiş.",
+    "Vakvak biraz üzülmüş.",
+    "Derken bir ses duymuş: vak vak!",
+    "Başka bir küçük ördekmiş bu.",
+    "Benimle oynar mısın? diye sormuş Vakvak.",
+    "Tabii ki! demiş yeni arkadaşı.",
+    "İkisi birlikte yüzmüş, birlikte vaklamışlar."
+   ]
+  },
+  {
+   "t": "Kaplumbağa Tosbi",
+   "d": "Sabır",
+   "s": [
+    "Tosbi adında yavaş bir kaplumbağa varmış.",
+    "Tosbi tepedeki elma ağacına gitmek istiyormuş.",
+    "Bir adım atmış. Bir adım daha.",
+    "Kelebek yanından uçup geçmiş: Hızlı ol Tosbi!",
+    "Tosbi gülümsemiş: Ben yavaş ama durmadan giderim.",
+    "Adım adım, yavaş yavaş yürümüş.",
+    "Yolda çiçekleri koklamış, kuşları dinlemiş.",
+    "Ve sonunda elma ağacına varmış.",
+    "Ağaçtan kıpkırmızı bir elma düşmüş: pat!",
+    "Tosbi elmasını afiyetle yemiş. Aferin Tosbi!"
+   ]
+  },
+  {
+   "t": "Ay Dede’ye iyi geceler",
+   "d": "Uyku öncesi",
+   "s": [
+    "Akşam olmuş, gökyüzü kararmış.",
+    "Pencereden Ay Dede gülümsüyormuş.",
+    "Yıldızlar tek tek yanmış: bir, iki, üç.",
+    "Kuşlar yuvalarına dönmüş.",
+    "Kediler sepetlerine kıvrılmış.",
+    "Çiçekler yapraklarını kapatmış.",
+    "Oyuncaklar da kutularında uyumaya hazırmış.",
+    "İyi geceler kuşlar. İyi geceler kediler.",
+    "İyi geceler yıldızlar. İyi geceler Ay Dede.",
+    "Ve iyi geceler sana, tatlı rüyalar."
+   ]
+  },
+  {
+   "t": "Renkli balonlar",
+   "d": "Renkler",
+   "s": [
+    "Parkta bir balonculu amca varmış.",
+    "Elinde rengârenk balonlar varmış.",
+    "Kırmızı balon, tıpkı bir çilek gibi.",
+    "Sarı balon, tıpkı güneş gibi.",
+    "Mavi balon, tıpkı gökyüzü gibi.",
+    "Yeşil balon, tıpkı çimenler gibi.",
+    "Rüzgâr esmiş, balonlar dans etmiş: vuuuu.",
+    "Amca her çocuğa bir balon vermiş.",
+    "Çocuklar balonlarıyla koşmuş, gülmüş.",
+    "Sen hangi rengi seçerdin?"
+   ]
+  }
+ ]
+}
