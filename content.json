@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "talk": [
   {
    "h": "Merhaba",
@@ -617,24 +617,6 @@
      "c": "#ECEFF1"
     },
     {
-     "n": "Keçi",
-     "f": "keci",
-     "say": "Keçi meee der!",
-     "c": "#E6EE9C"
-    },
-    {
-     "n": "Ördek",
-     "f": "ordek",
-     "say": "Ördek vak vak der!",
-     "c": "#FFF59D"
-    },
-    {
-     "n": "Civciv",
-     "f": "civciv",
-     "say": "Civciv cik cik der!",
-     "c": "#FFF176"
-    },
-    {
      "n": "Tavuk",
      "f": "tavuk_g",
      "say": "Tavuk gıt gıt gıdak der!",
@@ -653,12 +635,6 @@
      "c": "#FFCCBC"
     },
     {
-     "n": "Baykuş",
-     "f": "baykus",
-     "say": "Baykuş huu huu der!",
-     "c": "#C5CAE9"
-    },
-    {
      "n": "Karga",
      "f": "karga_g",
      "say": "Karga gak gak der!",
@@ -669,48 +645,6 @@
      "f": "kurbaga_g",
      "say": "Kurbağa vırak vırak der!",
      "c": "#C8E6C9"
-    },
-    {
-     "n": "Arı",
-     "f": "ari",
-     "say": "Arı vızz vızz der!",
-     "c": "#FFE082"
-    },
-    {
-     "n": "At",
-     "f": "at",
-     "say": "At iiihihi diye kişner!",
-     "c": "#D7B899"
-    },
-    {
-     "n": "Aslan",
-     "f": "aslan",
-     "say": "Aslan rooar diye kükrer!",
-     "c": "#FFD180"
-    },
-    {
-     "n": "Domuz",
-     "f": "domuz",
-     "say": "Domuz oink oink der!",
-     "c": "#F8BBD0"
-    },
-    {
-     "n": "Fil",
-     "f": "fil",
-     "say": "Fil hortumuyla tuuu der!",
-     "c": "#CFD8DC"
-    },
-    {
-     "n": "Yılan",
-     "f": "yilan",
-     "say": "Yılan tısss der!",
-     "c": "#DCEDC8"
-    },
-    {
-     "n": "Fare",
-     "f": "fare",
-     "say": "Fare cik cik der!",
-     "c": "#E0E0E0"
     }
    ]
   },
