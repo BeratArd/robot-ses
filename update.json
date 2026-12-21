@@ -1,7 +1,7 @@
 {
- "versionCode": 4,
- "versionName": "2.2",
+ "versionCode": 5,
+ "versionName": "2.3",
  "apk": "https://raw.githubusercontent.com/BeratArd/robot-ses/main/apk/RobotSes.apk",
- "sha256": "56c796d01910776ef7dbd715342f0e93209d2b2d9e33faf2fbcc9dca9fa2df6b",
- "notes": "Hayvan ve taşıt sesleri, Bu hangi hayvan bilmecesi, 8 uzun masal, tekerlemeler ve Bluetooth hoparlör ayarı."
+ "sha256": "f0c33573bdfa8ce6eb75204237ddc4eb75880706e06870456eef0aade9fb26c2",
+ "notes": "Yeni ses: Minik yaratık! Uydurma dilde konuşur, sonra Türkçesini söyler."
 }

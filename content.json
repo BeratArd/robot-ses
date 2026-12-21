@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "talk": [
   {
    "h": "Merhaba",
@@ -27,6 +27,27 @@
     "Robot gibi yürüyelim: tak, tak, tak!",
     "Biraz dinlenmem lazım. Hıııı, uyku modu.",
     "Uyandım! Günaydın {ad}!"
+   ]
+  },
+  {
+   "h": "Minik yaratık",
+   "voice": "yaratik",
+   "items": [
+    "Bibu lalo pamba! Yani: merhaba {ad}!",
+    "Tiki tiki pom! Yani: hadi oyun oynayalım!",
+    "Mumu nana yamyam! Yani: karnım acıktı!",
+    "Hihihi! Gıdı gıdı gıdı!",
+    "Pupu lili, pupu lala! Yani: seni çok seviyorum!",
+    "Hopi hopi, zıpzıp! Yani: hadi zıplayalım!",
+    "Lalala, dansi dansi! Yani: hadi dans edelim!",
+    "Biri iki üçü, pampa pampa! Yani: hadi birlikte sayalım: bir, iki, üç!",
+    "Yupii! Balala kiki! Yani: yaşasın, başardın!",
+    "Ooo, kukuli kukuli! Yani: sen ne kadar tatlısın!",
+    "Mimi şapır şupur! Yani: hadi ellerimizi yıkayalım!",
+    "Çakı çakı beşlik! Yani: çak bir beşlik!",
+    "Uuuuh! Kokoko boba! Yani: vay canına, harika!",
+    "Ninni nanni, mışıl mışıl. Yani: uyku zamanı geldi.",
+    "Hoşça bubu, bay bay! Yani: görüşürüz {ad}!"
    ]
   },
   {

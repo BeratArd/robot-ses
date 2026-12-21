@@ -90,7 +90,10 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
     final RobotSpeaker.Settings S = new RobotSpeaker.Settings();
 
     /* ses türü: 0 robot, 1 ince ses, 2 normal */
-    static final String[] MODES = {"Robot", "İnce ses", "Normal"};
+    static final String[] MODES = {"Robot", "İnce ses", "Normal", "Yaratık"};
+    static final String[] MODE_HI = {"Bip bop. Ben robot sesiyim.", "Merhaba {ad}! Ben ince sesim.", "Merhaba {ad}! Ben normal sesim.", "Bibu lalo! Merhaba {ad}! Ben minik yaratığım, hihihi!"};
+    int forceMode = -1;
+    final ArrayList<String> talkVoice = new ArrayList<String>();
     int mode = 0, cols = 3, tab = 0;
     float incePitch = 1.7f;
     String childName = "";
@@ -517,13 +520,13 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
             b.setLayoutParams(l);
             b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
                 mode = k; save(); renderMode(); warmBoard();
-                say(fill(k == 0 ? "Bip bop. Ben robot sesiyim." : k == 1 ? "Merhaba {ad}! Ben ince sesim." : "Merhaba {ad}! Ben normal sesim."));
+                say(fill(MODE_HI[k]));
             } });
             modeRow.addView(b);
         }
         fxHeading.setVisibility(mode == 0 ? View.VISIBLE : View.GONE);
         fxScroll.setVisibility(mode == 0 ? View.VISIBLE : View.GONE);
-        face.setPink(mode == 1);
+        face.setPink(mode == 1 || mode == 3);
     }
 
     void renderCols() {
@@ -614,10 +617,17 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
             talkBox.addView(h, lp(-1, -2, g == 0 ? 6 : 16));
             final ArrayList<String> l = new ArrayList<String>();
             for (String t : talkItems.get(g)) l.add(fill(t));
+            final boolean creature = "yaratik".equals(g < talkVoice.size() ? talkVoice.get(g) : "");
+            if (creature) {
+                Button rnd2 = button("Yaratık dilinde rastgele konuş", BLUE, Color.WHITE);
+                rnd2.setTypeface(Typeface.DEFAULT_BOLD);
+                talkBox.addView(rnd2, lp(-1, px(50), 8));
+                rnd2.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { sayAs(3, gibberish()); } });
+            }
             LinearLayout gb = col();
             talkBox.addView(gb, lp(-1, -2, 8));
             grid(gb, l, new PadAction() {
-                public void tap(int i) { say(l.get(i)); }
+                public void tap(int i) { if (creature) sayAs(3, l.get(i)); else say(l.get(i)); }
                 public void hold(final int i) {
                     new AlertDialog.Builder(MainActivity.this, android.R.style.Theme_Material_Light_Dialog_Alert)
                         .setTitle(l.get(i))
@@ -795,8 +805,15 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
         RobotSpeaker.Settings e = new RobotSpeaker.Settings();
         e.voice = S.voice; e.rate = S.rate; e.pitch = S.pitch; e.amount = S.amount; e.tone = S.tone;
         e.fx = S.fx; e.beep = S.beep && beepOk; e.echo = S.echo;
-        if (mode == 1) { e.fx = RobotFx.NONE; e.pitch = incePitch; e.beep = false; e.echo = false; }
-        else if (mode == 2) { e.fx = RobotFx.NONE; e.pitch = 1.0f; e.beep = false; e.echo = false; }
+        int m = forceMode >= 0 ? forceMode : mode;
+        if (m == 1) { e.fx = RobotFx.NONE; e.pitch = incePitch; e.beep = false; e.echo = false; }
+        else if (m == 2) { e.fx = RobotFx.NONE; e.pitch = 1.0f; e.beep = false; e.echo = false; }
+        else if (m == 3) {
+            e.fx = RobotFx.NONE; e.beep = false; e.echo = false;
+            e.pitch = Math.min(2.0f, incePitch + 0.15f);
+            e.shift = 1.3f;
+            e.rate = Math.max(0.45f, S.rate * 1.05f / 1.3f);
+        }
         return e;
     }
 
@@ -823,7 +840,7 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
     }
 
     boolean parseContent(String js) {
-        talkHeads.clear(); talkItems.clear(); stTitles.clear(); stDescs.clear(); stLines.clear();
+        talkHeads.clear(); talkItems.clear(); talkVoice.clear(); stTitles.clear(); stDescs.clear(); stLines.clear();
         sndHeads.clear(); sndQuiz.clear(); sndItems.clear();
         if (js == null) return false;
         try {
@@ -833,6 +850,7 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
             for (int i = 0; i < t.length(); i++) {
                 JSONObject g = t.getJSONObject(i);
                 talkHeads.add(g.getString("h"));
+                talkVoice.add(g.optString("voice", ""));
                 JSONArray it = g.getJSONArray("items");
                 String[] a = new String[it.length()];
                 for (int j = 0; j < a.length; j++) a[j] = it.getString(j);
@@ -1324,6 +1342,31 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
         speaker.speak(t, eff(true));
     }
 
+    /** Bir cümleyi seçili sesten bağımsız olarak verilen ses türüyle söyler. */
+    void sayAs(int m, String t) {
+        forceMode = m;
+        try { say(t); } finally { forceMode = -1; }
+    }
+
+    static final String[] SYL = {"bi", "bu", "la", "lo", "pa", "pam", "ba", "ti", "ki", "mu", "po", "ya", "be", "lu", "ni", "ko", "ta", "ri", "mi", "pu", "zu", "gu"};
+    static final String[] JOY = {" Hihihi!", " Yupii!", " Uuuh!", " Hihi!", ""};
+
+    /** Minik yaratığın uydurma dilinde rastgele bir söz. */
+    String gibberish() {
+        StringBuilder b = new StringBuilder();
+        int words = 3 + rnd.nextInt(3);
+        for (int w = 0; w < words; w++) {
+            int sy = 1 + rnd.nextInt(2);
+            String word = "";
+            for (int k = 0; k < sy; k++) word += SYL[rnd.nextInt(SYL.length)];
+            if (rnd.nextInt(4) == 0) word = word + word.substring(Math.max(0, word.length() - 2));
+            if (w == 0) word = word.substring(0, 1).toUpperCase(new Locale("tr", "TR")) + word.substring(1);
+            b.append(word).append(w == words - 1 ? "!" : rnd.nextInt(3) == 0 ? ", " : " ");
+        }
+        b.append(JOY[rnd.nextInt(JOY.length)]);
+        return b.toString();
+    }
+
     void saveAudio(String t) {
         toast("Ses dosyası hazırlanıyor…");
         speaker.save(t, eff(true));
@@ -1507,7 +1550,7 @@ public final class MainActivity extends Activity implements RobotSpeaker.Listene
             S.fx = Math.max(0, Math.min(RobotFx.NAMES.length - 1, o.optInt("fx", S.fx)));
             S.beep = o.optBoolean("beep", S.beep);
             S.echo = o.optBoolean("echo", S.echo);
-            mode = Math.max(0, Math.min(2, o.optInt("mode", 0)));
+            mode = Math.max(0, Math.min(3, o.optInt("mode", 0)));
             cols = Math.max(2, Math.min(5, o.optInt("cols", 3)));
             tab = Math.max(0, Math.min(3, o.optInt("tab4", 0)));
             sayName = o.optBoolean("sayName", sayName);

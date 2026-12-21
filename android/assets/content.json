@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 4,
  "talk": [
   {
    "h": "Merhaba",
@@ -27,6 +27,27 @@
     "Robot gibi yürüyelim: tak, tak, tak!",
     "Biraz dinlenmem lazım. Hıııı, uyku modu.",
     "Uyandım! Günaydın {ad}!"
+   ]
+  },
+  {
+   "h": "Minik yaratık",
+   "voice": "yaratik",
+   "items": [
+    "Bibu lalo pamba! Yani: merhaba {ad}!",
+    "Tiki tiki pom! Yani: hadi oyun oynayalım!",
+    "Mumu nana yamyam! Yani: karnım acıktı!",
+    "Hihihi! Gıdı gıdı gıdı!",
+    "Pupu lili, pupu lala! Yani: seni çok seviyorum!",
+    "Hopi hopi, zıpzıp! Yani: hadi zıplayalım!",
+    "Lalala, dansi dansi! Yani: hadi dans edelim!",
+    "Biri iki üçü, pampa pampa! Yani: hadi birlikte sayalım: bir, iki, üç!",
+    "Yupii! Balala kiki! Yani: yaşasın, başardın!",
+    "Ooo, kukuli kukuli! Yani: sen ne kadar tatlısın!",
+    "Mimi şapır şupur! Yani: hadi ellerimizi yıkayalım!",
+    "Çakı çakı beşlik! Yani: çak bir beşlik!",
+    "Uuuuh! Kokoko boba! Yani: vay canına, harika!",
+    "Ninni nanni, mışıl mışıl. Yani: uyku zamanı geldi.",
+    "Hoşça bubu, bay bay! Yani: görüşürüz {ad}!"
    ]
   },
   {
@@ -573,25 +594,25 @@
    "items": [
     {
      "n": "Kedi",
-     "f": "kedi",
+     "f": "kedi_g",
      "say": "Kedi miyav der!",
      "c": "#FFE0B2"
     },
     {
      "n": "Köpek",
-     "f": "kopek",
+     "f": "kopek_g",
      "say": "Köpek hav hav der!",
      "c": "#D7CCC8"
     },
     {
      "n": "İnek",
-     "f": "inek",
+     "f": "inek_g",
      "say": "İnek möö der!",
      "c": "#F5F5F5"
     },
     {
      "n": "Koyun",
-     "f": "koyun",
+     "f": "koyun_g",
      "say": "Koyun mee der!",
      "c": "#ECEFF1"
     },
@@ -614,14 +635,20 @@
      "c": "#FFF176"
     },
     {
+     "n": "Tavuk",
+     "f": "tavuk_g",
+     "say": "Tavuk gıt gıt gıdak der!",
+     "c": "#FFE0B2"
+    },
+    {
      "n": "Kuş",
-     "f": "kus",
+     "f": "kus_g",
      "say": "Kuş cik cik öter!",
      "c": "#B3E5FC"
     },
     {
      "n": "Horoz",
-     "f": "horoz",
+     "f": "horoz_g",
      "say": "Horoz üürüü üüü diye öter!",
      "c": "#FFCCBC"
     },
@@ -632,8 +659,14 @@
      "c": "#C5CAE9"
     },
     {
+     "n": "Karga",
+     "f": "karga_g",
+     "say": "Karga gak gak der!",
+     "c": "#CFD8DC"
+    },
+    {
      "n": "Kurbağa",
-     "f": "kurbaga",
+     "f": "kurbaga_g",
      "say": "Kurbağa vırak vırak der!",
      "c": "#C8E6C9"
     },
@@ -692,33 +725,51 @@
     },
     {
      "n": "Araba",
-     "f": "araba",
+     "f": "araba_g",
      "say": "Araba korna çalar: dıt dıııt!",
      "c": "#FFCDD2"
     },
     {
      "n": "İtfaiye",
-     "f": "itfaiye",
+     "f": "itfaiye_g",
      "say": "İtfaiye geliyor: diii duuu diii duuu!",
      "c": "#EF9A9A"
     },
     {
      "n": "Uçak",
-     "f": "ucak",
+     "f": "ucak_g",
      "say": "Uçak gökyüzünde vınnn diye uçar!",
      "c": "#E1F5FE"
     },
     {
+     "n": "Helikopter",
+     "f": "helikopter_g",
+     "say": "Helikopter pat pat pat diye uçar!",
+     "c": "#C5E1A5"
+    },
+    {
      "n": "Saat",
-     "f": "saat",
+     "f": "saat_g",
      "say": "Saat tik tak, tik tak!",
      "c": "#F0F4C3"
+    },
+    {
+     "n": "Kapı",
+     "f": "kapi_g",
+     "say": "Tık tık! Kapıda kim var?",
+     "c": "#D7CCC8"
     },
     {
      "n": "Zil",
      "f": "zil",
      "say": "Ding dong, kapıda kim var?",
      "c": "#FFF9C4"
+    },
+    {
+     "n": "Çan",
+     "f": "can_g",
+     "say": "Çanlar ding dong çalıyor!",
+     "c": "#FFF59D"
     },
     {
      "n": "Boing",
@@ -728,7 +779,7 @@
     },
     {
      "n": "Alkış",
-     "f": "alkis",
+     "f": "alkis_g",
      "say": "Yaşasın! Alkışlar sana!",
      "c": "#FFECB3"
     },

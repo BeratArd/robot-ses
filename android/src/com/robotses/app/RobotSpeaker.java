@@ -50,6 +50,8 @@ public final class RobotSpeaker {
     public static final class Settings {
         public String voice = "";
         public float rate = 0.95f, pitch = 0.85f, amount = 0.9f, tone = 0.4f;
+        /** Çalma hızı çarpanı: 1'den büyükse ses incelir (minik yaratık sesi). */
+        public float shift = 1f;
         public int fx = RobotFx.VOCODER;
         public boolean beep = true, echo = false;
 
@@ -176,7 +178,7 @@ public final class RobotSpeaker {
 
     private Settings copy(Settings s) {
         Settings c = new Settings();
-        c.voice = s.voice; c.rate = s.rate; c.pitch = s.pitch; c.amount = s.amount; c.tone = s.tone; c.fx = s.fx; c.beep = s.beep; c.echo = s.echo;
+        c.voice = s.voice; c.rate = s.rate; c.pitch = s.pitch; c.amount = s.amount; c.tone = s.tone; c.fx = s.fx; c.beep = s.beep; c.echo = s.echo; c.shift = s.shift;
         return c;
     }
 
@@ -280,11 +282,11 @@ public final class RobotSpeaker {
                     if (r.mode == PLAY && r.seq != playSeq) return;
                     final float[] y = render(r, pcm);
                     if (r.mode == SAVE) {
-                        final byte[] wav = RobotFx.toWav(y, pcm.sr);
+                        final byte[] wav = RobotFx.toWav(y, outSr(pcm.sr, r.s));
                         main.post(new Runnable() { @Override public void run() { ui.onBusy(false); ui.onSaved(wav, r.text); } });
                     } else {
                         main.post(new Runnable() { @Override public void run() { ui.onBusy(false); } });
-                        play(y, pcm.sr, r.seq);
+                        play(y, outSr(pcm.sr, r.s), r.seq);
                     }
                 } catch (final Throwable t) {
                     main.post(new Runnable() { @Override public void run() { fail("Efekt uygulanamadı: " + t); } });
@@ -295,6 +297,11 @@ public final class RobotSpeaker {
 
     /** Bluetooth hoparlörler uykudan uyanırken sesin başını yutmasın diye başa eklenen sessizlik (ms). */
     public volatile int leadMs = 0;
+
+    private static int outSr(int sr, Settings s) {
+        float k = s.shift < 0.5f || s.shift > 2f ? 1f : s.shift;
+        return Math.min(48000, Math.round(sr * k));
+    }
 
     /** Hazır bir sesi (ör. hayvan sesi) çalar; bitince onDone çağrılır. */
     public void playPcm(final float[] y, final int sr) {
