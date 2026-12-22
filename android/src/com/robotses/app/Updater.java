@@ -123,6 +123,14 @@ public final class Updater {
                 if (t < 0 || t >= nTabs) throw new Exception("geçersiz sekme");
             }
             items(s.getJSONArray("items"), true);
+            str(s.optString("g", ""), 24);
+            for (String k : new String[]{"head", "foot"}) {
+                JSONArray hf = s.optJSONArray(k);
+                if (hf != null && hf.length() > 0) {
+                    if (hf.length() > 4) throw new Exception("çok fazla düğme");
+                    items(hf, false);
+                }
+            }
         }
         JSONArray more = o.optJSONArray("more");
         if (more != null) {
@@ -218,6 +226,11 @@ public final class Updater {
             str(x.optString("t", ""), 1200);
             str(x.optString("ask", ""), 60);
             if (!x.getString("f").matches(NAME_RE)) throw new Exception("geçersiz ses adı");
+            JSONArray al = x.optJSONArray("alt");
+            if (al != null) {
+                if (al.length() > 6) throw new Exception("çok fazla söyleyiş");
+                for (int k = 0; k < al.length(); k++) if (!al.getString(k).matches(NAME_RE)) throw new Exception("geçersiz ses adı");
+            }
             JSONArray au = x.optJSONArray("auto");
             if (au != null) {
                 if (!allowThen) throw new Exception("geçersiz program");

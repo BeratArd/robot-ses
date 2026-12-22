@@ -1,6 +1,152 @@
 {
- "version": 9,
+ "version": 10,
  "sections": [
+  {
+   "h": "Sabah",
+   "c": "#FFE9A8",
+   "tab": 0,
+   "g": "☀️ Sabah",
+   "items": [
+    {
+     "n": "☀️ Günaydın",
+     "f": "hk_selam_01",
+     "t": "Günaydın Yusuf! Poka poka puuu! Güneş uyandı, kuşlar uyandı, ben de uyandım! Hadi beraber gerinelim: Kollar yukarı… Esneeee… Haaa! Günaydııın!"
+    },
+    {
+     "n": "💭 Rüyanda ne gördün?",
+     "f": "hk_selam_02",
+     "t": "Rüyanda ne gördün Yusuf? Ben rüyamda uçan bir dondurma gördüm! Puku puku puku!"
+    },
+    {
+     "n": "🥣 Kahvaltıda ne var?",
+     "f": "hk_selam_03",
+     "t": "Kahvaltıda ne yiyeceğiz? Peynir mi, yumurta mı, ekmek mi?"
+    },
+    {
+     "n": "🌇 İyi akşamlar",
+     "f": "hk_selam_04",
+     "t": "İyi akşamlar Yusuf! Bugün nasıl geçti? Neler yaptın?"
+    }
+   ]
+  },
+  {
+   "h": "Hoş geldin",
+   "c": "#FFD6A8",
+   "tab": 0,
+   "g": "🏠 Hoş geldin",
+   "items": [
+    {
+     "n": "🏠 Hoş geldin",
+     "f": "pk_hosgeldin",
+     "t": "Hoş geldin Yusuf! Poka poka puuu! Seni çok özledim!",
+     "alt": [
+      "hk_selam_05",
+      "hk_selam_06"
+     ],
+     "ask": "Sonra:",
+     "then": [
+      {
+       "n": "✋ Beşlik",
+       "f": "hk_selam_14",
+       "t": "Çak bir beşlik Yusuf! Bir, iki, üç… Şak! Puku puku puku, çok güçlü çaktın!",
+       "c": "#FFF1A8"
+      },
+      {
+       "n": "🤗 Sarılma",
+       "f": "hk_selam_18",
+       "t": "Gel buraya, kocaman bir sarılma! Sımsıkı… Seni çok seviyorum Yusuf!",
+       "c": "#FFD9E8"
+      },
+      {
+       "n": "🏫 Okul nasıldı?",
+       "f": "hk_selam_07",
+       "t": "Okul nasıldı Yusuf? Bana anlatır mısın?",
+       "c": "#CFE8FF"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Nasılsın?",
+   "c": "#FFD1DC",
+   "tab": 0,
+   "g": "💛 Duygular",
+   "items": [
+    {
+     "n": "🙂 Nasılsın?",
+     "f": "hk_selam_08",
+     "t": "Yusuf, bugün kendini nasıl hissediyorsun? Mutlu musun, üzgün müsün, yoksa yorgun musun?",
+     "ask": "Yusuf ne dedi?",
+     "then": [
+      {
+       "n": "😊 Mutlu",
+       "f": "hk_selam_09",
+       "t": "Yaşasın! Sen mutluysan ben de çok mutluyum! Hadi mutluluk dansı yapalım: Poka poka puuu!",
+       "c": "#FFF1A8"
+      },
+      {
+       "n": "😢 Üzgün",
+       "f": "hk_selam_10",
+       "t": "Ooo, üzgün müsün? Gel bakalım, sana kocaman bir robot sarılması! Neden üzüldün, bana anlatır mısın?",
+       "c": "#CFE8FF"
+      },
+      {
+       "n": "😠 Kızgın",
+       "f": "hk_selam_11",
+       "t": "Kızgın mısın? Olur, bazen hepimiz kızarız. Hadi beraber derin bir nefes alalım… Fuuuu… Biraz daha iyi mi?",
+       "c": "#FFD1D1"
+      },
+      {
+       "n": "😴 Yorgun",
+       "f": "hk_selam_12",
+       "t": "Yorgun musun? Çok koşturdun galiba! Biraz dinlenelim, ben de pillerimi doldurayım.",
+       "c": "#E3E0FF"
+      },
+      {
+       "n": "🤕 Bir yerim acıyor",
+       "f": "hk_selam_13",
+       "t": "Bir yerin mi acıyor? Hemen annene ya da babana söyle, onlar sana yardım eder. Geçmiş olsun Yusuf!",
+       "c": "#FFE3C9"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Selam oyunu",
+   "c": "#C9F0D8",
+   "tab": 0,
+   "g": "✋ Selam oyunu",
+   "cols": 2,
+   "items": [
+    {
+     "n": "✋ Beşlik",
+     "f": "hk_selam_14",
+     "t": "Çak bir beşlik Yusuf! Bir, iki, üç… Şak! Puku puku puku, çok güçlü çaktın!"
+    },
+    {
+     "n": "👊 Yumruk",
+     "f": "hk_selam_15",
+     "t": "Yumruklarımızı tokuşturalım! Tık! Bum! Poka poka puuu!"
+    },
+    {
+     "n": "👋 El salla",
+     "f": "hk_selam_16",
+     "t": "Bana elini salla bakalım! Ben de sallıyorum: Merhaba, merhaba, merhabaaa!"
+    },
+    {
+     "n": "🤖 Robot selamı",
+     "f": "hk_selam_17",
+     "t": "Robot selamı yapalım mı? Kollarını kaldır, sağa dön, sola dön ve söyle: Poka poka puuu!"
+    },
+    {
+     "n": "🤗 Sarılma",
+     "f": "hk_selam_18",
+     "t": "Gel buraya, kocaman bir sarılma! Sımsıkı… Seni çok seviyorum Yusuf!"
+    }
+   ]
+  },
   {
    "h": "Tanışma",
    "c": "#FFD95A",
@@ -11,42 +157,8 @@
      "t": "Poka poka puuu! Merhaba Yusuf! Benim adım Pokapu! Ben bir robotum. Hem de çok tatlı, çok neşeli bir robotum! … Puku puku puku! Tanıştığımıza çok sevindim Yusuf! Poka poka puuu!"
     }
    ],
-   "tab": 0
-  },
-  {
-   "h": "Selamlaşma",
-   "c": "#FFB4A2",
-   "items": [
-    {
-     "n": "☀️ Günaydın",
-     "f": "hk_gunluk_08",
-     "t": "Günaydın Yusuf! Benim hâlâ uykum var… Biraz daha uyuyalım mı?",
-     "ask": "Yusuf ne dedi?",
-     "then": [
-      {
-       "n": "👍 Evet dedi",
-       "f": "pk_gunaydin_evet",
-       "t": "Puku puku puku! Tamam, azıcık daha… Hırr, hırr…"
-      },
-      {
-       "n": "👎 Hayır dedi",
-       "f": "pk_gunaydin_hayir",
-       "t": "Haklısın Yusuf, uyanmak daha eğlenceli! Poka poka puuu! Hadi kalkalım, bugün çok güzel bir gün olacak!"
-      }
-     ]
-    },
-    {
-     "n": "🏠 Hoş geldin",
-     "f": "pk_hosgeldin",
-     "t": "Hoş geldin Yusuf! Poka poka puuu! Seni çok özledim!"
-    },
-    {
-     "n": "🙂 Nasılsın?",
-     "f": "pk_nasilsin",
-     "t": "Yusuf, bugün kendini nasıl hissediyorsun?"
-    }
-   ],
-   "tab": 0
+   "tab": 0,
+   "g": "👋 Tanışma"
   },
   {
    "h": "Okul sohbeti",
@@ -188,209 +300,22 @@
     {
      "n": "🛏️ Uyku vakti",
      "f": "hk_gunluk_06",
-     "t": "Uyku vakti geldi. Ben de uyuyorum."
-    },
-    {
-     "n": "🥱 Uykum geldi",
-     "f": "hk_gunluk_07",
-     "t": "Uykum geldi… Haaaa…"
-    }
-   ]
-  },
-  {
-   "h": "Sayı sayalım",
-   "c": "#B8F2E6",
-   "tab": 4,
-   "items": [
-    {
-     "n": "▶ 1'den 20'ye birlikte sayalım",
-     "f": "pk_sayi_hepsi",
-     "t": "Hadi sayı sayalım! … Bir! İki! Üç! … On dokuz! Yirmi! … Yaşasın! Yirmiye kadar saydık!",
-     "auto": [
-      "pk_sayi_basla",
+     "t": "Uyku vakti geldi. Ben de uyuyorum.",
+     "ask": "Sonra:",
+     "then": [
       {
-       "p": 0.6
+       "n": "🥱 Uykum geldi",
+       "f": "hk_gunluk_07",
+       "t": "Uykum geldi… Haaaa…",
+       "c": "#E3E0FF"
       },
-      "pk_sayi01",
-      1.8,
-      "pk_sayi02",
-      1.8,
-      "pk_sayi03",
-      1.8,
-      "pk_sayi04",
-      1.8,
-      "pk_sayi05",
-      1.8,
-      "pk_sayi06",
-      1.8,
-      "pk_sayi07",
-      1.8,
-      "pk_sayi08",
-      1.8,
-      "pk_sayi09",
-      1.8,
-      "pk_sayi10",
-      1.8,
-      "pk_sayi11",
-      1.8,
-      "pk_sayi12",
-      1.8,
-      "pk_sayi13",
-      1.8,
-      "pk_sayi14",
-      1.8,
-      "pk_sayi15",
-      1.8,
-      "pk_sayi16",
-      1.8,
-      "pk_sayi17",
-      1.8,
-      "pk_sayi18",
-      1.8,
-      "pk_sayi19",
-      1.8,
-      "pk_sayi20",
-      1.8,
-      "pk_sayi_bitis",
-      "fx_alkis"
+      {
+       "n": "🌜 İyi geceler",
+       "f": "pk_iyigeceler",
+       "t": "İyi geceler Yusuf, tatlı rüyalar!",
+       "c": "#CFE8FF"
+      }
      ]
-    }
-   ]
-  },
-  {
-   "h": "Sırayla say",
-   "c": "#D3F8EF",
-   "tab": 4,
-   "seq": true,
-   "next": "Sıradaki",
-   "cols": 4,
-   "items": [
-    {
-     "n": "🎬 Başlayalım",
-     "f": "pk_sayi_basla",
-     "t": "Hadi sayı sayalım! Ben bir sayı söyleyeceğim, sen de benden sonra tekrar edeceksin. Hazır mısın? Poka poka puuu!"
-    },
-    {
-     "n": "1",
-     "f": "pk_sayi01",
-     "t": "Bir!"
-    },
-    {
-     "n": "2",
-     "f": "pk_sayi02",
-     "t": "İki!"
-    },
-    {
-     "n": "3",
-     "f": "pk_sayi03",
-     "t": "Üç!"
-    },
-    {
-     "n": "4",
-     "f": "pk_sayi04",
-     "t": "Dört!"
-    },
-    {
-     "n": "5",
-     "f": "pk_sayi05",
-     "t": "Beş!"
-    },
-    {
-     "n": "6",
-     "f": "pk_sayi06",
-     "t": "Altı!"
-    },
-    {
-     "n": "7",
-     "f": "pk_sayi07",
-     "t": "Yedi!"
-    },
-    {
-     "n": "8",
-     "f": "pk_sayi08",
-     "t": "Sekiz!"
-    },
-    {
-     "n": "9",
-     "f": "pk_sayi09",
-     "t": "Dokuz!"
-    },
-    {
-     "n": "10",
-     "f": "pk_sayi10",
-     "t": "On!"
-    },
-    {
-     "n": "11",
-     "f": "pk_sayi11",
-     "t": "On bir!"
-    },
-    {
-     "n": "12",
-     "f": "pk_sayi12",
-     "t": "On iki!"
-    },
-    {
-     "n": "13",
-     "f": "pk_sayi13",
-     "t": "On üç!"
-    },
-    {
-     "n": "14",
-     "f": "pk_sayi14",
-     "t": "On dört!"
-    },
-    {
-     "n": "15",
-     "f": "pk_sayi15",
-     "t": "On beş!"
-    },
-    {
-     "n": "16",
-     "f": "pk_sayi16",
-     "t": "On altı!"
-    },
-    {
-     "n": "17",
-     "f": "pk_sayi17",
-     "t": "On yedi!"
-    },
-    {
-     "n": "18",
-     "f": "pk_sayi18",
-     "t": "On sekiz!"
-    },
-    {
-     "n": "19",
-     "f": "pk_sayi19",
-     "t": "On dokuz!"
-    },
-    {
-     "n": "20",
-     "f": "pk_sayi20",
-     "t": "Yirmi!"
-    },
-    {
-     "n": "🏁 Bitti!",
-     "f": "pk_sayi_bitis",
-     "t": "Yaşasın! Yirmiye kadar saydık! Sen bir sayı ustasısın Yusuf! Puku puku puku!"
-    }
-   ]
-  },
-  {
-   "h": "Hayvan tahmin",
-   "c": "#FFCF99",
-   "tab": 4,
-   "items": [
-    {
-     "n": "🎬 Oyunu başlat",
-     "f": "hk_oyun_14",
-     "t": "Hayvan tahmin oyunu başlıyor! Ben bir hayvan sesi yapacağım, sen de hangi hayvan olduğunu bileceksin. Hazır mısın? Poka poka puuu!"
-    },
-    {
-     "n": "🏁 Oyun bitti",
-     "f": "hk_oyun_15",
-     "t": "Oyun bitti! Bütün hayvanları tanıdın! Sen bir hayvan uzmanısın Yusuf! Puku puku puku!"
     }
    ]
   },
@@ -858,27 +783,25 @@
       }
      ]
     }
-   ]
-  },
-  {
-   "h": "Sıra sende",
-   "c": "#D9C8FF",
-   "tab": 4,
-   "items": [
+   ],
+   "head": [
     {
-     "n": "🔄 Sıra sende!",
-     "f": "pk_oyun_sira",
-     "t": "Şimdi sıra sende! Sen bir hayvan sesi yap, ben bileyim!"
-    },
-    {
-     "n": "🎉 Pokapu bildi",
-     "f": "hk_oyun_16",
-     "t": "Yaşasın, bildim! Poka poka puuu!"
+     "n": "🎬 Oyunu başlat",
+     "f": "hk_oyun_14",
+     "t": "Hayvan tahmin oyunu başlıyor! Ben bir hayvan sesi yapacağım, sen de hangi hayvan olduğunu bileceksin. Hazır mısın? Poka poka puuu!"
     }
-   ]
+   ],
+   "foot": [
+    {
+     "n": "🏁 Oyun bitti",
+     "f": "hk_oyun_15",
+     "t": "Oyun bitti! Bütün hayvanları tanıdın! Sen bir hayvan uzmanısın Yusuf! Puku puku puku!"
+    }
+   ],
+   "g": "🦁 Hayvanlar"
   },
   {
-   "h": "Yusuf hangi sesi yaptı?",
+   "h": "Sıra sende: Yusuf taklit eder",
    "c": "#E8DEFF",
    "tab": 4,
    "cols": 3,
@@ -943,24 +866,22 @@
      "f": "pk_h_baykus_tahmin",
      "t": "Hımm… Bu ses… Sen bir baykuş musun? Bildim mi?"
     }
-   ]
-  },
-  {
-   "h": "Bu ses ne? oyunu",
-   "c": "#D7F0FF",
-   "tab": 4,
-   "items": [
+   ],
+   "head": [
     {
-     "n": "🎬 Oyunu başlat",
-     "f": "hk_sesne_01",
-     "t": "Yeni bir oyun! Adı: Bu ses ne? Ben sana bir ses dinleteceğim, sen de ne olduğunu bileceksin. Kulaklarını aç Yusuf! Poka poka puuu!"
-    },
-    {
-     "n": "🏁 Oyun bitti",
-     "f": "hk_sesne_26",
-     "t": "Oyun bitti! Bütün sesleri dinledin! Senin kulakların çok iyi duyuyor Yusuf! Puku puku puku!"
+     "n": "🔄 Sıra sende!",
+     "f": "pk_oyun_sira",
+     "t": "Şimdi sıra sende! Sen bir hayvan sesi yap, ben bileyim!"
     }
-   ]
+   ],
+   "foot": [
+    {
+     "n": "🎉 Pokapu bildi",
+     "f": "hk_oyun_16",
+     "t": "Yaşasın, bildim! Poka poka puuu!"
+    }
+   ],
+   "g": "🦁 Hayvanlar"
   },
   {
    "h": "Bu ses ne?",
@@ -1282,27 +1203,25 @@
       }
      ]
     }
-   ]
+   ],
+   "head": [
+    {
+     "n": "🎬 Oyunu başlat",
+     "f": "hk_sesne_01",
+     "t": "Yeni bir oyun! Adı: Bu ses ne? Ben sana bir ses dinleteceğim, sen de ne olduğunu bileceksin. Kulaklarını aç Yusuf! Poka poka puuu!"
+    }
+   ],
+   "foot": [
+    {
+     "n": "🏁 Oyun bitti",
+     "f": "hk_sesne_26",
+     "t": "Oyun bitti! Bütün sesleri dinledin! Senin kulakların çok iyi duyuyor Yusuf! Puku puku puku!"
+    }
+   ],
+   "g": "👂 Sesler"
   },
   {
    "h": "Pokapu diyor ki",
-   "c": "#FFE3EC",
-   "tab": 4,
-   "items": [
-    {
-     "n": "🎬 Hareket zamanı",
-     "f": "hk_hareket_01",
-     "t": "Hareket zamanı! Bu oyunun adı: Pokapu diyor ki! Ben ne dersem, sen onu yapacaksın. Ayağa kalk Yusuf! Hazır mısın? Poka poka puuu!"
-    },
-    {
-     "n": "🧘 Sakinleşelim",
-     "f": "hk_hareket_22",
-     "t": "Çok güzel hareket ettin! Şimdi yere otur. Derin bir nefes al… ve ver. Bir daha: nefes al… ve ver. Aferin Yusuf! Poka poka puuu!"
-    }
-   ]
-  },
-  {
-   "h": "Hareketler",
    "c": "#FFEEF3",
    "tab": 4,
    "cols": 2,
@@ -1501,6 +1420,136 @@
      ],
      "ask": "Yusuf yaptı mı?"
     }
+   ],
+   "head": [
+    {
+     "n": "🎬 Hareket zamanı",
+     "f": "hk_hareket_01",
+     "t": "Hareket zamanı! Bu oyunun adı: Pokapu diyor ki! Ben ne dersem, sen onu yapacaksın. Ayağa kalk Yusuf! Hazır mısın? Poka poka puuu!"
+    }
+   ],
+   "foot": [
+    {
+     "n": "🧘 Sakinleşelim",
+     "f": "hk_hareket_22",
+     "t": "Çok güzel hareket ettin! Şimdi yere otur. Derin bir nefes al… ve ver. Bir daha: nefes al… ve ver. Aferin Yusuf! Poka poka puuu!"
+    }
+   ],
+   "g": "🤸 Hareket"
+  },
+  {
+   "h": "Sayı sayalım",
+   "c": "#B8F2E6",
+   "tab": 4,
+   "items": [
+    {
+     "n": "▶ 1'den 20'ye birlikte sayalım",
+     "f": "pk_sayi_hepsi",
+     "t": "Hadi sayı sayalım! … Bir! İki! Üç! … On dokuz! Yirmi! … Yaşasın! Yirmiye kadar saydık!",
+     "auto": [
+      "pk_sayi_basla",
+      {
+       "p": 0.6
+      },
+      "pk_sayi01",
+      1.8,
+      "pk_sayi02",
+      1.8,
+      "pk_sayi03",
+      1.8,
+      "pk_sayi04",
+      1.8,
+      "pk_sayi05",
+      1.8,
+      "pk_sayi06",
+      1.8,
+      "pk_sayi07",
+      1.8,
+      "pk_sayi08",
+      1.8,
+      "pk_sayi09",
+      1.8,
+      "pk_sayi10",
+      1.8,
+      "pk_sayi11",
+      1.8,
+      "pk_sayi12",
+      1.8,
+      "pk_sayi13",
+      1.8,
+      "pk_sayi14",
+      1.8,
+      "pk_sayi15",
+      1.8,
+      "pk_sayi16",
+      1.8,
+      "pk_sayi17",
+      1.8,
+      "pk_sayi18",
+      1.8,
+      "pk_sayi19",
+      1.8,
+      "pk_sayi20",
+      1.8,
+      "pk_sayi_bitis",
+      "fx_alkis"
+     ]
+    }
+   ],
+   "g": "🔢 Sayılar"
+  },
+  {
+   "h": "Selamlaşma programları",
+   "c": "#FFE3B3",
+   "tab": 5,
+   "cols": 1,
+   "items": [
+    {
+     "n": "☀️ Sabah selamı · 1 dk",
+     "f": "hk_selam_01",
+     "t": "",
+     "auto": [
+      "hk_selam_01",
+      {
+       "p": 3
+      },
+      "hk_selam_08",
+      5,
+      "pk_tepki6",
+      {
+       "p": 0.5
+      },
+      "hk_selam_14",
+      3,
+      "hk_selam_02",
+      6,
+      "pk_tepki2",
+      {
+       "p": 0.5
+      },
+      "hk_selam_19"
+     ]
+    },
+    {
+     "n": "🏠 Okul dönüşü · 1 dk",
+     "f": "pk_hosgeldin",
+     "t": "",
+     "auto": [
+      "pk_hosgeldin",
+      {
+       "p": 0.4
+      },
+      "hk_selam_18",
+      {
+       "p": 2.5
+      },
+      "hk_selam_07",
+      6,
+      "pk_tepki5",
+      6,
+      "pk_tepki7"
+     ]
+    }
    ]
   },
   {
@@ -1518,7 +1567,7 @@
       {
        "p": 0.4
       },
-      "pk_nasilsin",
+      "hk_selam_08",
       5,
       "pk_tepki6",
       {
@@ -2435,6 +2484,50 @@
  ],
  "acts": [
   {
+   "id": "sabah",
+   "n": "☀️ Sabah selamı",
+   "auto": [
+    "hk_selam_01",
+    {
+     "p": 3
+    },
+    "hk_selam_08",
+    5,
+    "pk_tepki6",
+    {
+     "p": 0.5
+    },
+    "hk_selam_14",
+    3,
+    "hk_selam_02",
+    6,
+    "pk_tepki2",
+    {
+     "p": 0.5
+    },
+    "hk_selam_19"
+   ]
+  },
+  {
+   "id": "okuldonus",
+   "n": "🏠 Okul dönüşü",
+   "auto": [
+    "pk_hosgeldin",
+    {
+     "p": 0.4
+    },
+    "hk_selam_18",
+    {
+     "p": 2.5
+    },
+    "hk_selam_07",
+    6,
+    "pk_tepki5",
+    6,
+    "pk_tepki7"
+   ]
+  },
+  {
    "id": "selam",
    "n": "🏠 Hoş geldin",
    "auto": [
@@ -2445,7 +2538,7 @@
    "id": "nasilsin",
    "n": "🙂 Nasılsın?",
    "auto": [
-    "pk_nasilsin",
+    "hk_selam_08",
     5,
     "pk_tepki6"
    ]
@@ -3116,7 +3209,6 @@
   "hk_gunluk_05": 4.0,
   "hk_gunluk_06": 6.15,
   "hk_gunluk_07": 5.2,
-  "hk_gunluk_08": 9.09,
   "hk_hareket_01": 14.16,
   "hk_hareket_02": 8.32,
   "hk_hareket_03": 1.47,
@@ -3166,6 +3258,25 @@
   "hk_oyun_14": 13.08,
   "hk_oyun_15": 11.28,
   "hk_oyun_16": 3.64,
+  "hk_selam_01": 15.51,
+  "hk_selam_02": 7.1,
+  "hk_selam_03": 4.96,
+  "hk_selam_04": 4.19,
+  "hk_selam_05": 4.39,
+  "hk_selam_06": 7.01,
+  "hk_selam_07": 2.95,
+  "hk_selam_08": 6.91,
+  "hk_selam_09": 8.82,
+  "hk_selam_10": 8.35,
+  "hk_selam_11": 9.55,
+  "hk_selam_12": 9.35,
+  "hk_selam_13": 7.2,
+  "hk_selam_14": 7.93,
+  "hk_selam_15": 7.09,
+  "hk_selam_16": 5.72,
+  "hk_selam_17": 12.52,
+  "hk_selam_18": 6.55,
+  "hk_selam_19": 6.05,
   "hk_sesne_01": 13.18,
   "hk_sesne_02": 7.08,
   "hk_sesne_03": 7.43,
@@ -3231,8 +3342,6 @@
   "pk_dusun": 3.47,
   "pk_evet": 0.87,
   "pk_gorusuruz": 3.05,
-  "pk_gunaydin_evet": 4.73,
-  "pk_gunaydin_hayir": 8.46,
   "pk_h_ari_cevap": 3.96,
   "pk_h_ari_ipucu": 8.06,
   "pk_h_ari_soru": 3.76,
@@ -3285,7 +3394,6 @@
   "pk_hosgeldin": 4.81,
   "pk_iyigeceler": 2.57,
   "pk_lutfen": 0.96,
-  "pk_nasilsin": 2.89,
   "pk_okul01": 4.7,
   "pk_okul02": 1.17,
   "pk_okul03": 2.25,
@@ -3434,10 +3542,6 @@
   {
    "f": "hk_gunluk_07",
    "t": "Uykum geldi… Haaaa…"
-  },
-  {
-   "f": "hk_gunluk_08",
-   "t": "Günaydın Yusuf! Benim hâlâ uykum var… Biraz daha uyuyalım mı?"
   },
   {
    "f": "hk_tavsan_01",
@@ -3890,6 +3994,82 @@
   {
    "f": "hk_uzay_11",
    "t": "Ve… Pat! Evimize indik. Ne güzel bir yolculuktu Yusuf! Uzaya gittik, Ay'a indik, yeni bir arkadaş bulduk. Seninle macera yaşamak çok güzel. Poka poka puuu!"
+  },
+  {
+   "f": "hk_selam_01",
+   "t": "Günaydın Yusuf! Poka poka puuu! Güneş uyandı, kuşlar uyandı, ben de uyandım! Hadi beraber gerinelim: Kollar yukarı… Esneeee… Haaa! Günaydııın!"
+  },
+  {
+   "f": "hk_selam_02",
+   "t": "Rüyanda ne gördün Yusuf? Ben rüyamda uçan bir dondurma gördüm! Puku puku puku!"
+  },
+  {
+   "f": "hk_selam_03",
+   "t": "Kahvaltıda ne yiyeceğiz? Peynir mi, yumurta mı, ekmek mi?"
+  },
+  {
+   "f": "hk_selam_04",
+   "t": "İyi akşamlar Yusuf! Bugün nasıl geçti? Neler yaptın?"
+  },
+  {
+   "f": "hk_selam_05",
+   "t": "Yusuf geldi! Yaşasın! Bütün gün seni bekledim!"
+  },
+  {
+   "f": "hk_selam_06",
+   "t": "Aaa, kim gelmiş? Benim en sevdiğim arkadaşım Yusuf!"
+  },
+  {
+   "f": "hk_selam_07",
+   "t": "Okul nasıldı Yusuf? Bana anlatır mısın?"
+  },
+  {
+   "f": "hk_selam_08",
+   "t": "Yusuf, bugün kendini nasıl hissediyorsun? Mutlu musun, üzgün müsün, yoksa yorgun musun?"
+  },
+  {
+   "f": "hk_selam_09",
+   "t": "Yaşasın! Sen mutluysan ben de çok mutluyum! Hadi mutluluk dansı yapalım: Poka poka puuu!"
+  },
+  {
+   "f": "hk_selam_10",
+   "t": "Ooo, üzgün müsün? Gel bakalım, sana kocaman bir robot sarılması! Neden üzüldün, bana anlatır mısın?"
+  },
+  {
+   "f": "hk_selam_11",
+   "t": "Kızgın mısın? Olur, bazen hepimiz kızarız. Hadi beraber derin bir nefes alalım… Fuuuu… Biraz daha iyi mi?"
+  },
+  {
+   "f": "hk_selam_12",
+   "t": "Yorgun musun? Çok koşturdun galiba! Biraz dinlenelim, ben de pillerimi doldurayım."
+  },
+  {
+   "f": "hk_selam_13",
+   "t": "Bir yerin mi acıyor? Hemen annene ya da babana söyle, onlar sana yardım eder. Geçmiş olsun Yusuf!"
+  },
+  {
+   "f": "hk_selam_14",
+   "t": "Çak bir beşlik Yusuf! Bir, iki, üç… Şak! Puku puku puku, çok güçlü çaktın!"
+  },
+  {
+   "f": "hk_selam_15",
+   "t": "Yumruklarımızı tokuşturalım! Tık! Bum! Poka poka puuu!"
+  },
+  {
+   "f": "hk_selam_16",
+   "t": "Bana elini salla bakalım! Ben de sallıyorum: Merhaba, merhaba, merhabaaa!"
+  },
+  {
+   "f": "hk_selam_17",
+   "t": "Robot selamı yapalım mı? Kollarını kaldır, sağa dön, sola dön ve söyle: Poka poka puuu!"
+  },
+  {
+   "f": "hk_selam_18",
+   "t": "Gel buraya, kocaman bir sarılma! Sımsıkı… Seni çok seviyorum Yusuf!"
+  },
+  {
+   "f": "hk_selam_19",
+   "t": "Hadi güne başlayalım Yusuf! Bugün çok güzel bir gün olacak! Poka poka puuu!"
   }
  ],
  "uyku": {
@@ -3983,7 +4163,6 @@
   "hk_gunluk_05": "f53676582e40",
   "hk_gunluk_06": "4e54cf7ed040",
   "hk_gunluk_07": "dc51c5e0ff14",
-  "hk_gunluk_08": "c4e6401d3815",
   "hk_hareket_01": "0c36c5a6e8a8",
   "hk_hareket_02": "04573ebe0b78",
   "hk_hareket_03": "81a9323879a4",
@@ -4033,6 +4212,25 @@
   "hk_oyun_14": "965b069b6bd4",
   "hk_oyun_15": "b981224e61b8",
   "hk_oyun_16": "2082f152e30c",
+  "hk_selam_01": "ac8e2d7647da",
+  "hk_selam_02": "bc31e7bfc35b",
+  "hk_selam_03": "b59fbf811e7a",
+  "hk_selam_04": "a7621b507fbb",
+  "hk_selam_05": "53b3cf844d59",
+  "hk_selam_06": "337912a1d4e3",
+  "hk_selam_07": "ba4125ecfef7",
+  "hk_selam_08": "830aeb2467a2",
+  "hk_selam_09": "cdab9240a0e5",
+  "hk_selam_10": "21bceb403f08",
+  "hk_selam_11": "dbd6e1e1694b",
+  "hk_selam_12": "15736d0fd0c5",
+  "hk_selam_13": "b4270edd68a2",
+  "hk_selam_14": "6c47b119e91a",
+  "hk_selam_15": "57a97d729978",
+  "hk_selam_16": "4c7946f02084",
+  "hk_selam_17": "d176beeaba0a",
+  "hk_selam_18": "035a429abbe8",
+  "hk_selam_19": "a30e99044920",
   "hk_sesne_01": "8c12bc9bc60f",
   "hk_sesne_02": "e5d690a781d2",
   "hk_sesne_03": "1d03229c92a0",
@@ -4098,8 +4296,6 @@
   "pk_dusun": "f760158caff4",
   "pk_evet": "4446281af22d",
   "pk_gorusuruz": "44962431e6fc",
-  "pk_gunaydin_evet": "0bf6357ed246",
-  "pk_gunaydin_hayir": "4b67b1e80f49",
   "pk_h_ari_cevap": "3d3447255875",
   "pk_h_ari_ipucu": "aac58747fb91",
   "pk_h_ari_soru": "0cac3c4cc225",
@@ -4152,7 +4348,6 @@
   "pk_hosgeldin": "978165c2d34d",
   "pk_iyigeceler": "451aba854387",
   "pk_lutfen": "20178516e61d",
-  "pk_nasilsin": "fcb70d331340",
   "pk_okul01": "c8bcd837a386",
   "pk_okul02": "a9054578c778",
   "pk_okul03": "bd5e912d0fae",

@@ -70,6 +70,7 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
     /* içerik */
     static final class Clip {
         String n, f, t, ask; Clip[] then; int c;
+        String[] alt;      // aynı düğmenin başka söyleyişleri: her basışta biri rastgele çalar
         Step[] auto;
         boolean keepSub;   // efekt: altyazı değişmesin
     }
@@ -92,7 +93,7 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
     }
 
     static final class Section {
-        String h, next; int c, cols; boolean seq; Clip[] items; int tab = -1;
+        String h, next, g; int c, cols; boolean seq; Clip[] items, head, foot; int tab = -1;   // g: oyun grubu; head/foot: Başlat / Bitti
     }
 
     static final class Tab {
@@ -399,22 +400,50 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         return t == curTab;
     }
 
+    /** Bu sekmedeki oyun grupları (sırasıyla); grubu olmayan sekmede boş. */
+    ArrayList<String> tabGroups() {
+        ArrayList<String> r = new ArrayList<String>();
+        for (Section s : sections) if (onCurrentTab(s) && s.g != null && !r.contains(s.g)) r.add(s.g);
+        return r;
+    }
+
+    String curGroup(ArrayList<String> gs) {
+        if (gs.isEmpty()) return null;
+        String g = prefs.getString("grup" + curTab, null);
+        return g != null && gs.contains(g) ? g : gs.get(0);
+    }
+
+    /** Ekranda gösterilecek mi: bu sekmede ve (grup seçiciyse) seçili grupta. */
+    boolean visible(Section s, String grp) {
+        return onCurrentTab(s) && (grp == null || s.g == null || s.g.equals(grp));
+    }
+
     void renderBody() {
         bodyBtns.clear();
         body.removeAllViews();
         if (sections.isEmpty()) {
             body.addView(text("Pokapu'nun sesleri yüklenemedi. İnternete bağlanıp uygulamayı yeniden açın.", 16, SOFT, false), lp(-1, -2, 16));
         }
+        final ArrayList<String> groups = tabGroups();
+        final String grp = curGroup(groups);
+        if (groups.size() > 1) body.addView(groupBar(groups, grp), lp(-1, -2, 4));
         boolean hasAuto = false;
-        for (Section s : sections) if (onCurrentTab(s)) for (Clip c : s.items) if (c.auto != null) hasAuto = true;
+        for (Section s : sections) if (visible(s, grp)) for (Clip c : s.items) if (c.auto != null) hasAuto = true;
         boolean flowHere = curTab == flowTab && !acts.isEmpty();
+        dlLine = null;
+        if (flowHere && prefetching && dlTotal > 0) {
+            dlLine = text("", 13, TEAL_D, true);
+            dlLine.setGravity(Gravity.CENTER);
+            body.addView(dlLine, lp(-1, -2, 4));
+            updateDl();
+        }
         if (hasAuto || flowHere) body.addView(listenCard(), lp(-1, -2, 12));
         flowBtn = null;
         if (flowHere) body.addView(flowCard(), lp(-1, -2, 12));
         sleepBtn = null;
-        if (curTab == flowTab && sleepCfg != null) body.addView(sleepCard(), lp(-1, -2, 12));
+        if (curTab == flowTab && sleepCfg != null) body.addView(sleepOpen || autoItem == sleepItem ? sleepCard() : sleepClosed(), lp(-1, -2, 12));
         for (final Section s : sections) {
-            if (!onCurrentTab(s)) continue;
+            if (!visible(s, grp)) continue;
             LinearLayout card = col();
             card.setBackground(round(CARD, 22, 1, LINE));
             card.setPadding(px(14), px(12), px(14), px(14));
@@ -429,6 +458,12 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
             hl.leftMargin = px(8);
             head.addView(h, hl);
             card.addView(head, new LinearLayout.LayoutParams(-1, -2));
+
+            if (s.head != null) {
+                LinearLayout hg = col();
+                card.addView(hg, lp(-1, -2, 10));
+                grid(hg, s, s.head, Math.min(2, s.head.length), darker(s.c), 16, bodyBtns, null);
+            }
 
             if (s.seq) {
                 int done = 0;
@@ -478,6 +513,12 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
             grid(grid, s, s.items, cols, s.c, s.items.length == 1 ? 18 : cols >= 3 ? 15 : 16, bodyBtns, null);
 
             if (!s.seq) addAnswerBox(card, s, false);
+
+            if (s.foot != null) {
+                LinearLayout fg = col();
+                card.addView(fg, lp(-1, -2, 12));
+                grid(fg, s, s.foot, Math.min(2, s.foot.length), darker(s.c), 16, bodyBtns, null);
+            }
         }
         TextView tip = text("İpucu: Yusuf anlatırken alttaki tepkilere basın; daha fazlası “➕ Daha fazla”da. Çalan düğmeye yeniden basınca susar.", 13, SOFT, false);
         tip.setGravity(Gravity.CENTER);
@@ -561,6 +602,7 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
             r.addView(b, l);
             ArrayList<Button> list = map.get(c.f);
             if (list == null) { list = new ArrayList<Button>(); map.put(c.f, list); }
+            if (c.alt != null) for (String a : c.alt) map.put(a, list);   // hangisi çalarsa çalsın düğme parlasın
             list.add(b);
         }
         int rest = total % cols;
@@ -677,18 +719,46 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
             if (same) return;
         }
         if (c.auto != null) { startAuto(c); return; }
-        if (c.f.equals(playingKey) || c.f.equals(waitingKey)) { stopAll(); return; }
+        if (mine(c, playingKey) || mine(c, waitingKey)) { stopAll(); return; }
         boolean rerender = false;
-        if (s.seq) {
+        if (s.seq && java.util.Arrays.asList(s.items).contains(c)) {
             asked.add(c.f);
             for (int i = 0; i < s.items.length; i++) if (s.items[i] == c) nextIdx.put(s, (i + 1) % s.items.length);
             rerender = true;
         }
         if (c.then != null) { askOpen = c.f; rerender = true; }
         else if (sections.contains(s) && askOpen != null && !isAnswerOf(askOpen, c)) { askOpen = null; rerender = true; }
-        play(c);
+        play(variant(c));
         if (rerender) renderBody();
         if (moreDialog != null && more.contains(s)) moreDialog.dismiss();
+    }
+
+    boolean mine(Clip c, String key) {
+        if (key == null) return false;
+        if (c.f.equals(key)) return true;
+        if (c.alt != null) for (String a : c.alt) if (a.equals(key)) return true;
+        return false;
+    }
+
+    final java.util.Random rnd = new java.util.Random();
+    final HashMap<String, String> lastAlt = new HashMap<String, String>();
+
+    /** Başka söyleyişi olan düğmede bir öncekinden farklı birini seçer. */
+    Clip variant(Clip c) {
+        if (c.alt == null || c.alt.length == 0) return c;
+        ArrayList<String> all = new ArrayList<String>();
+        all.add(c.f);
+        for (String a : c.alt) if (a.matches(Updater.NAME_RE)) all.add(a);
+        String last = lastAlt.get(c.f);
+        if (last != null && all.size() > 1) all.remove(last);
+        String pick = all.get(rnd.nextInt(all.size()));
+        lastAlt.put(c.f, pick);
+        if (pick.equals(c.f)) return c;
+        Clip v = new Clip();
+        v.n = c.n; v.f = pick; v.keepSub = c.keepSub;
+        String t = texts.get(pick);
+        v.t = t != null ? t : c.t;
+        return v;
     }
 
     boolean isAnswerOf(String parent, Clip c) {
@@ -929,11 +999,71 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         return b;
     }
 
+    /** Oyun seçici: sekmedeki oyunlardan biri gösterilir. */
+    View groupBar(ArrayList<String> groups, String cur) {
+        HorizontalScrollView sc = new HorizontalScrollView(this);
+        sc.setHorizontalScrollBarEnabled(false);
+        LinearLayout r = row();
+        for (int i = 0; i < groups.size(); i++) {
+            final String g = groups.get(i);
+            boolean on = g.equals(cur);
+            Button b = button(g, on ? TEAL : CARD, on ? Color.WHITE : INK);
+            b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+            b.setTypeface(on ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+            b.setPadding(px(14), 0, px(14), 0);
+            b.setMinWidth(0); b.setMinimumWidth(0);
+            b.setBackground(ripple(on ? TEAL : CARD, 18, on ? 0 : 1, LINE));
+            b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+                v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+                prefs.edit().putString("grup" + curTab, g).apply();
+                askOpen = null;
+                renderBody();
+                if (scroll != null) scroll.scrollTo(0, 0);
+            } });
+            LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(-2, px(46));
+            if (i > 0) l.leftMargin = px(8);
+            r.addView(b, l);
+        }
+        sc.addView(r);
+        return sc;
+    }
+
+    boolean sleepOpen = false;
+
+    /** Kapalı uyku kartı: tek satır, basınca açılır. */
+    View sleepClosed() {
+        Button b = button("🌙  Uyku modu", 0xFFEEF0FB, INK);
+        b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17);
+        b.setTypeface(Typeface.DEFAULT_BOLD);
+        b.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
+        b.setPadding(px(16), 0, px(16), 0);
+        b.setBackground(ripple(0xFFEEF0FB, 22, 2, 0xFF9AA5E0));
+        b.setText("🌙  Uyku modu   ›");
+        b.setMinHeight(px(56));
+        b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+            v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+            sleepOpen = true; renderBody();
+        } });
+        return b;
+    }
+
     View sleepCard() {
         LinearLayout card = col();
         card.setBackground(round(0xFFEEF0FB, 22, 2, 0xFF9AA5E0));
         card.setPadding(px(14), px(12), px(12), px(14));
-        card.addView(text("🌙 Uyku modu", 18, INK, true));
+        LinearLayout top = row();
+        TextView title = text("🌙 Uyku modu", 18, INK, true);
+        top.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
+        Button fold = button("Kapat", 0xFFEEF0FB, TEAL_D);
+        fold.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+        fold.setPadding(px(12), 0, px(12), 0);
+        fold.setBackground(ripple(CARD, 16, 1, LINE));
+        fold.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+            if (autoItem == sleepItem) stopAll();
+            sleepOpen = false; renderBody();
+        } });
+        top.addView(fold, new LinearLayout.LayoutParams(-2, px(36)));
+        card.addView(top, new LinearLayout.LayoutParams(-1, -2));
         card.addView(text("Seçtiğiniz ses çalar, son 3 dakikada yavaşça kısılıp kapanır. Ekran kararır; telefonu şarja takmanız iyi olur.", 13, SOFT, false), lp(-1, -2, 4));
         int si = prefs.getInt("uykuSes", 0), mi = prefs.getInt("uykuDk", 1);
         LinearLayout r1 = new LinearLayout(this);
@@ -1432,6 +1562,11 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         s.next = o.optString("next", "Sıradaki soru");
         s.cols = o.optInt("cols", 0);
         s.items = clips(o.getJSONArray("items"));
+        String g = o.optString("g", "");
+        s.g = g.length() > 0 ? g : null;
+        JSONArray hd = o.optJSONArray("head"), ft = o.optJSONArray("foot");
+        s.head = hd != null && hd.length() > 0 ? clips(hd) : null;
+        s.foot = ft != null && ft.length() > 0 ? clips(ft) : null;
         return s;
     }
 
@@ -1450,6 +1585,11 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
             JSONArray au = x.optJSONArray("auto");
             if (au != null) c.auto = steps(au);
             if (c.t.length() > 0 && !texts.containsKey(c.f)) texts.put(c.f, c.t);
+            JSONArray al = x.optJSONArray("alt");
+            if (al != null && al.length() > 0) {
+                c.alt = new String[al.length()];
+                for (int k = 0; k < al.length(); k++) c.alt[k] = al.getString(k);
+            }
             r[i] = c;
         }
         return r;
@@ -1493,8 +1633,13 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         ArrayList<Section> all = new ArrayList<Section>(sections);
         if (dock != null) all.add(dock);
         all.addAll(more);
+        for (Section s : all) {
+            if (s.head != null) for (Clip c : s.head) need.add(c.f);
+            if (s.foot != null) for (Clip c : s.foot) need.add(c.f);
+        }
         for (Section s : all) for (Clip c : s.items) {
             need.add(c.f);
+            if (c.alt != null) for (String a : c.alt) need.add(a);
             if (c.then != null) for (Clip t : c.then) need.add(t.f);
             if (c.auto != null) addSteps(need, c.auto);
         }
@@ -1521,7 +1666,12 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
                     if (base != null && !need.contains(base)) x.delete();
                 }
             } catch (Exception ignored) {}
-            tickH.post(new Runnable() { @Override public void run() { prefetchNext(get, 0); } });
+            tickH.post(new Runnable() { @Override public void run() {
+                dlTotal = get.size(); dlDone = 0; dlFail = 0;
+                if (dlTotal > 0 && curTab == flowTab) renderBody();
+                updateDl();
+                prefetchNext(get, 0);
+            } });
         } }, "pokapu-onindir").start();
     }
 
@@ -1533,12 +1683,32 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
     }
 
     void prefetchNext(final List<String> get, final int i) {
-        if (i >= get.size()) { prefetching = false; return; }
+        if (i >= get.size()) { prefetching = false; updateDl(); return; }
         final String f = get.get(i);
         Updater.fetchClip(f, new Updater.Result<byte[]>() {
-            public void ok(byte[] b) { saveClip(f, b); prefetchNext(get, i + 1); }
-            public void fail(String m) { prefetchNext(get, i + 1); }
+            public void ok(byte[] b) { saveClip(f, b); dlDone++; updateDl(); prefetchNext(get, i + 1); }
+            public void fail(String m) { dlFail++; updateDl(); prefetchNext(get, i + 1); }
         });
+    }
+
+    int dlTotal, dlDone, dlFail;
+    TextView dlLine, dlInfo;
+
+    /** Seslerin telefona inme durumu. */
+    String dlText() {
+        if (prefetching && dlTotal > 0) return "⬇ Yeni sesler iniyor: " + (dlDone + dlFail) + " / " + dlTotal;
+        if (prefetching) return "Sesler denetleniyor…";
+        if (dlFail > 0) return "⚠ " + dlFail + " ses inemedi. İnternete bağlanıp uygulamayı yeniden açın.";
+        return "✓ Bütün sesler telefonda hazır";
+    }
+
+    void updateDl() {
+        String t = dlText();
+        if (dlInfo != null) dlInfo.setText(t);
+        if (dlLine != null) {
+            if (prefetching) dlLine.setText(t);
+            else { dlLine.setText(t); final TextView l = dlLine; tickH.postDelayed(new Runnable() { @Override public void run() { l.setVisibility(View.GONE); } }, dlFail > 0 ? 8000 : 3000); }
+        }
     }
 
     /* ================= Bluetooth ================= */
@@ -1630,6 +1800,9 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
 
         settingsInfo = text("Sürüm " + myVersionName() + " · içerik " + contentVersion, 14, SOFT, false);
         box.addView(settingsInfo, lp(-1, -2, 10));
+        dlInfo = text("", 14, SOFT, false);
+        box.addView(dlInfo, lp(-1, -2, 4));
+        updateDl();
         TextView about = text("Pokapu'nun sesi: Fish Audio “Çocuk Sesi”. Yeni cümleler internetten kendiliğinden gelir.", 13, SOFT, false);
         box.addView(about, lp(-1, -2, 6));
 
@@ -1639,7 +1812,7 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
             .setTitle("Ayarlar")
             .setView(sv)
             .setPositiveButton("Tamam", null)
-            .setOnDismissListener(new DialogInterface.OnDismissListener() { @Override public void onDismiss(DialogInterface d) { settingsInfo = null; } })
+            .setOnDismissListener(new DialogInterface.OnDismissListener() { @Override public void onDismiss(DialogInterface d) { settingsInfo = null; dlInfo = null; } })
             .show();
     }
 

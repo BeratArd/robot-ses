@@ -10,7 +10,8 @@ Yaptıkları:
   - "dur" (süre) ve "h" (parmak izi) alanlarını yeniden yazar. Uygulama 3.5+ parmak izi
     değişen sesi, adı aynı kalsa da yeniden indirir;
   - kullanılmayan metinleri atar, Otomatik sekmesindeki "· N dk" etiketlerini günceller;
-  - android/assets/pokapu.json kopyasını yazar.
+  - android/assets/pokapu.json kopyasını yazar;
+  - --temizle ile kullanılmayan sesleri pokapu/ ve android/assets/pokapu/ klasörlerinden siler.
 """
 import json, os, re, sys, hashlib, subprocess
 
@@ -42,12 +43,13 @@ def main():
     def dugme(c):
         kullanilan.add(c["f"])
         if c.get("t"): metin.setdefault(c["f"], c["t"])
+        kullanilan.update(c.get("alt", []))
         for t in c.get("then", []): dugme(t)
         adimlar(c.get("auto", []))
 
     gruplar = d["sections"] + d.get("more", []) + ([d["dock"]] if d.get("dock") else [])
     for s in gruplar:
-        for c in s["items"]: dugme(c)
+        for c in s["items"] + s.get("head", []) + s.get("foot", []): dugme(c)
     for a in d.get("acts", []): adimlar(a["auto"])
     u = d.get("uyku")
     if u:
@@ -84,7 +86,17 @@ def main():
     print(f"sürüm {d['version']} · {len(kullanilan)} ses · {len(js.encode()) // 1024} KB")
     for a in d.get("acts", []):
         t = tahmin(a["auto"]); print(f"  {a['n']:<30} {int(t // 60)}:{int(t % 60):02d}")
-    if kullanilmayan: print("pokapu/ içinde kullanılmayan dosyalar:", ", ".join(kullanilmayan))
+    if kullanilmayan and "--temizle" in sys.argv:
+        for x in kullanilmayan:
+            for k in (POK, os.path.join(KOK, "android", "assets", "pokapu")):
+                if os.path.exists(os.path.join(k, x + ".ogg")): os.remove(os.path.join(k, x + ".ogg"))
+        print(f"{len(kullanilmayan)} kullanılmayan ses silindi")
+    elif kullanilmayan: print("pokapu/ içinde kullanılmayan dosyalar:", ", ".join(kullanilmayan))
+    ek = sorted(f[:-4] for f in os.listdir(os.path.join(KOK, "android", "assets", "pokapu"))
+                if f.endswith(".ogg") and f[:-4] not in kullanilan)
+    if ek and "--temizle" in sys.argv:
+        for x in ek: os.remove(os.path.join(KOK, "android", "assets", "pokapu", x + ".ogg"))
+        print(f"uygulama içinden {len(ek)} kullanılmayan ses silindi")
 
 
 if __name__ == "__main__":

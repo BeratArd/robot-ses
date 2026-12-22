@@ -1,0 +1,24 @@
+id: selam
+baslik: (Merhaba sekmesi cümleleri)
+
+# Merhaba sekmesinin cümleleri. --sadece-ses ile seslendirilir; düğmeler pokapu.json'da elle bağlanır.
+# 01 Günaydın · 02-04 Sabah · 05-07 Hoş geldin · 08-13 Duygular · 14-18 Selam oyunu · 19 Sabah bitişi
+> {fx_horoz %60 >} Günaydın Yusuf! Poka poka puuu! Güneş uyandı, kuşlar uyandı, ben de uyandım! {fx_kus %50} Hadi beraber gerinelim: Kollar yukarı… Esneeee… Haaa! Günaydııın!
+> Rüyanda ne gördün Yusuf? Ben rüyamda {fx_sihir %50} uçan bir dondurma gördüm! Puku puku puku!
+> Kahvaltıda ne yiyeceğiz? Peynir mi, yumurta mı, ekmek mi?
+> İyi akşamlar Yusuf! Bugün nasıl geçti? Neler yaptın?
+> Yusuf geldi! Yaşasın! {fx_dudukler %60} Bütün gün seni bekledim!
+> {fx_kapi_zili %70 >} Aaa, kim gelmiş? Benim en sevdiğim arkadaşım Yusuf!
+> Okul nasıldı Yusuf? Bana anlatır mısın?
+> Yusuf, bugün kendini nasıl hissediyorsun? Mutlu musun, üzgün müsün, yoksa yorgun musun?
+> Yaşasın! Sen mutluysan ben de çok mutluyum! Hadi mutluluk dansı yapalım: {fx_ksilofon %70} Poka poka puuu!
+> Ooo, üzgün müsün? Gel bakalım, sana kocaman bir robot sarılması! Neden üzüldün, bana anlatır mısın?
+> Kızgın mısın? Olur, bazen hepimiz kızarız. Hadi beraber derin bir nefes alalım… Fuuuu… Biraz daha iyi mi?
+> Yorgun musun? Çok koşturdun galiba! Biraz dinlenelim, ben de pillerimi doldurayım. {fx_parilti %60}
+> Bir yerin mi acıyor? Hemen annene ya da babana söyle, onlar sana yardım eder. Geçmiş olsun Yusuf!
+> Çak bir beşlik Yusuf! Bir, iki, üç… {fx_pat >} Şak! Puku puku puku, çok güçlü çaktın!
+> Yumruklarımızı tokuşturalım! {fx_pop >} Tık! {fx_boing >} Bum! Poka poka puuu!
+> Bana elini salla bakalım! Ben de sallıyorum: Merhaba, merhaba, merhabaaa!
+> Robot selamı yapalım mı? Kollarını kaldır, {fx_vuus %70} sağa dön, {fx_vuus %70} sola dön ve söyle: Poka poka puuu! {fx_tada %70}
+> Gel buraya, kocaman bir sarılma! Sımsıkı… Seni çok seviyorum Yusuf!
+> Hadi güne başlayalım Yusuf! Bugün çok güzel bir gün olacak! Poka poka puuu!

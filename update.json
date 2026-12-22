@@ -1,7 +1,7 @@
 {
- "versionCode": 12,
- "versionName": "3.5",
+ "versionCode": 13,
+ "versionName": "3.6",
  "apk": "https://raw.githubusercontent.com/BeratArd/robot-ses/main/apk/RobotSes.apk",
- "sha256": "59e149722015062ca0c1206460a39cdd5ecfa46952cbaeae96c7e50b0dcdfbd1",
- "notes": "Yeni: 🌙 Uyku modu (yağmur, deniz, gece, ninni; 15/30/45 dk, sonunda yavaşça kapanır). Hikayelerde Yusuf'un cevabı beklenirken ortam sesi kısık sürer. Değişen sesler artık kendiliğinden yenilenir. İçerikte: Bu ses ne?, Pokapu diyor ki ve üç yeni efektli hikaye."
+ "sha256": "31cb4c0f4bd05842ce6a3ec4d04ecc3b2539519cbd8e641db330299465f2a81a",
+ "notes": "Yeni: Merhaba sekmesi yenilendi (Sabah, Hoş geldin, Duygular, Selam oyunu). Oyunlar üstteki seçiciyle tek tek görünür. Uyku modu basınca açılır. Yeni seslerin inişi görünür. Uygulama yarı yarıya küçüldü."
 }
