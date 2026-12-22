@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "sections": [
   {
    "h": "Tanışma",
@@ -205,7 +205,54 @@
     {
      "n": "▶ 1'den 20'ye birlikte sayalım",
      "f": "pk_sayi_hepsi",
-     "t": "Hadi sayı sayalım! … Bir! İki! Üç! … On dokuz! Yirmi! … Yaşasın! Yirmiye kadar saydık!"
+     "t": "Hadi sayı sayalım! … Bir! İki! Üç! … On dokuz! Yirmi! … Yaşasın! Yirmiye kadar saydık!",
+     "auto": [
+      "pk_sayi_basla",
+      {
+       "p": 1
+      },
+      "pk_sayi01",
+      2,
+      "pk_sayi02",
+      2,
+      "pk_sayi03",
+      2,
+      "pk_sayi04",
+      2,
+      "pk_sayi05",
+      2,
+      "pk_sayi06",
+      2,
+      "pk_sayi07",
+      2,
+      "pk_sayi08",
+      2,
+      "pk_sayi09",
+      2,
+      "pk_sayi10",
+      2,
+      "pk_sayi11",
+      2,
+      "pk_sayi12",
+      2,
+      "pk_sayi13",
+      2,
+      "pk_sayi14",
+      2,
+      "pk_sayi15",
+      2,
+      "pk_sayi16",
+      2,
+      "pk_sayi17",
+      2,
+      "pk_sayi18",
+      2,
+      "pk_sayi19",
+      2,
+      "pk_sayi20",
+      2,
+      "pk_sayi_bitis"
+     ]
     }
    ]
   },
@@ -824,6 +871,372 @@
      "t": "Hımm… Bu ses… Sen bir baykuş musun? Bildim mi?"
     }
    ]
+  },
+  {
+   "h": "Kendiliğinden akan oyunlar",
+   "c": "#FFE8A3",
+   "tab": 5,
+   "cols": 1,
+   "items": [
+    {
+     "n": "🎲 Oyun saati · 6 dk",
+     "f": "pk_hosgeldin",
+     "t": "",
+     "auto": [
+      "pk_hosgeldin",
+      {
+       "p": 0.6
+      },
+      "pk_nasilsin",
+      6,
+      "pk_tepki6",
+      {
+       "p": 1
+      },
+      "pk_oyun_basla",
+      {
+       "p": 0.8
+      },
+      "pk_h_kedi_soru",
+      5,
+      "pk_h_kedi_cevap",
+      3,
+      {
+       "p": 0.5
+      },
+      "pk_h_kopek_soru",
+      5,
+      "pk_h_kopek_cevap",
+      3,
+      {
+       "p": 0.5
+      },
+      "pk_h_inek_soru",
+      5,
+      "pk_h_inek_cevap",
+      3,
+      {
+       "p": 0.5
+      },
+      "pk_h_ordek_soru",
+      5,
+      "pk_h_ordek_cevap",
+      3,
+      {
+       "p": 0.5
+      },
+      "pk_h_koyun_soru",
+      5,
+      "pk_h_koyun_cevap",
+      3,
+      {
+       "p": 0.5
+      },
+      "pk_h_horoz_soru",
+      5,
+      "pk_h_horoz_cevap",
+      3,
+      {
+       "p": 0.5
+      },
+      "pk_h_kurbaga_soru",
+      5,
+      "pk_h_kurbaga_cevap",
+      3,
+      {
+       "p": 0.5
+      },
+      "pk_h_aslan_soru",
+      5,
+      "pk_h_aslan_cevap",
+      3,
+      {
+       "p": 0.5
+      },
+      "pk_h_civciv_soru",
+      5,
+      "pk_h_civciv_cevap",
+      3,
+      {
+       "p": 0.5
+      },
+      "pk_h_at_soru",
+      5,
+      "pk_h_at_cevap",
+      3,
+      {
+       "p": 0.5
+      },
+      "pk_h_ari_soru",
+      5,
+      "pk_h_ari_cevap",
+      3,
+      {
+       "p": 0.5
+      },
+      "pk_h_baykus_soru",
+      5,
+      "pk_h_baykus_cevap",
+      3,
+      {
+       "p": 0.5
+      },
+      "pk_oyun_bitis",
+      {
+       "p": 1.5
+      },
+      "pk_sayi_basla",
+      {
+       "p": 1
+      },
+      "pk_sayi01",
+      2,
+      "pk_sayi02",
+      2,
+      "pk_sayi03",
+      2,
+      "pk_sayi04",
+      2,
+      "pk_sayi05",
+      2,
+      "pk_sayi06",
+      2,
+      "pk_sayi07",
+      2,
+      "pk_sayi08",
+      2,
+      "pk_sayi09",
+      2,
+      "pk_sayi10",
+      2,
+      "pk_sayi11",
+      2,
+      "pk_sayi12",
+      2,
+      "pk_sayi13",
+      2,
+      "pk_sayi14",
+      2,
+      "pk_sayi15",
+      2,
+      "pk_sayi16",
+      2,
+      "pk_sayi17",
+      2,
+      "pk_sayi18",
+      2,
+      "pk_sayi19",
+      2,
+      "pk_sayi20",
+      2,
+      "pk_sayi_bitis",
+      {
+       "p": 1
+      },
+      "pk_gorusuruz"
+     ]
+    },
+    {
+     "n": "🏫 Okul sohbeti · 4 dk",
+     "f": "pk_hosgeldin",
+     "t": "",
+     "auto": [
+      "pk_hosgeldin",
+      {
+       "p": 0.6
+      },
+      "pk_okul01",
+      10,
+      "pk_tepki1",
+      8,
+      "pk_tepki4",
+      "pk_okul02",
+      10,
+      "pk_tepki2",
+      "pk_okul03",
+      10,
+      "pk_tepki4",
+      "pk_okul04",
+      10,
+      "pk_tepki5",
+      8,
+      "pk_tepki6",
+      "pk_okul05",
+      10,
+      "pk_tepki6",
+      "pk_okul06",
+      10,
+      "pk_tepki2",
+      "pk_okul07",
+      12,
+      "pk_tepki7",
+      "pk_okul08",
+      10,
+      "pk_tepki5",
+      8,
+      "pk_tepki6",
+      "pk_okul09",
+      10,
+      "pk_tepki3",
+      "pk_okul10",
+      10,
+      "pk_tepki6",
+      "pk_uzgun2",
+      "pk_okul11",
+      10,
+      "pk_tepki4",
+      "pk_bitis1"
+     ]
+    },
+    {
+     "n": "🦁 Hayvan oyunu · 4 dk",
+     "f": "pk_oyun_basla",
+     "t": "",
+     "auto": [
+      "pk_oyun_basla",
+      {
+       "p": 0.8
+      },
+      "pk_h_kedi_soru",
+      5,
+      "pk_h_kedi_cevap",
+      3,
+      {
+       "p": 0.5
+      },
+      "pk_h_kopek_soru",
+      5,
+      "pk_h_kopek_cevap",
+      3,
+      {
+       "p": 0.5
+      },
+      "pk_h_inek_soru",
+      5,
+      "pk_h_inek_cevap",
+      3,
+      {
+       "p": 0.5
+      },
+      "pk_h_ordek_soru",
+      5,
+      "pk_h_ordek_cevap",
+      3,
+      {
+       "p": 0.5
+      },
+      "pk_h_koyun_soru",
+      5,
+      "pk_h_koyun_cevap",
+      3,
+      {
+       "p": 0.5
+      },
+      "pk_h_horoz_soru",
+      5,
+      "pk_h_horoz_cevap",
+      3,
+      {
+       "p": 0.5
+      },
+      "pk_h_kurbaga_soru",
+      5,
+      "pk_h_kurbaga_cevap",
+      3,
+      {
+       "p": 0.5
+      },
+      "pk_h_aslan_soru",
+      5,
+      "pk_h_aslan_cevap",
+      3,
+      {
+       "p": 0.5
+      },
+      "pk_h_civciv_soru",
+      5,
+      "pk_h_civciv_cevap",
+      3,
+      {
+       "p": 0.5
+      },
+      "pk_h_at_soru",
+      5,
+      "pk_h_at_cevap",
+      3,
+      {
+       "p": 0.5
+      },
+      "pk_h_ari_soru",
+      5,
+      "pk_h_ari_cevap",
+      3,
+      {
+       "p": 0.5
+      },
+      "pk_h_baykus_soru",
+      5,
+      "pk_h_baykus_cevap",
+      3,
+      {
+       "p": 0.5
+      },
+      "pk_oyun_bitis"
+     ]
+    },
+    {
+     "n": "🔢 1'den 20'ye sayalım · 1 dk",
+     "f": "pk_sayi_hepsi",
+     "t": "",
+     "auto": [
+      "pk_sayi_basla",
+      {
+       "p": 1
+      },
+      "pk_sayi01",
+      2,
+      "pk_sayi02",
+      2,
+      "pk_sayi03",
+      2,
+      "pk_sayi04",
+      2,
+      "pk_sayi05",
+      2,
+      "pk_sayi06",
+      2,
+      "pk_sayi07",
+      2,
+      "pk_sayi08",
+      2,
+      "pk_sayi09",
+      2,
+      "pk_sayi10",
+      2,
+      "pk_sayi11",
+      2,
+      "pk_sayi12",
+      2,
+      "pk_sayi13",
+      2,
+      "pk_sayi14",
+      2,
+      "pk_sayi15",
+      2,
+      "pk_sayi16",
+      2,
+      "pk_sayi17",
+      2,
+      "pk_sayi18",
+      2,
+      "pk_sayi19",
+      2,
+      "pk_sayi20",
+      2,
+      "pk_sayi_bitis"
+     ]
+    }
+   ]
   }
  ],
  "dock": {
@@ -892,6 +1305,11 @@
    "h": "Oyun",
    "e": "🎲",
    "c": "#FFCF99"
+  },
+  {
+   "h": "Otomatik",
+   "e": "✨",
+   "c": "#FFE066"
   }
  ],
  "more": [

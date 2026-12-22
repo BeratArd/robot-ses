@@ -6,6 +6,7 @@ import android.app.Dialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.content.SharedPreferences;
 import android.content.res.AssetFileDescriptor;
 import android.content.res.ColorStateList;
@@ -21,6 +22,8 @@ import android.media.MediaExtractor;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.provider.Settings;
 import android.text.TextUtils;
 import android.util.TypedValue;
@@ -34,8 +37,10 @@ import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.FrameLayout;
+import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
+import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -63,6 +68,12 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
     /* içerik */
     static final class Clip {
         String n, f, t, ask; Clip[] then; int c;
+        Step[] auto;
+    }
+
+    /** Kendiliğinden akan programın bir adımı: ses çal (f) ya da bekle. */
+    static final class Step {
+        String f; float sec; boolean answer;
     }
 
     static final class Section {
@@ -91,6 +102,17 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
     final HashMap<String, ArrayList<Button>> bodyBtns = new HashMap<String, ArrayList<Button>>(),
             dockBtns = new HashMap<String, ArrayList<Button>>(), sheetBtns = new HashMap<String, ArrayList<Button>>();
     int curTab = 0;
+
+    /* kendiliğinden akan program */
+    static final int REQ_MIC = 7;
+    final Handler autoH = new Handler(Looper.getMainLooper());
+    final HashMap<String, String> texts = new HashMap<String, String>();
+    Clip autoItem;
+    Step[] autoSteps;
+    int autoIdx, autoGen;
+    String autoClipKey;
+    VoiceWaiter waiter;
+    boolean listenOn = false;
     Updater.Release pending;
     Object deviceCallback;
 
@@ -111,6 +133,7 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         btLead = prefs.getBoolean("btLead", true);
         keepScreen = prefs.getBoolean("keepScreen", true);
         curTab = prefs.getInt("tab", 0);
+        listenOn = prefs.getBoolean("listen", false) && micGranted();
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
         styleWindow();
         cleanupOldFiles();
@@ -129,6 +152,7 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
     }
 
     @Override protected void onDestroy() {
+        cancelAuto();
         if (player != null) player.release();
         if (Build.VERSION.SDK_INT >= 23 && deviceCallback != null) {
             try { ((AudioManager) getSystemService(Context.AUDIO_SERVICE)).unregisterAudioDeviceCallback((AudioDeviceCallback) deviceCallback); } catch (Exception ignored) {}
@@ -240,9 +264,13 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
 
         // sekmeler
         tabBar = row();
+        HorizontalScrollView tabScroll = new HorizontalScrollView(this);
+        tabScroll.setFillViewport(true);
+        tabScroll.setHorizontalScrollBarEnabled(false);
+        tabScroll.addView(tabBar, new FrameLayout.LayoutParams(-1, -2));
         LinearLayout.LayoutParams tbl = new LinearLayout.LayoutParams(-1, -2);
         tbl.setMargins(px(12), px(8), px(12), 0);
-        root.addView(tabBar, tbl);
+        root.addView(tabScroll, tbl);
 
         // bölümler
         scroll = new ScrollView(this);
@@ -278,7 +306,7 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
             b.setTypeface(Typeface.DEFAULT_BOLD);
             b.setGravity(Gravity.CENTER);
             b.setPadding(px(2), px(4), px(2), px(4));
-            b.setMinWidth(0); b.setMinimumWidth(0);
+            b.setMinWidth(px(52)); b.setMinimumWidth(px(52));
             b.setMinHeight(px(54)); b.setMinimumHeight(px(54));
             b.setBackground(on ? ripple(t.c, 16, 2, darker(t.c)) : ripple(CARD, 16, 1, LINE));
             b.setElevation(on ? px(2) : 0);
@@ -293,7 +321,7 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
                 scroll.scrollTo(0, 0);
             } });
             LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(0, -2, 1);
-            if (i > 0) l.leftMargin = px(6);
+            if (i > 0) l.leftMargin = px(4);
             tabBar.addView(b, l);
         }
     }
@@ -311,6 +339,9 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         if (sections.isEmpty()) {
             body.addView(text("Pokapu'nun sesleri yüklenemedi. İnternete bağlanıp uygulamayı yeniden açın.", 16, SOFT, false), lp(-1, -2, 16));
         }
+        boolean hasAuto = false;
+        for (Section s : sections) if (onCurrentTab(s)) for (Clip c : s.items) if (c.auto != null) hasAuto = true;
+        if (hasAuto) body.addView(listenCard(), lp(-1, -2, 12));
         for (final Section s : sections) {
             if (!onCurrentTab(s)) continue;
             LinearLayout card = col();
@@ -545,7 +576,8 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
 
     void highlight(HashMap<String, ArrayList<Button>> map) {
         for (java.util.Map.Entry<String, ArrayList<Button>> e : map.entrySet()) {
-            boolean on = e.getKey().equals(playingKey) || e.getKey().equals(waitingKey);
+            boolean on = e.getKey().equals(playingKey) || e.getKey().equals(waitingKey)
+                    || (autoItem != null && e.getKey().equals(autoItem.f));
             for (Button b : e.getValue()) {
                 int bg = ((int[]) b.getTag())[0];
                 b.setBackground(ripple(bg, 16, on ? 3 : 0, TEAL_D));
@@ -568,6 +600,12 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
 
     void tap(Section s, Clip c, View v) {
         v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+        if (autoItem != null) {
+            boolean same = autoItem == c;
+            stopAll();
+            if (same) return;
+        }
+        if (c.auto != null) { startAuto(c); return; }
         if (c.f.equals(playingKey) || c.f.equals(waitingKey)) { stopAll(); return; }
         boolean rerender = false;
         if (s.seq) {
@@ -589,9 +627,123 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
     }
 
     void stopAll() {
+        cancelAuto();
         waitingKey = null;
         player.stop();
+        stopBtn.setVisibility(playingKey != null ? View.VISIBLE : View.INVISIBLE);
         highlight();
+    }
+
+    /* ================= kendiliğinden akan program ================= */
+
+    void startAuto(Clip c) {
+        stopAll();
+        autoItem = c;
+        autoSteps = c.auto;
+        autoIdx = 0;
+        final int g = ++autoGen;
+        stopBtn.setVisibility(View.VISIBLE);
+        highlight();
+        runStep(g);
+    }
+
+    void runStep(final int g) {
+        if (g != autoGen || autoItem == null) return;
+        if (autoIdx >= autoSteps.length) { cancelAuto(); stopBtn.setVisibility(View.INVISIBLE); highlight(); return; }
+        Step st = autoSteps[autoIdx++];
+        if (st.f != null) {
+            Clip c = new Clip();
+            c.f = st.f;
+            c.n = autoItem.n;
+            String t = texts.get(st.f);
+            c.t = t != null ? t : "";
+            autoClipKey = st.f;
+            play(c);
+            return;
+        }
+        face.setTalking(false);
+        long ms = Math.round(st.sec * 1000);
+        if (st.answer && listenOn && micGranted()) {
+            subtitle.setTextColor(TEAL_D);
+            subtitle.setText("👂 Pokapu dinliyor… Sıra Yusuf'ta!");
+            final VoiceWaiter w = new VoiceWaiter();
+            waiter = w;
+            w.start(450, Math.max(8000, ms + 4000), new VoiceWaiter.Callback() {
+                @Override public void onVoice() {
+                    if (g == autoGen) subtitle.setText("👂 Yusuf konuşuyor…");
+                }
+                @Override public void onDone(boolean heard, boolean failed) {
+                    if (g != autoGen) return;
+                    waiter = null;
+                    if (failed) {   // mikrofon açılamadı: süreyle bekle
+                        autoH.postDelayed(new Runnable() { @Override public void run() { runStep(g); } }, Math.round(autoSteps[autoIdx - 1].sec * 1000));
+                    } else runStep(g);
+                }
+            });
+        } else {
+            if (st.answer) {
+                subtitle.setTextColor(TEAL_D);
+                subtitle.setText("⏳ Sıra Yusuf'ta…");
+            }
+            autoH.postDelayed(new Runnable() { @Override public void run() { runStep(g); } }, ms);
+        }
+    }
+
+    void cancelAuto() {
+        autoGen++;
+        autoH.removeCallbacksAndMessages(null);
+        if (waiter != null) { waiter.cancel(); waiter = null; }
+        boolean was = autoItem != null;
+        autoItem = null;
+        autoSteps = null;
+        autoClipKey = null;
+        if (was && subtitle != null) subtitle.setTextColor(INK);
+    }
+
+    boolean micGranted() {
+        return Build.VERSION.SDK_INT < 23
+                || checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    /** "Pokapu dinlesin" anahtarı. Açılınca bir kere mikrofon izni ister. */
+    void setListen(boolean on) {
+        if (on && !micGranted()) {
+            if (Build.VERSION.SDK_INT >= 23) requestPermissions(new String[]{android.Manifest.permission.RECORD_AUDIO}, REQ_MIC);
+            return;
+        }
+        listenOn = on;
+        prefs.edit().putBoolean("listen", on).apply();
+        renderBody();
+    }
+
+    @Override public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
+        if (code != REQ_MIC) return;
+        boolean ok = res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED;
+        if (!ok) toast("Mikrofon izni verilmedi. Pokapu her sorudan sonra birkaç saniye bekleyecek.");
+        listenOn = ok;
+        prefs.edit().putBoolean("listen", ok).apply();
+        renderBody();
+    }
+
+    View listenCard() {
+        LinearLayout card = col();
+        card.setBackground(round(listenOn ? 0xFFE3F6F3 : CARD, 22, listenOn ? 2 : 1, listenOn ? TEAL : LINE));
+        card.setPadding(px(14), px(10), px(10), px(12));
+        LinearLayout r = row();
+        r.addView(text("👂 Pokapu dinlesin", 17, INK, true), new LinearLayout.LayoutParams(0, -2, 1));
+        final Switch sw = new Switch(this);
+        sw.setChecked(listenOn);
+        sw.setContentDescription("Pokapu dinlesin");
+        sw.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override public void onCheckedChanged(CompoundButton b, boolean c) { setListen(c); }
+        });
+        r.addView(sw);
+        card.addView(r);
+        card.addView(text(listenOn
+                ? "Açık: Pokapu soru sorunca Yusuf'un cevap vermesini bekler, susunca devam eder. Ses kaydedilmez, hiçbir yere gönderilmez."
+                : "Kapalı: Pokapu her sorudan sonra birkaç saniye bekleyip kendiliğinden devam eder.", 13, SOFT, false), lp(-1, -2, 4));
+        card.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { sw.toggle(); } });
+        return card;
     }
 
     File clipFile(String f) {
@@ -622,7 +774,10 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
                 }
                 public void fail(String m) {
                     if (!f.equals(waitingKey)) return;
-                    waitingKey = null; highlight();
+                    waitingKey = null;
+                    cancelAuto();
+                    stopBtn.setVisibility(View.INVISIBLE);
+                    highlight();
                     subtitle.setTextColor(RED);
                     subtitle.setText("Ses indirilemedi: " + m);
                 }
@@ -665,15 +820,25 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
     @Override public void onLevel(float level) { face.setLevel(level); }
 
     @Override public void onEnd(String key, boolean completed) {
+        boolean next = false;
+        if (autoItem != null && key.equals(autoClipKey)) {
+            autoClipKey = null;
+            if (completed) next = true; else cancelAuto();
+        }
         if (key.equals(playingKey)) {
             playingKey = null;
-            stopBtn.setVisibility(View.INVISIBLE);
             face.setTalking(false);
-            highlight();
+        }
+        stopBtn.setVisibility(playingKey != null || autoItem != null ? View.VISIBLE : View.INVISIBLE);
+        highlight();
+        if (next) {
+            final int g = autoGen;
+            autoH.postDelayed(new Runnable() { @Override public void run() { runStep(g); } }, 200);
         }
     }
 
     @Override public void onError(String key, String message) {
+        cancelAuto();
         if (key.equals(playingKey)) playingKey = null;
         stopBtn.setVisibility(View.INVISIBLE);
         face.setTalking(false);
@@ -710,6 +875,7 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         if (js == null) return false;
         try {
             JSONObject o = new JSONObject(js);
+            texts.clear();
             ArrayList<Section> list = new ArrayList<Section>();
             JSONArray secs = o.getJSONArray("sections");
             for (int i = 0; i < secs.length(); i++) list.add(section(secs.getJSONObject(i)));
@@ -764,7 +930,25 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
             c.c = x.has("c") ? parseColor(x.getString("c")) : 0;
             JSONArray th = x.optJSONArray("then");
             if (th != null) c.then = clips(th);
+            JSONArray au = x.optJSONArray("auto");
+            if (au != null) c.auto = steps(au);
+            if (c.t.length() > 0 && !texts.containsKey(c.f)) texts.put(c.f, c.t);
             r[i] = c;
+        }
+        return r;
+    }
+
+    /** "ad" → ses çal, sayı → cevap beklemesi (dinleme açıksa dinler), {"p": sn} → düz bekleme. */
+    Step[] steps(JSONArray a) throws Exception {
+        Step[] r = new Step[a.length()];
+        for (int i = 0; i < r.length; i++) {
+            Object o = a.get(i);
+            Step st = new Step();
+            if (o instanceof String) st.f = (String) o;
+            else if (o instanceof Number) { st.sec = ((Number) o).floatValue(); st.answer = true; }
+            else if (o instanceof JSONObject) st.sec = (float) ((JSONObject) o).getDouble("p");
+            else throw new Exception("geçersiz adım");
+            r[i] = st;
         }
         return r;
     }
@@ -788,6 +972,7 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         for (Section s : all) for (Clip c : s.items) {
             need.add(c.f);
             if (c.then != null) for (Clip t : c.then) need.add(t.f);
+            if (c.auto != null) for (Step st : c.auto) if (st.f != null && !need.contains(st.f)) need.add(st.f);
         }
         prefetchNext(need, 0);
     }
@@ -871,6 +1056,15 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
             @Override public void onCheckedChanged(CompoundButton b, boolean c) { keepScreen = c; prefs.edit().putBoolean("keepScreen", c).apply(); applyKeepScreen(); }
         });
         box.addView(ks, lp(-1, -2, 12));
+
+        final CheckBox ls = check("Pokapu dinlesin (kendiliğinden akan oyunlarda)", listenOn);
+        ls.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override public void onCheckedChanged(CompoundButton b, boolean c) { setListen(c); if (c && !micGranted()) b.setChecked(false); }
+        });
+        box.addView(ls, lp(-1, -2, 12));
+        TextView lsInfo = text("Yusuf'un cevap verip susmasını bekler. Mikrofon yalnızca bekleme anında açılır; ses kaydedilmez, gönderilmez.", 13, SOFT, false);
+        lsInfo.setPadding(px(32), 0, 0, 0);
+        box.addView(lsInfo);
 
         Button bt = button("Bluetooth ayarlarını aç", STAGE, INK);
         bt.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { openBtSettings(); } });

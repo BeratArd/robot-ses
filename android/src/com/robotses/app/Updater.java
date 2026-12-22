@@ -155,6 +155,18 @@ public final class Updater {
             str(x.optString("t", ""), 1200);
             str(x.optString("ask", ""), 60);
             if (!x.getString("f").matches(NAME_RE)) throw new Exception("geçersiz ses adı");
+            JSONArray au = x.optJSONArray("auto");
+            if (au != null) {
+                if (!allowThen || au.length() == 0 || au.length() > 800) throw new Exception("geçersiz program");
+                for (int k = 0; k < au.length(); k++) {
+                    Object st = au.get(k);
+                    double sec = -1;
+                    if (st instanceof String) { if (!((String) st).matches(NAME_RE)) throw new Exception("geçersiz ses adı"); continue; }
+                    if (st instanceof Number) sec = ((Number) st).doubleValue();
+                    else if (st instanceof JSONObject) sec = ((JSONObject) st).getDouble("p");
+                    if (sec < 0 || sec > 30) throw new Exception("geçersiz bekleme");
+                }
+            }
             JSONArray th = x.optJSONArray("then");
             if (th != null) {
                 if (!allowThen || th.length() > 6) throw new Exception("geçersiz cevap düğmeleri");

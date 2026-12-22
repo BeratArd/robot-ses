@@ -8,7 +8,7 @@ Uygulamada telefonun ses motoru kullanılmaz: bütün cümleler önceden hazırl
 
 ## Ekran
 
-Üstte Pokapu'nun yüzü, altında beş sekme, en altta hep görünen tepki şeridi vardır.
+Üstte Pokapu'nun yüzü, altında altı sekme, en altta hep görünen tepki şeridi vardır.
 
 | Sekme | İçerik |
 |---|---|
@@ -17,6 +17,7 @@ Uygulamada telefonun ses motoru kullanılmaz: bütün cümleler önceden hazırl
 | 🤗 Üzgün | Teselli cümleleri |
 | 🪥 Günlük | Diş fırçalama, el yıkama, yemek, oyuncak toplama, giyinme, uyku vakti |
 | 🎲 Oyun | Hayvan tahmin: Pokapu bir hayvanı taklit eder, Yusuf tahmin eder (Bildi / Yanlış / İpucu / Cevap). “Sıra sende”: Yusuf taklit eder, Pokapu tahmin eder. |
+| ✨ Otomatik | Kendiliğinden akan programlar: Oyun saati, Okul sohbeti, Hayvan oyunu, Sayma. “👂 Pokapu dinlesin” açıksa mikrofonla Yusuf'un cevap verip susmasını bekler (yalnızca ses yüksekliğine bakar; kaydetmez, göndermez), kapalıysa süreyle bekler. |
 
 Tepki şeridi: “Sonra ne oldu?”, “Puku puku!”, “Aferin!” … ve “➕ Daha fazla” paneli
 (kısa cevaplar, nezaket sözleri, vedalaşma).
