@@ -1,7 +1,7 @@
 {
- "versionCode": 11,
- "versionName": "3.4",
+ "versionCode": 12,
+ "versionName": "3.5",
  "apk": "https://raw.githubusercontent.com/BeratArd/robot-ses/main/apk/RobotSes.apk",
- "sha256": "5fee9209ee6ca541297788fdc8a36827552ebb4b19a54c46035ce753e28ba899",
- "notes": "Yeni: 🧩 Akışım: etkinlikleri seçip sıralayın, toplam süre görünür. Çalarken kalan süre ve ilerleme çubuğu. Hikayelere ve oyunlara ses efektleri (roket, kuşlar, alkış, gerçek hayvan sesleri…). Aradaki beklemeler kısaldı, bütün seslerin seviyesi eşitlendi."
+ "sha256": "59e149722015062ca0c1206460a39cdd5ecfa46952cbaeae96c7e50b0dcdfbd1",
+ "notes": "Yeni: 🌙 Uyku modu (yağmur, deniz, gece, ninni; 15/30/45 dk, sonunda yavaşça kapanır). Hikayelerde Yusuf'un cevabı beklenirken ortam sesi kısık sürer. Değişen sesler artık kendiliğinden yenilenir. İçerikte: Bu ses ne?, Pokapu diyor ki ve üç yeni efektli hikaye."
 }

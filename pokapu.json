@@ -2081,8 +2081,16 @@
      "t": "",
      "auto": [
       "hk_uzay_01",
+      {
+       "p": 0,
+       "bg": "bg_kus_sabah_70"
+      },
       4.0,
       "hk_uzay_02",
+      {
+       "p": 0,
+       "bg": "bg_kus_sabah_70"
+      },
       3.0,
       "hk_uzay_03",
       {
@@ -2090,13 +2098,29 @@
       },
       "hk_uzay_04",
       "hk_uzay_05",
+      {
+       "p": 0,
+       "bg": "bg_uzay_yildiz"
+      },
       4.0,
       "hk_uzay_06",
       "hk_uzay_07",
+      {
+       "p": 0,
+       "bg": "bg_uzay_yildiz"
+      },
       4.0,
       "hk_uzay_08",
+      {
+       "p": 0,
+       "bg": "bg_uzay_yildiz"
+      },
       4.0,
       "hk_uzay_09",
+      {
+       "p": 0,
+       "bg": "bg_uzay_yildiz"
+      },
       3.0,
       "hk_uzay_10",
       {
@@ -2813,8 +2837,16 @@
    "n": "🚀 Uzaya yolculuk",
    "auto": [
     "hk_uzay_01",
+    {
+     "p": 0,
+     "bg": "bg_kus_sabah_70"
+    },
     4.0,
     "hk_uzay_02",
+    {
+     "p": 0,
+     "bg": "bg_kus_sabah_70"
+    },
     3.0,
     "hk_uzay_03",
     {
@@ -2822,13 +2854,29 @@
     },
     "hk_uzay_04",
     "hk_uzay_05",
+    {
+     "p": 0,
+     "bg": "bg_uzay_yildiz"
+    },
     4.0,
     "hk_uzay_06",
     "hk_uzay_07",
+    {
+     "p": 0,
+     "bg": "bg_uzay_yildiz"
+    },
     4.0,
     "hk_uzay_08",
+    {
+     "p": 0,
+     "bg": "bg_uzay_yildiz"
+    },
     4.0,
     "hk_uzay_09",
+    {
+     "p": 0,
+     "bg": "bg_uzay_yildiz"
+    },
     3.0,
     "hk_uzay_10",
     {
@@ -3010,7 +3058,9 @@
   "bg_denizalti_70": 24.0,
   "bg_dere_60": 24.0,
   "bg_kus_sabah_60": 24.0,
+  "bg_kus_sabah_70": 24.0,
   "bg_orman": 24.0,
+  "bg_uzay_yildiz": 40.0,
   "bg_yagmur_70": 24.0,
   "fx_alkis": 4.0,
   "fx_ari": 3.96,
@@ -3293,50 +3343,6 @@
   "uyku_yagmur": 150.0
  },
  "texts": [
-  {
-   "f": "hk_uzay_01",
-   "t": "Poka poka puuu! Yusuf, bugün seninle uzaya gideceğiz! Ama önce roketimize binmemiz lazım. Sence roketimiz hangi renk olsun?"
-  },
-  {
-   "f": "hk_uzay_02",
-   "t": "Ooo, ne güzel bir renk! Hadi roketimize binelim. Kemerini bağla! Çıt! Bağladın mı?"
-  },
-  {
-   "f": "hk_uzay_03",
-   "t": "Şimdi benimle geri sayalım: Beş! Dört! Üç! İki! Bir! Kalkııış! Vıııınnn! Kollarını aç, uçuyoruz!"
-  },
-  {
-   "f": "hk_uzay_04",
-   "t": "Bak Yusuf, evimiz aşağıda minicik kaldı. Bulutların arasından geçiyoruz. Puf puf puf! Şimdi de yıldızlar göründü, pırıl pırıl! Sen de yıldızlara el salla!"
-  },
-  {
-   "f": "hk_uzay_05",
-   "t": "Aaa, bak! Kocaman, yuvarlak, sapsarı bir şey var. Bu Ay! Ay'a inelim mi?"
-  },
-  {
-   "f": "hk_uzay_06",
-   "t": "Yavaş yavaş… Pat! İndik! Ay'da her şey çok hafif. Zıplayınca havada uçuyorsun! Hadi sen de zıpla! Hop! Hop! Hop!"
-  },
-  {
-   "f": "hk_uzay_07",
-   "t": "Aaa, bir taşın arkasından minicik yeşil bir arkadaş çıktı. Adı Bıdık. Bıdık biraz utangaç. Hadi ona merhaba diyelim: Merhaba Bıdık!"
-  },
-  {
-   "f": "hk_uzay_08",
-   "t": "Bıdık çok sevindi ve dedi ki: Benim hiç arkadaşım yoktu. Benimle oynar mısınız? Ne dersin Yusuf, oynayalım mı?"
-  },
-  {
-   "f": "hk_uzay_09",
-   "t": "Yaşasın! Bıdık'la Ay'da saklambaç oynadık, kraterlerden kaydık, yıldız topladık. Ama hava kararıyor, eve dönme vakti. Bıdık'a hoşça kal diyelim: Hoşça kal Bıdık, yine geleceğiz!"
-  },
-  {
-   "f": "hk_uzay_10",
-   "t": "Roketimize bindik. Çıt! Hadi geri sayalım: Beş! Dört! Üç! İki! Bir! Vıııınnn!"
-  },
-  {
-   "f": "hk_uzay_11",
-   "t": "Ve… Pat! Evimize indik. Ne güzel bir yolculuktu Yusuf! Uzaya gittik, Ay'a indik, yeni bir arkadaş bulduk. Seninle macera yaşamak çok güzel. Poka poka puuu!"
-  },
   {
    "f": "hk_oyun_01",
    "t": "Evet! Ben bir kediyim! Miyav! Aferin Yusuf, bildin!"
@@ -3840,6 +3846,50 @@
   {
    "f": "hk_uyku_01",
    "t": "İyi geceler Yusuf. Şimdi gözlerini kapat ve dinle… Ben de buradayım, yanındayım. Tatlı rüyalar, Yusuf."
+  },
+  {
+   "f": "hk_uzay_01",
+   "t": "Poka poka puuu! Yusuf, bugün seninle uzaya gideceğiz! Ama önce roketimize binmemiz lazım. Sence roketimiz hangi renk olsun?"
+  },
+  {
+   "f": "hk_uzay_02",
+   "t": "Ooo, ne güzel bir renk! Hadi roketimize binelim. Kemerini bağla! Çıt! Bağladın mı?"
+  },
+  {
+   "f": "hk_uzay_03",
+   "t": "Şimdi benimle geri sayalım: Beş! Dört! Üç! İki! Bir! Kalkııış! Vıııınnn! Kollarını aç, uçuyoruz!"
+  },
+  {
+   "f": "hk_uzay_04",
+   "t": "Bak Yusuf, evimiz aşağıda minicik kaldı. Bulutların arasından geçiyoruz. Puf puf puf! Şimdi de yıldızlar göründü, pırıl pırıl! Sen de yıldızlara el salla!"
+  },
+  {
+   "f": "hk_uzay_05",
+   "t": "Aaa, bak! Kocaman, yuvarlak, sapsarı bir şey var. Bu Ay! Ay'a inelim mi?"
+  },
+  {
+   "f": "hk_uzay_06",
+   "t": "Yavaş yavaş… Pat! İndik! Ay'da her şey çok hafif. Zıplayınca havada uçuyorsun! Hadi sen de zıpla! Hop! Hop! Hop!"
+  },
+  {
+   "f": "hk_uzay_07",
+   "t": "Aaa, bir taşın arkasından minicik yeşil bir arkadaş çıktı. Adı Bıdık. Bıdık biraz utangaç. Hadi ona merhaba diyelim: Merhaba Bıdık!"
+  },
+  {
+   "f": "hk_uzay_08",
+   "t": "Bıdık çok sevindi ve dedi ki: Benim hiç arkadaşım yoktu. Benimle oynar mısınız? Ne dersin Yusuf, oynayalım mı?"
+  },
+  {
+   "f": "hk_uzay_09",
+   "t": "Yaşasın! Bıdık'la Ay'da saklambaç oynadık, kraterlerden kaydık, yıldız topladık. Ama hava kararıyor, eve dönme vakti. Bıdık'a hoşça kal diyelim: Hoşça kal Bıdık, yine geleceğiz!"
+  },
+  {
+   "f": "hk_uzay_10",
+   "t": "Roketimize bindik. Çıt! Hadi geri sayalım: Beş! Dört! Üç! İki! Bir! Vıııınnn!"
+  },
+  {
+   "f": "hk_uzay_11",
+   "t": "Ve… Pat! Evimize indik. Ne güzel bir yolculuktu Yusuf! Uzaya gittik, Ay'a indik, yeni bir arkadaş bulduk. Seninle macera yaşamak çok güzel. Poka poka puuu!"
   }
  ],
  "uyku": {
@@ -3875,7 +3925,9 @@
   "bg_denizalti_70": "b1100c6d5fbd",
   "bg_dere_60": "9f87477afd7b",
   "bg_kus_sabah_60": "2201211b6975",
+  "bg_kus_sabah_70": "e27855437cca",
   "bg_orman": "cfe0d8604b85",
+  "bg_uzay_yildiz": "fcb756dd59c5",
   "bg_yagmur_70": "1cb7d90ce2bc",
   "fx_alkis": "08590ee3cf94",
   "fx_ari": "0f2fdbb10bf4",
@@ -3981,32 +4033,32 @@
   "hk_oyun_14": "965b069b6bd4",
   "hk_oyun_15": "b981224e61b8",
   "hk_oyun_16": "2082f152e30c",
-  "hk_sesne_01": "746580f68a31",
-  "hk_sesne_02": "e7726712dd29",
-  "hk_sesne_03": "d0224c6e520f",
-  "hk_sesne_04": "dca8dbd738a4",
-  "hk_sesne_05": "a66667f32c71",
-  "hk_sesne_06": "26e55810216a",
-  "hk_sesne_07": "6e14d997b0cf",
-  "hk_sesne_08": "51c3821a3252",
-  "hk_sesne_09": "70f7b68066a7",
-  "hk_sesne_10": "f1b80fdc0fb3",
-  "hk_sesne_11": "81fc736f7be6",
-  "hk_sesne_12": "7fabff463f29",
-  "hk_sesne_13": "ba031d66a71b",
-  "hk_sesne_14": "971bce20f3e2",
-  "hk_sesne_15": "0f1233d72ba0",
-  "hk_sesne_16": "ab54f3736bd0",
-  "hk_sesne_17": "7b6c38959462",
-  "hk_sesne_18": "426ee7b56351",
-  "hk_sesne_19": "4efc35628332",
-  "hk_sesne_20": "a106b9c95ff0",
-  "hk_sesne_21": "fa685e543b4d",
-  "hk_sesne_22": "fefee2a93967",
-  "hk_sesne_23": "532430dc1958",
-  "hk_sesne_24": "3e1637c70a4b",
-  "hk_sesne_25": "403611347b6f",
-  "hk_sesne_26": "1a4a448b5bf1",
+  "hk_sesne_01": "8c12bc9bc60f",
+  "hk_sesne_02": "e5d690a781d2",
+  "hk_sesne_03": "1d03229c92a0",
+  "hk_sesne_04": "b219bd20f21f",
+  "hk_sesne_05": "d0b2f4352857",
+  "hk_sesne_06": "3b9b470bf70f",
+  "hk_sesne_07": "9e7ae5239e4e",
+  "hk_sesne_08": "69722fcd6a52",
+  "hk_sesne_09": "16fa7da7cf15",
+  "hk_sesne_10": "556263c1be6d",
+  "hk_sesne_11": "5cd01323aea5",
+  "hk_sesne_12": "ff1783bc48bf",
+  "hk_sesne_13": "e99ca19e57a9",
+  "hk_sesne_14": "38e98fdf4cd3",
+  "hk_sesne_15": "8237e648460b",
+  "hk_sesne_16": "0156e0e034e5",
+  "hk_sesne_17": "589b1cf415a4",
+  "hk_sesne_18": "8fbdaa133edb",
+  "hk_sesne_19": "c594124398c8",
+  "hk_sesne_20": "0988d1a5a26f",
+  "hk_sesne_21": "254a62a9dba5",
+  "hk_sesne_22": "07af0431147c",
+  "hk_sesne_23": "7ba6d0170c4b",
+  "hk_sesne_24": "3eebf188809b",
+  "hk_sesne_25": "3c886ddbda1d",
+  "hk_sesne_26": "39863d957db5",
   "hk_tavsan_01": "3574a2ce0d69",
   "hk_tavsan_02": "c03f9b9a5062",
   "hk_tavsan_03": "d7396815d7e5",
@@ -4018,17 +4070,17 @@
   "hk_tavsan_09": "70c334f3a3e4",
   "hk_tavsan_10": "711b26cdb860",
   "hk_uyku_01": "1de392590153",
-  "hk_uzay_01": "060956a87af0",
-  "hk_uzay_02": "8c98793147f1",
-  "hk_uzay_03": "f3fa76676216",
-  "hk_uzay_04": "ee5e4f30d102",
-  "hk_uzay_05": "7d10a9ce3502",
-  "hk_uzay_06": "89eb7e5acb85",
-  "hk_uzay_07": "60b77817a9ca",
-  "hk_uzay_08": "335beef21117",
-  "hk_uzay_09": "b93a343f8efe",
-  "hk_uzay_10": "ca1271b80144",
-  "hk_uzay_11": "170a06a32572",
+  "hk_uzay_01": "49c850600889",
+  "hk_uzay_02": "6a75b49a189a",
+  "hk_uzay_03": "870588998506",
+  "hk_uzay_04": "7f9a101d9997",
+  "hk_uzay_05": "aa5774d5d4ee",
+  "hk_uzay_06": "9c1b3f191a6b",
+  "hk_uzay_07": "36bf4682a5f1",
+  "hk_uzay_08": "15fd4c150a48",
+  "hk_uzay_09": "0972d6e41841",
+  "hk_uzay_10": "e44acfa2eebf",
+  "hk_uzay_11": "1953d9cd7ab9",
   "hk_yagmur_01": "1597a4deff13",
   "hk_yagmur_02": "a8de200056fc",
   "hk_yagmur_03": "d5f388e3b404",

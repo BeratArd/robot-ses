@@ -9,7 +9,7 @@ pk_m1_02: Ooo, ne güzel bir renk! Hadi roketimize binelim. Kemerini bağla! {fx
 [ortam: yok]
 pk_m1_03: Şimdi benimle geri sayalım: Beş! Dört! Üç! İki! Bir! {fx_roket -0.2} Kalkııış! Vıııınnn! Kollarını aç, uçuyoruz!
 ~ 1.5
-[ortam: amb_uzay]
+[ortam: amb_uzay_yildiz]
 pk_m1_04: Bak Yusuf, evimiz aşağıda minicik kaldı. Bulutların arasından geçiyoruz. {fx_vuus %80} Puf puf puf! Şimdi de yıldızlar göründü, {fx_parilti} pırıl pırıl! Sen de yıldızlara el salla!
 ~ 3
 pk_m1_05: Aaa, bak! Kocaman, yuvarlak, sapsarı bir şey var. {fx_yildiz} Bu Ay! Ay'a inelim mi?
