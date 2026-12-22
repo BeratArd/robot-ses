@@ -24,8 +24,13 @@ final class BgLoop {
     private float vol = 0f, from = 0f, to = 0f;
     private long rampStart, rampMs;
     private Runnable onFaded;
+    private float master = 1f;   // uygulamanın kendi ses ayarı
 
     BgLoop(Context c) { ctx = c.getApplicationContext(); }
+
+    void setMaster(float g) { master = g; apply(); }
+
+    private void apply() { if (mp != null) { try { mp.setVolume(vol * master, vol * master); } catch (Exception ignored) {} } }
 
     /** Çalan sesin adı (çalmıyorsa null). */
     String playing() { return mp != null ? name : null; }
@@ -100,7 +105,7 @@ final class BgLoop {
             // eşit güçte geçiş: kulak doğrusal değil
             float s = (float) Math.sin(k * Math.PI / 2);
             vol = from + (to - from) * (to > from ? s : 1 - (float) Math.cos(k * Math.PI / 2));
-            try { mp.setVolume(vol, vol); } catch (Exception ignored) {}
+            apply();
             if (k < 1f) h.postDelayed(this, rampMs > 20000 ? 500 : 30);
             else if (onFaded != null) { Runnable r = onFaded; onFaded = null; r.run(); }
         }

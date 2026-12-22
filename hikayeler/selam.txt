@@ -4,7 +4,7 @@ baslik: (Merhaba sekmesi cümleleri)
 # Merhaba sekmesinin cümleleri. --sadece-ses ile seslendirilir; düğmeler pokapu.json'da elle bağlanır.
 # 01 Günaydın · 02-04 Sabah · 05-07 Hoş geldin · 08-13 Duygular · 14-18 Selam oyunu · 19 Sabah bitişi
 > {fx_horoz %60 >} Günaydın Yusuf! Poka poka puuu! Güneş uyandı, kuşlar uyandı, ben de uyandım! {fx_kus %50} Hadi beraber gerinelim: Kollar yukarı… Esneeee… Haaa! Günaydııın!
-> Rüyanda ne gördün Yusuf? Ben rüyamda {fx_sihir %50} uçan bir dondurma gördüm! Puku puku puku!
+> Ben rüyamda seni gördüm Yusuf! {fx_parilti %50} Birlikte parkta oynuyorduk, çok eğlendik! Peki sen rüyanda ne gördün?
 > Kahvaltıda ne yiyeceğiz? Peynir mi, yumurta mı, ekmek mi?
 > İyi akşamlar Yusuf! Bugün nasıl geçti? Neler yaptın?
 > Yusuf geldi! Yaşasın! {fx_dudukler %60} Bütün gün seni bekledim!

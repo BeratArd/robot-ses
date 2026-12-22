@@ -27,7 +27,7 @@ public final class PokapuPlayer {
         void onPlaying(String key);
         void onLevel(float level);
         /** completed: sona kadar çaldı (durdurulmadı). */
-        void onEnd(String key, boolean completed);
+        void onEnd(String key, int id, boolean completed);
         void onError(String key, String message);
     }
 
@@ -51,9 +51,18 @@ public final class PokapuPlayer {
     /** Başa eklenecek sessizlik (ms). */
     public volatile int leadMs = 0;
 
+    /** Uygulamanın kendi ses ayarı (0..1); telefonun ses seviyesinden bağımsızdır. */
+    private volatile float gain = 1f;
+
     public PokapuPlayer(Listener l) { ui = l; }
 
-    public void play(final String key, final String cacheKey, final Source src) {
+    public void setGain(float g) {
+        gain = Math.max(0f, Math.min(1f, g));
+        synchronized (this) { if (track != null) { try { track.setVolume(gain); } catch (Exception ignored) {} } }
+    }
+
+    /** Çalmaya başlar; dönen sayı onEnd'de geri gelir (art arda aynı ses çalınsa da ayırt edilir). */
+    public int play(final String key, final String cacheKey, final Source src, final long startMs) {
         final int my = ++seq;
         stopTrack();
         exec.execute(new Runnable() { @Override public void run() {
@@ -68,8 +77,40 @@ public final class PokapuPlayer {
                 cache.put(cacheKey, p);
             }
             if (my != seq) return;
-            playPcm(key, p, my);
+            playPcm(key, p, my, startMs);
         } });
+        return my;
+    }
+
+    /** Çalan sesi verilen ana sarar. */
+    public void seekTo(long ms) {
+        synchronized (this) {
+            if (track == null || current == null) return;
+            seekFrame = frame(current, ms);
+            baseFrame = seekFrame;   // gösterge hemen yeni yere gitsin
+        }
+    }
+
+    /** Çalan sesin neresinde olduğu (ms); çalmıyorsa -1. */
+    public synchronized long positionMs() {
+        if (track == null || current == null) return -1;
+        return positionFrame() * 1000L / current.sr;
+    }
+
+    /** Çalan sesin uzunluğu (ms); çalmıyorsa -1. */
+    public synchronized long durationMs() {
+        return track == null || current == null ? -1 : current.s.length * 1000L / current.sr;
+    }
+
+    private static int frame(Pcm p, long ms) {
+        return (int) Math.max(0, Math.min(p.s.length, ms * p.sr / 1000));
+    }
+
+    private int positionFrame() {
+        if (seekFrame >= 0) return seekFrame;
+        int head = 0;
+        try { head = track.getPlaybackHeadPosition(); } catch (Exception ignored) {}
+        return Math.min(current.s.length, baseFrame + Math.max(0, head - leadFrames));
     }
 
     public void stop() {
@@ -195,63 +236,84 @@ public final class PokapuPlayer {
 
     /* ---------------- çalma ---------------- */
 
-    private void playPcm(final String key, Pcm p, int my) {
+    private int leadFrames = 0;           // başa eklenen sessizlik
+    private int baseFrame = 0;            // hoparlör sayacı sıfırken sesin neresindeyiz
+    private volatile int seekFrame = -1;  // istenen yeni yer; yoksa -1
+
+    private void playPcm(final String key, Pcm p, final int my, long startMs) {
         int sr = p.sr;
         int lead = (int) ((long) leadMs * sr / 1000);
-        int total = lead + p.s.length;
         int min = AudioTrack.getMinBufferSize(sr, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT);
+        int bufBytes = Math.max(min * 2, 16384);
         AudioTrack t;
         try {
             t = new AudioTrack(AudioManager.STREAM_MUSIC, sr, AudioFormat.CHANNEL_OUT_MONO,
-                    AudioFormat.ENCODING_PCM_16BIT, Math.max(min * 2, 16384), AudioTrack.MODE_STREAM);
+                    AudioFormat.ENCODING_PCM_16BIT, bufBytes, AudioTrack.MODE_STREAM);
         } catch (Exception e) { t = null; }
         if (t == null || t.getState() != AudioTrack.STATE_INITIALIZED) {
             if (t != null) t.release();
             main.post(new Runnable() { @Override public void run() { ui.onError(key, "Ses çıkışı açılamadı."); } });
             return;
         }
-        synchronized (this) { track = t; current = p; leadFrames = lead; }
+        int off = frame(p, startMs);
+        synchronized (this) { track = t; current = p; leadFrames = lead; baseFrame = off; seekFrame = -1; t.setVolume(gain); }
         t.play();
         main.post(new Runnable() { @Override public void run() { ui.onPlaying(key); main.removeCallbacks(meter); main.post(meter); } });
         short[] zero = new short[2048];
-        int off = 0;
-        while (off < lead && my == seq) {
-            int w = t.write(zero, 0, Math.min(zero.length, lead - off));
-            if (w <= 0) break;
-            off += w;
-        }
-        off = 0;
-        while (off < p.s.length && my == seq) {
-            int w = t.write(p.s, off, Math.min(2048, p.s.length - off));
-            if (w <= 0) break;
-            off += w;
-        }
-        long deadline = System.currentTimeMillis() + (long) total * 1000L / sr + 1500;
-        while (my == seq && System.currentTimeMillis() < deadline) {
-            try { if (t.getPlaybackHeadPosition() >= total) break; } catch (Exception e) { break; }
-            try { Thread.sleep(20); } catch (InterruptedException e) { break; }
+        while (my == seq) {
+            int z = 0;
+            while (z < lead && my == seq && seekFrame < 0) {
+                int w = t.write(zero, 0, Math.min(zero.length, lead - z));
+                if (w <= 0) break;
+                z += w;
+            }
+            int from = off;
+            while (off < p.s.length && my == seq && seekFrame < 0) {
+                int w = t.write(p.s, off, Math.min(2048, p.s.length - off));
+                if (w <= 0) break;
+                off += w;
+            }
+            // Android, tampon dolmadan çalmaya başlamaz: çok kısa kalan parçanın arkası sessizlikle doldurulur
+            for (int left = bufBytes / 2 - (lead + off - from); left > 0 && my == seq && seekFrame < 0; ) {
+                int w = t.write(zero, 0, Math.min(zero.length, left));
+                if (w <= 0) break;
+                left -= w;
+            }
+            // hoparlördeki son parçanın çalınması beklenir; bu sırada da geri sarılabilir
+            int total = lead + p.s.length - from;
+            long deadline = System.currentTimeMillis() + (long) total * 1000L / sr + 1500;
+            while (my == seq && seekFrame < 0 && System.currentTimeMillis() < deadline) {
+                try { if (t.getPlaybackHeadPosition() >= total) break; } catch (Exception e) { break; }
+                try { Thread.sleep(20); } catch (InterruptedException e) { break; }
+            }
+            synchronized (this) {
+                if (my != seq || seekFrame < 0) break;
+                // sar: hoparlör kuyruğunu boşalt, yeni yerden sürdür
+                off = seekFrame;
+                try { t.pause(); t.flush(); } catch (Exception ignored) {}
+                baseFrame = off;
+                lead = 0;
+                leadFrames = 0;
+                seekFrame = -1;
+            }
+            try { t.play(); } catch (Exception e) { break; }
         }
         synchronized (this) {
             try { t.stop(); } catch (Exception ignored) {}
             t.release();
-            if (track == t) { track = null; current = null; }
+            if (track == t) { track = null; current = null; seekFrame = -1; }
         }
         final boolean completed = my == seq;
-        main.post(new Runnable() { @Override public void run() { ui.onLevel(0); ui.onEnd(key, completed); } });
+        main.post(new Runnable() { @Override public void run() { ui.onLevel(0); ui.onEnd(key, my, completed); } });
     }
-
-    private int leadFrames = 0;
 
     private final Runnable meter = new Runnable() {
         @Override public void run() {
             float lv = 0;
             synchronized (PokapuPlayer.this) {
                 if (track == null || current == null) { ui.onLevel(0); return; }
-                try {
-                    int pos = track.getPlaybackHeadPosition() - leadFrames;
-                    int k = pos / current.win;
-                    if (pos >= 0 && k < current.env.length) lv = current.env[k];
-                } catch (Exception ignored) {}
+                int k = positionFrame() / current.win;
+                if (k < current.env.length) lv = current.env[k];
             }
             ui.onLevel(lv);
             main.postDelayed(this, 40);

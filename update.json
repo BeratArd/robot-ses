@@ -1,7 +1,7 @@
 {
- "versionCode": 13,
- "versionName": "3.6",
+ "versionCode": 14,
+ "versionName": "3.7",
  "apk": "https://raw.githubusercontent.com/BeratArd/robot-ses/main/apk/RobotSes.apk",
- "sha256": "31cb4c0f4bd05842ce6a3ec4d04ecc3b2539519cbd8e641db330299465f2a81a",
- "notes": "Yeni: Merhaba sekmesi yenilendi (Sabah, Hoş geldin, Duygular, Selam oyunu). Oyunlar üstteki seçiciyle tek tek görünür. Uyku modu basınca açılır. Yeni seslerin inişi görünür. Uygulama yarı yarıya küçüldü."
+ "sha256": "8b37617f38a5855ea5ca24c8cf32046f5a7005558ee1f4e33efae6d0d90755b4",
+ "notes": "Yeni: 🔊 Pokapu'nun kendi ses ayarı, ⏪ ⏩ ileri geri sarma. Bütün bölümler kaydırmadan görünür. Üzgün, Duygular'ın altında. Görünmeyen düğmeler (Sarılma, Yorgun, Bir yerim acıyor…) düzeltildi."
 }

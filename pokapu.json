@@ -1,5 +1,5 @@
 {
- "version": 10,
+ "version": 11,
  "sections": [
   {
    "h": "Sabah",
@@ -15,7 +15,7 @@
     {
      "n": "💭 Rüyanda ne gördün?",
      "f": "hk_selam_02",
-     "t": "Rüyanda ne gördün Yusuf? Ben rüyamda uçan bir dondurma gördüm! Puku puku puku!"
+     "t": "Ben rüyamda seni gördüm Yusuf! Birlikte parkta oynuyorduk, çok eğlendik! Peki sen rüyanda ne gördün?"
     },
     {
      "n": "🥣 Kahvaltıda ne var?",
@@ -112,6 +112,34 @@
      ]
     }
    ]
+  },
+  {
+   "h": "Üzüldüyse",
+   "c": "#C3B8F5",
+   "items": [
+    {
+     "n": "🤗 Robot sarılması",
+     "f": "pk_uzgun1",
+     "t": "Ah, buna üzüldün demek. Sana kocaman bir robot sarılması gönderiyorum!"
+    },
+    {
+     "n": "❤️ Hep yanındayız",
+     "f": "pk_uzgun2",
+     "t": "Üzülmek normal. Annen, baban ve ben seni çok seviyoruz ve hep senin yanındayız."
+    },
+    {
+     "n": "💬 Anneye babaya anlatalım",
+     "f": "pk_uzgun3",
+     "t": "Bunu annene ya da babana da anlatalım mı? Onlar sana yardım eder."
+    },
+    {
+     "n": "🌈 Daha iyi misin?",
+     "f": "pk_uzgun4",
+     "t": "Şimdi nasılsın? Biraz daha iyi misin?"
+    }
+   ],
+   "tab": 0,
+   "g": "💛 Duygular"
   },
   {
    "h": "Selam oyunu",
@@ -241,39 +269,12 @@
    "tab": 1
   },
   {
-   "h": "Üzüldüyse",
-   "c": "#C3B8F5",
-   "items": [
-    {
-     "n": "🤗 Robot sarılması",
-     "f": "pk_uzgun1",
-     "t": "Ah, buna üzüldün demek. Sana kocaman bir robot sarılması gönderiyorum!"
-    },
-    {
-     "n": "❤️ Hep yanındayız",
-     "f": "pk_uzgun2",
-     "t": "Üzülmek normal. Annen, baban ve ben seni çok seviyoruz ve hep senin yanındayız."
-    },
-    {
-     "n": "💬 Anneye babaya anlatalım",
-     "f": "pk_uzgun3",
-     "t": "Bunu annene ya da babana da anlatalım mı? Onlar sana yardım eder."
-    },
-    {
-     "n": "🌈 Daha iyi misin?",
-     "f": "pk_uzgun4",
-     "t": "Şimdi nasılsın? Biraz daha iyi misin?"
-    }
-   ],
-   "tab": 2
-  },
-  {
    "h": "Günlük işler",
    "c": "#BDE0FE",
-   "tab": 3,
+   "tab": 2,
    "items": [
     {
-     "n": "🪥 Diş fırçalama",
+     "n": "🦷 Diş fırçalama",
      "f": "hk_gunluk_01",
      "t": "Hadi dişlerimizi fırçalayalım! Fırçala, fırçala, pırıl pırıl!"
     },
@@ -322,7 +323,7 @@
   {
    "h": "Hangi hayvan?",
    "c": "#FFE0B8",
-   "tab": 4,
+   "tab": 3,
    "seq": true,
    "next": "Sıradaki hayvan",
    "cols": 3,
@@ -803,7 +804,7 @@
   {
    "h": "Sıra sende: Yusuf taklit eder",
    "c": "#E8DEFF",
-   "tab": 4,
+   "tab": 3,
    "cols": 3,
    "items": [
     {
@@ -886,7 +887,7 @@
   {
    "h": "Bu ses ne?",
    "c": "#E3F3FF",
-   "tab": 4,
+   "tab": 3,
    "seq": true,
    "next": "Sıradaki ses",
    "cols": 3,
@@ -1178,7 +1179,7 @@
      ]
     },
     {
-     "n": "🫏 Eşek",
+     "n": "🐴 Eşek",
      "f": "hk_sesne_24",
      "t": "Hmm, bu ses nereden geliyor? (ses çalar)",
      "ask": "Yusuf ne dedi?",
@@ -1223,7 +1224,7 @@
   {
    "h": "Pokapu diyor ki",
    "c": "#FFEEF3",
-   "tab": 4,
+   "tab": 3,
    "cols": 2,
    "items": [
     {
@@ -1440,7 +1441,7 @@
   {
    "h": "Sayı sayalım",
    "c": "#B8F2E6",
-   "tab": 4,
+   "tab": 3,
    "items": [
     {
      "n": "▶ 1'den 20'ye birlikte sayalım",
@@ -1499,64 +1500,221 @@
    "g": "🔢 Sayılar"
   },
   {
-   "h": "Selamlaşma programları",
-   "c": "#FFE3B3",
-   "tab": 5,
-   "cols": 1,
+   "h": "Hikayeler",
+   "c": "#CDE7FF",
+   "tab": 4,
+   "cols": 2,
    "items": [
     {
-     "n": "☀️ Sabah selamı · 1 dk",
-     "f": "hk_selam_01",
+     "n": "🚀 Uzaya yolculuk · 3 dk",
+     "f": "hk_uzay_01",
      "t": "",
      "auto": [
-      "hk_selam_01",
+      "hk_uzay_01",
       {
-       "p": 3
+       "p": 0,
+       "bg": "bg_kus_sabah_70"
       },
-      "hk_selam_08",
-      5,
-      "pk_tepki6",
+      4.0,
+      "hk_uzay_02",
       {
-       "p": 0.5
+       "p": 0,
+       "bg": "bg_kus_sabah_70"
       },
-      "hk_selam_14",
-      3,
-      "hk_selam_02",
-      6,
-      "pk_tepki2",
+      3.0,
+      "hk_uzay_03",
       {
-       "p": 0.5
+       "p": 1.5
       },
-      "hk_selam_19"
+      "hk_uzay_04",
+      "hk_uzay_05",
+      {
+       "p": 0,
+       "bg": "bg_uzay_yildiz"
+      },
+      4.0,
+      "hk_uzay_06",
+      "hk_uzay_07",
+      {
+       "p": 0,
+       "bg": "bg_uzay_yildiz"
+      },
+      4.0,
+      "hk_uzay_08",
+      {
+       "p": 0,
+       "bg": "bg_uzay_yildiz"
+      },
+      4.0,
+      "hk_uzay_09",
+      {
+       "p": 0,
+       "bg": "bg_uzay_yildiz"
+      },
+      3.0,
+      "hk_uzay_10",
+      {
+       "p": 1.0
+      },
+      "hk_uzay_11"
      ]
     },
     {
-     "n": "🏠 Okul dönüşü · 1 dk",
-     "f": "pk_hosgeldin",
+     "n": "🐰 Kayıp yavru tavşan · 2 dk",
+     "f": "hk_tavsan_01",
      "t": "",
      "auto": [
-      "pk_hosgeldin",
+      "hk_tavsan_01",
+      "hk_tavsan_02",
+      "hk_tavsan_03",
       {
-       "p": 0.4
+       "p": 0,
+       "bg": "bg_orman"
       },
-      "hk_selam_18",
+      4.0,
+      "hk_tavsan_04",
       {
-       "p": 2.5
+       "p": 0,
+       "bg": "bg_orman"
       },
-      "hk_selam_07",
-      6,
-      "pk_tepki5",
-      6,
-      "pk_tepki7"
+      4.0,
+      "hk_tavsan_05",
+      "hk_tavsan_06",
+      {
+       "p": 0,
+       "bg": "bg_dere_60"
+      },
+      3.0,
+      "hk_tavsan_07",
+      "hk_tavsan_08",
+      "hk_tavsan_09",
+      "hk_tavsan_10"
+     ]
+    },
+    {
+     "n": "🌙 Uykucu yıldız Işıltı · 2 dk",
+     "f": "hk_isilti_01",
+     "t": "",
+     "auto": [
+      "hk_isilti_01",
+      "hk_isilti_02",
+      "hk_isilti_03",
+      "hk_isilti_04",
+      "hk_isilti_05",
+      "hk_isilti_06",
+      "hk_isilti_07",
+      "hk_isilti_08",
+      "hk_isilti_09",
+      "hk_isilti_10",
+      "hk_isilti_11"
+     ]
+    },
+    {
+     "n": "🐙 Pokapu denizin altında · 3 dk",
+     "f": "hk_denizalti_01",
+     "t": "",
+     "auto": [
+      "hk_denizalti_01",
+      "hk_denizalti_02",
+      {
+       "p": 0,
+       "bg": "bg_deniz_70"
+      },
+      3.0,
+      "hk_denizalti_03",
+      "hk_denizalti_04",
+      {
+       "p": 0,
+       "bg": "bg_denizalti_70"
+      },
+      4.0,
+      "hk_denizalti_05",
+      "hk_denizalti_06",
+      "hk_denizalti_07",
+      {
+       "p": 0,
+       "bg": "bg_denizalti_70"
+      },
+      4.0,
+      "hk_denizalti_08",
+      "hk_denizalti_09",
+      "hk_denizalti_10",
+      "hk_denizalti_11"
+     ]
+    },
+    {
+     "n": "🐔 Çiftlikte bir gün · 3 dk",
+     "f": "hk_ciftlik_01",
+     "t": "",
+     "auto": [
+      "hk_ciftlik_01",
+      {
+       "p": 0,
+       "bg": "bg_ciftlik_80"
+      },
+      4.0,
+      "hk_ciftlik_02",
+      "hk_ciftlik_03",
+      "hk_ciftlik_04",
+      {
+       "p": 0,
+       "bg": "bg_ciftlik_80"
+      },
+      4.0,
+      "hk_ciftlik_05",
+      {
+       "p": 0,
+       "bg": "bg_ciftlik_80"
+      },
+      4.0,
+      "hk_ciftlik_06",
+      "hk_ciftlik_07",
+      "hk_ciftlik_08",
+      "hk_ciftlik_09",
+      "hk_ciftlik_10",
+      "hk_ciftlik_11"
+     ]
+    },
+    {
+     "n": "🌈 Yağmurlu gün · 2 dk",
+     "f": "hk_yagmur_01",
+     "t": "",
+     "auto": [
+      "hk_yagmur_01",
+      "hk_yagmur_02",
+      "hk_yagmur_03",
+      "hk_yagmur_04",
+      "hk_yagmur_05",
+      "hk_yagmur_06",
+      {
+       "p": 0,
+       "bg": "bg_yagmur_70"
+      },
+      4.0,
+      "hk_yagmur_07",
+      {
+       "p": 0,
+       "bg": "bg_yagmur_70"
+      },
+      4.0,
+      "hk_yagmur_08",
+      {
+       "p": 0,
+       "bg": "bg_kus_sabah_60"
+      },
+      5.0,
+      "hk_yagmur_09",
+      "hk_yagmur_10"
      ]
     }
-   ]
+   ],
+   "g": "📚 Hikayeler"
   },
   {
    "h": "Kendiliğinden akan oyunlar",
    "c": "#FFE8A3",
-   "tab": 5,
-   "cols": 1,
+   "tab": 4,
+   "cols": 2,
    "items": [
     {
      "n": "🎲 Oyun saati · 6 dk",
@@ -2116,217 +2274,63 @@
       "hk_sesne_26"
      ]
     }
-   ]
+   ],
+   "g": "🎲 Oyunlar"
   },
   {
-   "h": "Hikayeler",
-   "c": "#CDE7FF",
-   "tab": 5,
+   "h": "Selamlaşma programları",
+   "c": "#FFE3B3",
+   "tab": 4,
    "cols": 1,
    "items": [
     {
-     "n": "🚀 Uzaya yolculuk · 3 dk",
-     "f": "hk_uzay_01",
+     "n": "☀️ Sabah selamı · 1 dk",
+     "f": "hk_selam_01",
      "t": "",
      "auto": [
-      "hk_uzay_01",
+      "hk_selam_01",
       {
-       "p": 0,
-       "bg": "bg_kus_sabah_70"
+       "p": 3
       },
-      4.0,
-      "hk_uzay_02",
+      "hk_selam_08",
+      5,
+      "pk_tepki6",
       {
-       "p": 0,
-       "bg": "bg_kus_sabah_70"
+       "p": 0.5
       },
-      3.0,
-      "hk_uzay_03",
+      "hk_selam_14",
+      3,
+      "hk_selam_02",
+      6,
+      "pk_tepki2",
       {
-       "p": 1.5
+       "p": 0.5
       },
-      "hk_uzay_04",
-      "hk_uzay_05",
-      {
-       "p": 0,
-       "bg": "bg_uzay_yildiz"
-      },
-      4.0,
-      "hk_uzay_06",
-      "hk_uzay_07",
-      {
-       "p": 0,
-       "bg": "bg_uzay_yildiz"
-      },
-      4.0,
-      "hk_uzay_08",
-      {
-       "p": 0,
-       "bg": "bg_uzay_yildiz"
-      },
-      4.0,
-      "hk_uzay_09",
-      {
-       "p": 0,
-       "bg": "bg_uzay_yildiz"
-      },
-      3.0,
-      "hk_uzay_10",
-      {
-       "p": 1.0
-      },
-      "hk_uzay_11"
+      "hk_selam_19"
      ]
     },
     {
-     "n": "🐰 Kayıp yavru tavşan · 2 dk",
-     "f": "hk_tavsan_01",
+     "n": "🏠 Okul dönüşü · 1 dk",
+     "f": "pk_hosgeldin",
      "t": "",
      "auto": [
-      "hk_tavsan_01",
-      "hk_tavsan_02",
-      "hk_tavsan_03",
+      "pk_hosgeldin",
       {
-       "p": 0,
-       "bg": "bg_orman"
+       "p": 0.4
       },
-      4.0,
-      "hk_tavsan_04",
+      "hk_selam_18",
       {
-       "p": 0,
-       "bg": "bg_orman"
+       "p": 2.5
       },
-      4.0,
-      "hk_tavsan_05",
-      "hk_tavsan_06",
-      {
-       "p": 0,
-       "bg": "bg_dere_60"
-      },
-      3.0,
-      "hk_tavsan_07",
-      "hk_tavsan_08",
-      "hk_tavsan_09",
-      "hk_tavsan_10"
-     ]
-    },
-    {
-     "n": "🌙 Uykucu yıldız Işıltı · 2 dk",
-     "f": "hk_isilti_01",
-     "t": "",
-     "auto": [
-      "hk_isilti_01",
-      "hk_isilti_02",
-      "hk_isilti_03",
-      "hk_isilti_04",
-      "hk_isilti_05",
-      "hk_isilti_06",
-      "hk_isilti_07",
-      "hk_isilti_08",
-      "hk_isilti_09",
-      "hk_isilti_10",
-      "hk_isilti_11"
-     ]
-    },
-    {
-     "n": "🐙 Pokapu denizin altında · 3 dk",
-     "f": "hk_denizalti_01",
-     "t": "",
-     "auto": [
-      "hk_denizalti_01",
-      "hk_denizalti_02",
-      {
-       "p": 0,
-       "bg": "bg_deniz_70"
-      },
-      3.0,
-      "hk_denizalti_03",
-      "hk_denizalti_04",
-      {
-       "p": 0,
-       "bg": "bg_denizalti_70"
-      },
-      4.0,
-      "hk_denizalti_05",
-      "hk_denizalti_06",
-      "hk_denizalti_07",
-      {
-       "p": 0,
-       "bg": "bg_denizalti_70"
-      },
-      4.0,
-      "hk_denizalti_08",
-      "hk_denizalti_09",
-      "hk_denizalti_10",
-      "hk_denizalti_11"
-     ]
-    },
-    {
-     "n": "🐔 Çiftlikte bir gün · 3 dk",
-     "f": "hk_ciftlik_01",
-     "t": "",
-     "auto": [
-      "hk_ciftlik_01",
-      {
-       "p": 0,
-       "bg": "bg_ciftlik_80"
-      },
-      4.0,
-      "hk_ciftlik_02",
-      "hk_ciftlik_03",
-      "hk_ciftlik_04",
-      {
-       "p": 0,
-       "bg": "bg_ciftlik_80"
-      },
-      4.0,
-      "hk_ciftlik_05",
-      {
-       "p": 0,
-       "bg": "bg_ciftlik_80"
-      },
-      4.0,
-      "hk_ciftlik_06",
-      "hk_ciftlik_07",
-      "hk_ciftlik_08",
-      "hk_ciftlik_09",
-      "hk_ciftlik_10",
-      "hk_ciftlik_11"
-     ]
-    },
-    {
-     "n": "🌈 Yağmurlu gün · 2 dk",
-     "f": "hk_yagmur_01",
-     "t": "",
-     "auto": [
-      "hk_yagmur_01",
-      "hk_yagmur_02",
-      "hk_yagmur_03",
-      "hk_yagmur_04",
-      "hk_yagmur_05",
-      "hk_yagmur_06",
-      {
-       "p": 0,
-       "bg": "bg_yagmur_70"
-      },
-      4.0,
-      "hk_yagmur_07",
-      {
-       "p": 0,
-       "bg": "bg_yagmur_70"
-      },
-      4.0,
-      "hk_yagmur_08",
-      {
-       "p": 0,
-       "bg": "bg_kus_sabah_60"
-      },
-      5.0,
-      "hk_yagmur_09",
-      "hk_yagmur_10"
+      "hk_selam_07",
+      6,
+      "pk_tepki5",
+      6,
+      "pk_tepki7"
      ]
     }
-   ]
+   ],
+   "g": "☀️ Selamlaşma"
   }
  ],
  "dock": {
@@ -2382,13 +2386,8 @@
    "c": "#A0E7E5"
   },
   {
-   "h": "Üzgün",
-   "e": "🤗",
-   "c": "#C3B8F5"
-  },
-  {
    "h": "Günlük",
-   "e": "🪥",
+   "e": "🧼",
    "c": "#BDE0FE"
   },
   {
@@ -3144,7 +3143,7 @@
   "uzay",
   "gorusuruz"
  ],
- "flowTab": 5,
+ "flowTab": 4,
  "dur": {
   "bg_ciftlik_80": 24.0,
   "bg_deniz_70": 24.0,
@@ -3259,7 +3258,7 @@
   "hk_oyun_15": 11.28,
   "hk_oyun_16": 3.64,
   "hk_selam_01": 15.51,
-  "hk_selam_02": 7.1,
+  "hk_selam_02": 7.69,
   "hk_selam_03": 4.96,
   "hk_selam_04": 4.19,
   "hk_selam_05": 4.39,
@@ -4001,7 +4000,7 @@
   },
   {
    "f": "hk_selam_02",
-   "t": "Rüyanda ne gördün Yusuf? Ben rüyamda uçan bir dondurma gördüm! Puku puku puku!"
+   "t": "Ben rüyamda seni gördüm Yusuf! Birlikte parkta oynuyorduk, çok eğlendik! Peki sen rüyanda ne gördün?"
   },
   {
    "f": "hk_selam_03",
@@ -4213,7 +4212,7 @@
   "hk_oyun_15": "b981224e61b8",
   "hk_oyun_16": "2082f152e30c",
   "hk_selam_01": "ac8e2d7647da",
-  "hk_selam_02": "bc31e7bfc35b",
+  "hk_selam_02": "08fb4515c083",
   "hk_selam_03": "b59fbf811e7a",
   "hk_selam_04": "a7621b507fbb",
   "hk_selam_05": "53b3cf844d59",
