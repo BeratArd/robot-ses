@@ -1,39 +1,23 @@
 {
  "id": "sec",
- "baslik": "(Pokapu seçiyor; ne oynayalım)",
+ "baslik": "(ne oynayalım)",
  "auto": null,
  "metin": [
-  {
-   "f": "hk_sec_ben1",
-   "t": "Hımmm… Bu sefer ben seçeyim! Dıt dıt dıt… Buldum!"
-  },
-  {
-   "f": "hk_sec_ben2",
-   "t": "Şimdi seçme sırası bende! Hımmm, hangisi olsun? Tamam, seçtim!"
-  },
-  {
-   "f": "hk_sec_ben3",
-   "t": "Düşünüyorum, düşünüyorum… Aaa, buldum!"
-  },
-  {
-   "f": "hk_sec_ben4",
-   "t": "Bir, iki, üç, seçimi yaptım! Hazır mısın Yusuf?"
-  },
   {
    "f": "hk_sec_oyun",
    "t": "Poka poka puuu! Oyun zamanı! Ne oynayalım Yusuf? Hayvanları mı bilelim, zıplayıp hareket mi edelim, yoksa evde bir şeyler mi arayalım?"
   },
   {
    "f": "hk_sec_hayvan",
-   "t": "Hayvan oyununu seçtik! Ben bir hayvanı taklit edeceğim, sen bileceksin!"
+   "t": "Hadi hayvan oyunu oynayalım! Ben bir hayvanı taklit edeceğim, sen bileceksin!"
   },
   {
    "f": "hk_sec_hareket",
-   "t": "Hareket oyununu seçtik! Hadi ayağa kalk! Ben ne dersem onu yap!"
+   "t": "Hadi hareket oyunu oynayalım! Ayağa kalk! Ben ne dersem onu yap!"
   },
   {
    "f": "hk_sec_bul",
-   "t": "Bul getir oyununu seçtik! Hazır ol, etrafına iyi bak!"
+   "t": "Hadi bul getir oynayalım! Hazır ol, etrafına iyi bak!"
   },
   {
    "f": "hk_sec_daha",
@@ -41,15 +25,15 @@
   },
   {
    "f": "hk_sec_bilmece",
-   "t": "Bilmece oyununu seçtik! Kulaklarını aç Yusuf!"
+   "t": "Hadi bilmece çözelim! Kulaklarını aç Yusuf!"
   },
   {
    "f": "hk_sec_tekerleme",
-   "t": "Tekerlemeyi seçtik! Dilimiz hazır mı? Lay lay lay!"
+   "t": "Hadi tekerleme söyleyelim! Dilimiz hazır mı? Lay lay lay!"
   },
   {
    "f": "hk_sec_dinlen",
-   "t": "Dinlenmeyi seçtik. Yere otur, derin bir nefes al… ve ver… Oh, ne güzel!"
+   "t": "Hadi biraz dinlenelim. Yere otur, derin bir nefes al… ve ver… Oh, ne güzel!"
   },
   {
    "f": "hk_sec_son",

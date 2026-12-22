@@ -11,18 +11,21 @@
     {
      "n": "🚒 İtfaiye",
      "a": [
+      "hk_yardim_1a0",
       "hk_yardim_1a1"
      ]
     },
     {
      "n": "🚜 Traktör",
      "a": [
+      "hk_yardim_1b0",
       "hk_yardim_1b1"
      ]
     },
     {
      "n": "✈️ Uçak",
      "a": [
+      "hk_yardim_1c0",
       "hk_yardim_1c1"
      ]
     }
@@ -40,6 +43,7 @@
     {
      "n": "🐱 Kedi",
      "a": [
+      "hk_yardim_3a0",
       "hk_yardim_3a1",
       "hk_yardim_3a2"
      ]
@@ -47,6 +51,7 @@
     {
      "n": "🐥 Civcivler",
      "a": [
+      "hk_yardim_3b0",
       "hk_yardim_3b1",
       "hk_yardim_3b2"
      ]
@@ -54,6 +59,7 @@
     {
      "n": "🐮 İnek",
      "a": [
+      "hk_yardim_3c0",
       "hk_yardim_3c1",
       "hk_yardim_3c2"
      ]
@@ -73,12 +79,14 @@
     {
      "n": "🍦 Dondurma",
      "a": [
+      "hk_yardim_5a0",
       "hk_yardim_5a1"
      ]
     },
     {
      "n": "🛝 Park",
      "a": [
+      "hk_yardim_5b0",
       "hk_yardim_5b1"
      ]
     },
@@ -127,12 +135,24 @@
    "t": "Şimdi aracımızı seçelim. İtfaiye mi olsun, traktör mü, yoksa uçak mı?"
   },
   {
+   "f": "hk_yardim_1a0",
+   "t": "Hadi itfaiyeyle gidelim!"
+  },
+  {
    "f": "hk_yardim_1a1",
    "t": "Kıpkırmızı itfaiyeye bindik! Direksiyonu çevir Yusuf: Bir sağa, bir sola! Vınnn!"
   },
   {
+   "f": "hk_yardim_1b0",
+   "t": "Hadi traktörle gidelim!"
+  },
+  {
    "f": "hk_yardim_1b1",
    "t": "Kocaman tekerlekli traktöre bindik! Pat pat pat! Hadi birlikte zıplaya zıplaya gidelim Yusuf: Pat pat pat!"
+  },
+  {
+   "f": "hk_yardim_1c0",
+   "t": "Hadi uçakla gidelim!"
   },
   {
    "f": "hk_yardim_1c1",
@@ -147,6 +167,10 @@
    "t": "Önce kime yardım edelim Yusuf? Ağaçtaki kediye mi, yolunu arayan civcivlere mi, yoksa çamurdaki ineğe mi?"
   },
   {
+   "f": "hk_yardim_3a0",
+   "t": "İlk önce kedi Pamuk'a gidelim!"
+  },
+  {
    "f": "hk_yardim_3a1",
    "t": "Miyav! Kedi Pamuk ağaca çıkmış, inmek istiyor. Merdiveni uzatalım! Hadi tırman Yusuf: Bir, iki, üç, dört!"
   },
@@ -155,12 +179,20 @@
    "t": "Pamuk'u yavaşça kucağımıza aldık. Yumuşacık! Mır mır mır! Teşekkür ederim, diyor. Hadi onu nazikçe sev Yusuf."
   },
   {
+   "f": "hk_yardim_3b0",
+   "t": "İlk önce minik civcivlere gidelim!"
+  },
+  {
    "f": "hk_yardim_3b1",
    "t": "Cik cik cik! Üç minik civciv, annelerini arıyor. Hadi onları sayalım Yusuf: Bir, iki, üç!"
   },
   {
    "f": "hk_yardim_3b2",
    "t": "Civcivler arkamızda sıraya girdi, birlikte yürüdük. Gıt gıt gıdak! İşte anne tavuk! Hepsi annelerinin kanadının altına girdi."
+  },
+  {
+   "f": "hk_yardim_3c0",
+   "t": "İlk önce inek Benekli'ye gidelim!"
   },
   {
    "f": "hk_yardim_3c1",
@@ -183,8 +215,16 @@
    "t": "Şimdi ne yapalım Yusuf? Dondurma mı yiyelim, parkta kayalım mı, yoksa hep birlikte müzik mi yapalım?"
   },
   {
+   "f": "hk_yardim_5a0",
+   "t": "Hadi dondurma yiyelim!"
+  },
+  {
    "f": "hk_yardim_5a1",
    "t": "Dondurmacıya geldik! Çilekli, limonlu, çikolatalı! Hadi yala Yusuf: Yam, yam, yam! Ooo, burnuma da bulaştı! Puku puku puku!"
+  },
+  {
+   "f": "hk_yardim_5b0",
+   "t": "Hadi parka gidelim!"
   },
   {
    "f": "hk_yardim_5b1",
@@ -208,7 +248,7 @@
   },
   {
    "f": "hk_yardim_8_1",
-   "t": "Yardım etmek ne güzel bir şey, değil mi Yusuf? Sen harika bir yardımcısın! Yarın yine zil çalarsa, bu sefer başka bir araç seçelim! Poka poka puuu!"
+   "t": "Yardım etmek ne güzel bir şey, değil mi Yusuf? Sen harika bir yardımcısın! Yarın yine zil çalarsa, hemen yola çıkarız! Poka poka puuu!"
   }
  ]
 }

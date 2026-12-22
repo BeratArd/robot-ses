@@ -93,8 +93,6 @@ OYN = [{"q": "hk_sec_oyun", "id": "oyun", "ask": "Ne oynayalım?", "t": 25, "o":
            {"n": "🎵 Tekerleme", "a": ["hk_sec_tekerleme", {"p": 0.5}, {"rnd": 2, "a": [tek(k) for _, k in TEK]}]},
            {"n": "🧘 Dinlenelim", "a": ["hk_sec_dinlen", 3, "hk_hareket_22"]}]},
        "hk_sec_son"]
-d["own"] = "hk_sec_ben1"
-d["alt"]["hk_sec_ben1"] = ["hk_sec_ben2", "hk_sec_ben3", "hk_sec_ben4"]
 d["alt"]["hk_teker_birlikte"] = ["hk_teker_birlikte2"]
 
 # ---------------------------------------------------------------- Oyun sekmesi: yeni oyunlar

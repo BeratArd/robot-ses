@@ -11,18 +11,21 @@
     {
      "n": "🎈 Kırmızı balon",
      "a": [
+      "hk_parti_1a0",
       "hk_parti_1a1"
      ]
     },
     {
      "n": "🧣 Sıcacık atkı",
      "a": [
+      "hk_parti_1b0",
       "hk_parti_1b1"
      ]
     },
     {
      "n": "🏀 Zıp zıp top",
      "a": [
+      "hk_parti_1c0",
       "hk_parti_1c1"
      ]
     }
@@ -40,6 +43,7 @@
     {
      "n": "🚂 Tren",
      "a": [
+      "hk_parti_3a0",
       "hk_parti_3a1",
       "hk_parti_3a2"
      ]
@@ -47,6 +51,7 @@
     {
      "n": "🚣 Kayık",
      "a": [
+      "hk_parti_3b0",
       "hk_parti_3b1",
       "hk_parti_3b2"
      ]
@@ -54,6 +59,7 @@
     {
      "n": "🐴 At",
      "a": [
+      "hk_parti_3c0",
       "hk_parti_3c1",
       "hk_parti_3c2"
      ]
@@ -96,18 +102,21 @@
     {
      "n": "🍓 Çilek",
      "a": [
+      "hk_parti_7a0",
       "hk_parti_7a1"
      ]
     },
     {
      "n": "🍌 Muz",
      "a": [
+      "hk_parti_7b0",
       "hk_parti_7b1"
      ]
     },
     {
      "n": "🍫 Çikolata",
      "a": [
+      "hk_parti_7c0",
       "hk_parti_7c1"
      ]
     }
@@ -156,12 +165,24 @@
    "t": "Partiye hediye götürelim Yusuf! Hangisini seçelim? Kırmızı balon mu, sıcacık atkı mı, zıp zıp top mu?"
   },
   {
+   "f": "hk_parti_1a0",
+   "t": "Hadi Fındık'a kırmızı bir balon götürelim!"
+  },
+  {
    "f": "hk_parti_1a1",
    "t": "Kırmızı balonu aldık! İpini sıkı tut Yusuf, uçup gitmesin! Bak, havada nasıl da sallanıyor!"
   },
   {
+   "f": "hk_parti_1b0",
+   "t": "Hadi Fındık'a sıcacık bir atkı götürelim!"
+  },
+  {
    "f": "hk_parti_1b1",
    "t": "Sıcacık atkıyı aldık! Yumuşacık, sapsarı bir atkı. Boynuna dola bakalım Yusuf! Oh, ne sıcak!"
+  },
+  {
+   "f": "hk_parti_1c0",
+   "t": "Hadi Fındık'a zıp zıp bir top götürelim!"
   },
   {
    "f": "hk_parti_1c1",
@@ -176,6 +197,10 @@
    "t": "Oraya neyle gidelim Yusuf? Trenle mi, kayıkla mı, yoksa atla mı?"
   },
   {
+   "f": "hk_parti_3a0",
+   "t": "Hadi trenle gidelim Yusuf!"
+  },
+  {
    "f": "hk_parti_3a1",
    "t": "Trene bindik! Çuf çuf çuf! Hadi Yusuf, kollarınla tekerlek yap: Çuf çuf çuf!"
   },
@@ -184,12 +209,20 @@
    "t": "Trenin camından inekleri gördük, koyunları gördük. Hepsi bize baktı! El salla Yusuf!"
   },
   {
+   "f": "hk_parti_3b0",
+   "t": "Hadi kayıkla gidelim Yusuf!"
+  },
+  {
    "f": "hk_parti_3b1",
    "t": "Kayığa bindik! Kürekleri çekelim Yusuf: Bir çek, bir daha çek!"
   },
   {
    "f": "hk_parti_3b2",
    "t": "Suda minik balıklar gördük. Bulup, bulup, bulup! Bir balık zıpladı , bize merhaba dedi! El salla Yusuf!"
+  },
+  {
+   "f": "hk_parti_3c0",
+   "t": "Hadi atla gidelim Yusuf!"
   },
   {
    "f": "hk_parti_3c1",
@@ -228,12 +261,24 @@
    "t": "Pastanın üstüne ne koyalım Yusuf? Çilek mi, muz mu, çikolata mı?"
   },
   {
+   "f": "hk_parti_7a0",
+   "t": "Hadi pastaya çilek koyalım!"
+  },
+  {
    "f": "hk_parti_7a1",
    "t": "Çilekleri dizdik! Kırmızı kırmızı, bir, iki, üç! Pastamız çilekli oldu! Mmm, mis gibi!"
   },
   {
+   "f": "hk_parti_7b0",
+   "t": "Hadi pastaya muz koyalım!"
+  },
+  {
    "f": "hk_parti_7b1",
    "t": "Muzları dizdik! Sarı sarı, yuvarlak yuvarlak! Pastamız muzlu oldu! Mmm, çok lezzetli!"
+  },
+  {
+   "f": "hk_parti_7c0",
+   "t": "Hadi pastaya çikolata dökelim!"
   },
   {
    "f": "hk_parti_7c1",
@@ -257,7 +302,7 @@
   },
   {
    "f": "hk_parti_10_1",
-   "t": "İyi ki doğdun Fındık! Ve iyi ki benim arkadaşımsın Yusuf! Bir dahaki sefere başka şeyler seçelim, bakalım neler olacak? Poka poka puuu!"
+   "t": "İyi ki doğdun Fındık! Ve iyi ki benim arkadaşımsın Yusuf! Ne güzel bir partiydi! Poka poka puuu!"
   }
  ]
 }

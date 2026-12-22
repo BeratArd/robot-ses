@@ -9,16 +9,22 @@ tur: secmeli
 ~ 0.3
 ?? yer: Anahtarı nerede arayalım Yusuf? Ormanda mı, kumsalda mı, karlı tepede mi?
 - 🌲 Orman
+= Hadi anahtarı ormanda arayalım!
+~ 0.3
 [ortam: amb_orman]
 > Ormana geldik! Kocaman ağaçlar, yemyeşil yapraklar! {fx_ayak_yaprak 2.5s} Yapraklara basınca hışır hışır ses çıkıyor. Hadi sen de bas Yusuf!
 ~ 3
 > Eğilip bir yaprağın altına baktık. {fx_yaprak} Bir uğur böceği! Sırtında da bir şey parlıyor… {fx_parilti} Altın anahtar! Teşekkürler uğur böceği!
 - 🏖️ Kumsal
+= Hadi anahtarı kumsalda arayalım!
+~ 0.3
 [ortam: amb_deniz]
 > Kumsala geldik! {fx_dalga %70} Dalgalar gelip gidiyor: Fışşş, fışşş! Hadi kumu kazalım Yusuf! {fx_kazma %70} Kaz, kaz, kaz!
 ~ 3
 > Kumun içinden bir yengeç çıktı! Yan yan yürüyor! Kıskacında da bir şey parlıyor… {fx_parilti} Altın anahtar! Teşekkürler yengeç!
 - ⛄ Karlı tepe
+= Hadi anahtarı karlı tepede arayalım!
+~ 0.3
 [ortam: amb_ruzgar %60]
 > Karlı tepeye geldik! Her yer bembeyaz! {fx_kar_adim 2.5s} Kırt, kırt, kırt! Hadi kocaman adımlarla yürüyelim Yusuf!
 ~ 3
@@ -30,14 +36,20 @@ tur: secmeli
 ~ 0.3
 ?? dost: Kim bize yardım etsin Yusuf? Köpek Boncuk mu, fil Tombik mi, yoksa minik kuş Mavi mi?
 - 🐶 Köpek Boncuk
+= Hadi köpek Boncuk'u çağıralım: Boncuuuk!
+~ 0.3
 > {fx_kopek %70 >} Hav hav! Köpek Boncuk geldi! Boncuk'un burnu çok iyi koku alır. Hadi sen de kokla Yusuf: Snif, snif, snif!
 ~ 3
 > Boncuk kokladı, kokladı ve bir ağacın dibinde durdu. {fx_kazma %60} Patileriyle kazdı. Aaa, bir sandık!
 - 🐘 Fil Tombik
+= Hadi fil Tombik'i çağıralım: Tombiiik!
+~ 0.3
 > {fx_fil %60 >} Fil Tombik geldi! Tombik çok güçlüdür. Hadi sen de fil gibi yürü Yusuf: Güm, güm, güm!
 ~ 3
 > Yolda kocaman bir taş vardı. Tombik hortumuyla itti: Hoooop! Taş yuvarlandı, arkasından ne çıktı? Bir sandık!
 - 🐦 Kuş Mavi
+= Hadi minik kuş Mavi'yi çağıralım: Maviii!
+~ 0.3
 > {fx_kus %70 >} Cik cik! Minik kuş Mavi geldi! Mavi yukarıdan her yeri görür. Hadi sen de kanat çırp Yusuf: Pır, pır, pır!
 ~ 3
 > Mavi gökyüzüne uçtu, etrafa baktı. Cik cik, buldum, burada! dedi. {fx_kus %60} Çiçeklerin arasında bir sandık var!
@@ -71,4 +83,4 @@ tur: secmeli
 > Sandığın içinde kocaman bir müzik kutusu var! {fx_muzik_kutusu %70 4s} Mavi de müziğe eşlik etti: Cik cik cik!
 ..
 ~ 0.5
-> Biliyor musun Yusuf, bugün bulduğumuz en güzel hazine ne? Yeni bir arkadaş! Haritada daha gidilmemiş yerler var. Bir dahaki sefere başka yol seçelim! Poka poka puuu! {fx_yildiz %60}
+> Biliyor musun Yusuf, bugün bulduğumuz en güzel hazine ne? Yeni bir arkadaş! Haritada daha gidilmemiş yerler var. Yine beraber gezelim! Poka poka puuu! {fx_yildiz %60}

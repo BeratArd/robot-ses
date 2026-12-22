@@ -9,10 +9,16 @@ tur: secmeli
 ~ 0.5
 ?? hediye: Partiye hediye götürelim Yusuf! Hangisini seçelim? Kırmızı balon mu, sıcacık atkı mı, zıp zıp top mu?
 - 🎈 Kırmızı balon
+= Hadi Fındık'a kırmızı bir balon götürelim!
+~ 0.3
 > Kırmızı balonu aldık! {fx_balon %70} İpini sıkı tut Yusuf, uçup gitmesin! Bak, havada nasıl da sallanıyor!
 - 🧣 Sıcacık atkı
+= Hadi Fındık'a sıcacık bir atkı götürelim!
+~ 0.3
 > Sıcacık atkıyı aldık! Yumuşacık, sapsarı bir atkı. Boynuna dola bakalım Yusuf! {fx_parilti %50} Oh, ne sıcak!
 - 🏀 Zıp zıp top
+= Hadi Fındık'a zıp zıp bir top götürelim!
+~ 0.3
 > Zıp zıp topu aldık! {fx_top %80} Hop, hop, hop! Bu top yerinde duramıyor! Sen de onun gibi zıpla Yusuf!
 ..
 ~ 2
@@ -20,15 +26,21 @@ tur: secmeli
 ~ 0.3
 ?? yol: Oraya neyle gidelim Yusuf? Trenle mi, kayıkla mı, yoksa atla mı?
 - 🚂 Tren
+= Hadi trenle gidelim Yusuf!
+~ 0.3
 > Trene bindik! {fx_tren %70} Çuf çuf çuf! Hadi Yusuf, kollarınla tekerlek yap: Çuf çuf çuf!
 ~ 3
 > {fx_tren_gecis %60 3s} Trenin camından inekleri gördük, koyunları gördük. Hepsi bize baktı! El salla Yusuf!
 - 🚣 Kayık
+= Hadi kayıkla gidelim Yusuf!
+~ 0.3
 [ortam: amb_dere %70]
 > Kayığa bindik! {fx_su_dokme %60} Kürekleri çekelim Yusuf: Bir çek, bir daha çek!
 ~ 3
 > Suda minik balıklar gördük. {fx_kabarcik %70} Bulup, bulup, bulup! Bir balık zıpladı {fx_sicrama %70}, bize merhaba dedi! El salla Yusuf!
 - 🐴 At
+= Hadi atla gidelim Yusuf!
+~ 0.3
 [ortam: amb_orman %80]
 > Atın sırtına bindik! Adı Karamel. {fx_at_nal %80 3s} Dıgıdık, dıgıdık! Sen de at gibi zıpla Yusuf: Dıgıdık, dıgıdık!
 ~ 3
@@ -53,10 +65,16 @@ tur: secmeli
 ~ 0.3
 ?? pasta: Pastanın üstüne ne koyalım Yusuf? Çilek mi, muz mu, çikolata mı?
 - 🍓 Çilek
+= Hadi pastaya çilek koyalım!
+~ 0.3
 > Çilekleri dizdik! Kırmızı kırmızı, bir, iki, üç! {fx_pop %60} {fx_pop %60 +0.5} {fx_pop %60 +1} Pastamız çilekli oldu! Mmm, mis gibi!
 - 🍌 Muz
+= Hadi pastaya muz koyalım!
+~ 0.3
 > Muzları dizdik! Sarı sarı, yuvarlak yuvarlak! {fx_pop %60} {fx_pop %60 +0.5} {fx_pop %60 +1} Pastamız muzlu oldu! Mmm, çok lezzetli!
 - 🍫 Çikolata
+= Hadi pastaya çikolata dökelim!
+~ 0.3
 > Çikolatayı döktük! Şıııp, her yer çikolata oldu! {fx_kasik %60} Ponçik'in burnu bile çikolata oldu! Puku puku puku!
 ..
 ~ 0.5
@@ -71,4 +89,4 @@ tur: secmeli
 > {fx_alkis %70 >} Sonra Fındık hediyesini açtı. Zıp zıp top! diye sevindi. {fx_top %60} Bütün arkadaşlar bahçede top oynadı!
 ..
 ~ 0.5
-> İyi ki doğdun Fındık! Ve iyi ki benim arkadaşımsın Yusuf! Bir dahaki sefere başka şeyler seçelim, bakalım neler olacak? Poka poka puuu! {fx_kutlama %70}
+> İyi ki doğdun Fındık! Ve iyi ki benim arkadaşımsın Yusuf! Ne güzel bir partiydi! Poka poka puuu! {fx_kutlama %70}

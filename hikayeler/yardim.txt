@@ -9,10 +9,16 @@ tur: secmeli
 ~ 2
 ?? arac: Şimdi aracımızı seçelim. İtfaiye mi olsun, traktör mü, yoksa uçak mı?
 - 🚒 İtfaiye
+= Hadi itfaiyeyle gidelim!
+~ 0.3
 > Kıpkırmızı itfaiyeye bindik! {fx_korna %60} Direksiyonu çevir Yusuf: Bir sağa, bir sola! Vınnn!
 - 🚜 Traktör
+= Hadi traktörle gidelim!
+~ 0.3
 > Kocaman tekerlekli traktöre bindik! {fx_traktor %70 4s} Pat pat pat! Hadi birlikte zıplaya zıplaya gidelim Yusuf: Pat pat pat!
 - ✈️ Uçak
+= Hadi uçakla gidelim!
+~ 0.3
 > Uçağa bindik! {fx_ucak %70 4s} Kollarını kocaman aç Yusuf! Vuuuu, bulutların üstünden uçuyoruz!
 ..
 ~ 3
@@ -20,16 +26,22 @@ tur: secmeli
 ~ 0.3
 ?? kim: Önce kime yardım edelim Yusuf? Ağaçtaki kediye mi, yolunu arayan civcivlere mi, yoksa çamurdaki ineğe mi?
 - 🐱 Kedi
+= İlk önce kedi Pamuk'a gidelim!
+~ 0.3
 [ortam: amb_orman %60]
 > {fx_kedi %70 >} Miyav! Kedi Pamuk ağaca çıkmış, inmek istiyor. Merdiveni uzatalım! Hadi tırman Yusuf: Bir, iki, üç, dört!
 ~ 3
 > Pamuk'u yavaşça kucağımıza aldık. Yumuşacık! {fx_mirlama %80} Mır mır mır! Teşekkür ederim, diyor. Hadi onu nazikçe sev Yusuf.
 - 🐥 Civcivler
+= İlk önce minik civcivlere gidelim!
+~ 0.3
 [ortam: amb_ciftlik %60]
 > {fx_civciv %70 >} Cik cik cik! Üç minik civciv, annelerini arıyor. Hadi onları sayalım Yusuf: Bir, iki, üç!
 ~ 3
 > Civcivler arkamızda sıraya girdi, birlikte yürüdük. {fx_tavuk %70} Gıt gıt gıdak! İşte anne tavuk! Hepsi annelerinin kanadının altına girdi.
 - 🐮 İnek
+= İlk önce inek Benekli'ye gidelim!
+~ 0.3
 [ortam: amb_ciftlik %60]
 > {fx_inek %70 >} Mööö! İnek Benekli'nin ayağı çamura batmış. Hadi birlikte çekelim Yusuf: Bir, iki, üç, çeeek!
 ~ 3
@@ -43,8 +55,12 @@ tur: secmeli
 ~ 0.3
 ?? odul: Şimdi ne yapalım Yusuf? Dondurma mı yiyelim, parkta kayalım mı, yoksa hep birlikte müzik mi yapalım?
 - 🍦 Dondurma
+= Hadi dondurma yiyelim!
+~ 0.3
 > Dondurmacıya geldik! Çilekli, limonlu, çikolatalı! Hadi yala Yusuf: Yam, yam, yam! Ooo, burnuma da bulaştı! Puku puku puku!
 - 🛝 Park
+= Hadi parka gidelim!
+~ 0.3
 > Parka geldik! Kaydırağa çıktık, tepeden aşağı… {fx_kayma} Vuuuu! Bir daha, bir daha! Kollarını kaldır Yusuf!
 - 🥁 Müzik
 > Hadi müzik yapalım! {fx_ksilofon} Ellerinle dizine vur Yusuf: Dum, dum, tak! Dum, dum, tak! Ne güzel bir orkestra olduk!
@@ -59,4 +75,4 @@ tur: secmeli
 > Akşam oldu, uçağımızla eve döndük. Aşağıda bütün evlerin ışıkları yanıyordu, tıpkı yıldızlar gibi! İyi uykular uçak!
 ..
 ~ 0.5
-> Yardım etmek ne güzel bir şey, değil mi Yusuf? Sen harika bir yardımcısın! Yarın yine zil çalarsa, bu sefer başka bir araç seçelim! Poka poka puuu! {fx_yildiz %60}
+> Yardım etmek ne güzel bir şey, değil mi Yusuf? Sen harika bir yardımcısın! Yarın yine zil çalarsa, hemen yola çıkarız! Poka poka puuu! {fx_yildiz %60}

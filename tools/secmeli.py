@@ -7,6 +7,7 @@
 Seçmeli hikaye biçimi (düz satırlar hikayeler/BENIOKU.md'deki gibi):
   ?? ad: Soru cümlesi        seçim başlar; "ad" sonraki "<< ad" bölümlerinde kullanılır
   - 🎈 Balon                 seçenek (ekrandaki düğme yazısı); altındaki satırlar o yol
+  = Hadi atla gidelim!       yolun geçiş cümlesi: seçim kapalıyken soru sorulmaz, hikaye bununla sürer
   ..                         yollar burada birleşir
   << ad                      önceki seçime göre değişen bölüm: seçeneklerle aynı sırada "-" satırları
 Kutu biçimi: her satır "ad: cümle" → pokapu/hk_ID_ad.ogg
@@ -16,6 +17,7 @@ import numpy as np, soundfile as sf, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import hikaye as H
 
+GECIS = -1     # geçiş cümlesinin satır numarası; sesi ..0 adını alır, ötekiler ..1'den başlar
 DER = os.path.join(H.KOK, "hikayeler", "derlenen")
 
 def satirlar(yol):
@@ -49,6 +51,7 @@ def agac(govde):
             while govde[i][1] != "..":
                 n2, t = govde[i]
                 if t.startswith("-"): yollar.append((t[1:].strip(), []))
+                elif t.startswith("="): yollar[-1][1].append(("soz", None, t[1:].strip(), GECIS))
                 else: yollar[-1][1].append(duz(n2, t))
                 i += 1
             r.append(("sec", ad.strip(), soru.strip(), yollar) if sec else ("gore", ad.strip(), [y for _, y in yollar]))
@@ -62,7 +65,8 @@ def hikaye(bas, govde):
     say = [0]
     def parca(g, ek, ort, ilk=False, devam=None):
         n = sum(1 for x in g if x[0] == "soz")
-        adlar = [f"hk_{hid}_{ek}{k + 1}" for k in range(n)]
+        bas = 0 if any(x[0] == "soz" and x[3] == GECIS for x in g) else 1
+        adlar = [f"hk_{hid}_{ek}{k + bas}" for k in range(n)]
         a, m, s, o = H.derle(None, g, ort, adlar, ilk, devam)
         metin.extend(m); sure.update(s)
         return a, o

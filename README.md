@@ -25,7 +25,7 @@ Tepki şeridi: “Sonra ne oldu?”, “Puku puku!”, “Aferin!” … ve “�
 
 “🙋 Yusuf seçsin” açıkken hikaye ve oyunlarda seçim yerine gelince ekranda seçenekler açılır; Yusuf söyler, ebeveyn basar.
 Hikayede seçilmezse soru bir kez yinelenir, sonra Pokapu kendisi seçer; oyunda cevabı söyleyip sürer. Anahtar kapalıyken
-hikayelerin yolunu Pokapu seçer (her seferinde başka), oyunlar kendiliğinden akar. Geri sarılınca seçim yeniden sorulur.
+hikaye soru sormadan, düz bir hikaye gibi akar (“Hadi atla gidelim!”) ve yolu her seferinde değişir; oyunlar da kendiliğinden akar. Geri sarılınca seçim yeniden sorulur.
 Seçmeli hikayelerin her birinde üç yerde üçer seçenek vardır (27 yol); önceki seçimler hikayenin sonunu da değiştirir.
 
 ## Dosyalar
