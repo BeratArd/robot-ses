@@ -66,7 +66,7 @@ final class VoiceWaiter {
                         } else if (now - t0 > maxQuietMs) break;
                     } else {
                         quietMs = db < off ? quietMs + 40 : 0;
-                        if (quietMs >= 1000 || now - started > 15000) break;   // 1 sn sustu ya da çok uzun sürdü
+                        if (quietMs >= 700 || now - started > 15000) break;   // 0,7 sn sustu ya da çok uzun sürdü
                     }
                 }
             } catch (Throwable t) {

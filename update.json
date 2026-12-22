@@ -1,7 +1,7 @@
 {
- "versionCode": 10,
- "versionName": "3.3",
+ "versionCode": 11,
+ "versionName": "3.4",
  "apk": "https://raw.githubusercontent.com/BeratArd/robot-ses/main/apk/RobotSes.apk",
- "sha256": "cd79a1fa329f2047697e938b2a971c08a49233eaf9165d00e190cd15c5c0c1a3",
- "notes": "Yeni: ✨ Otomatik sekmesi! Tek dokunuşla kendiliğinden akan oyunlar: Oyun saati, Okul sohbeti, Hayvan oyunu, 1'den 20'ye sayma. Düğmeye basmanız gerekmez. “👂 Pokapu dinlesin” açıksa Pokapu Yusuf'un cevap vermesini bekler (ses kaydedilmez); kapalıysa birkaç saniye bekleyip devam eder."
+ "sha256": "5fee9209ee6ca541297788fdc8a36827552ebb4b19a54c46035ce753e28ba899",
+ "notes": "Yeni: 🧩 Akışım: etkinlikleri seçip sıralayın, toplam süre görünür. Çalarken kalan süre ve ilerleme çubuğu. Hikayelere ve oyunlara ses efektleri (roket, kuşlar, alkış, gerçek hayvan sesleri…). Aradaki beklemeler kısaldı, bütün seslerin seviyesi eşitlendi."
 }

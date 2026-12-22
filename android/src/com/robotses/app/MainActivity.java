@@ -24,6 +24,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.provider.Settings;
 import android.text.TextUtils;
 import android.util.TypedValue;
@@ -39,6 +40,7 @@ import android.widget.CompoundButton;
 import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
@@ -69,6 +71,12 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
     static final class Clip {
         String n, f, t, ask; Clip[] then; int c;
         Step[] auto;
+        boolean keepSub;   // efekt: altyazı değişmesin
+    }
+
+    /** Akışa eklenebilen etkinlik. */
+    static final class Act {
+        String id, n; Step[] steps; double est;
     }
 
     /** Kendiliğinden akan programın bir adımı: ses çal (f) ya da bekle. */
@@ -113,6 +121,25 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
     String autoClipKey;
     VoiceWaiter waiter;
     boolean listenOn = false;
+    final HashMap<String, Double> durs = new HashMap<String, Double>();
+    final ArrayList<Act> acts = new ArrayList<Act>();
+    final ArrayList<String> flow = new ArrayList<String>();
+    int flowTab = -1;
+    final Clip flowItem = new Clip();
+    Button flowBtn;
+    double[] stepEst;
+    int[] stepAct;
+    String[] actNames;
+    double totalEst;
+    long stepStart, lastAudioEnd;
+    final Handler tickH = new Handler(Looper.getMainLooper());
+    final Runnable ticker = new Runnable() { @Override public void run() {
+        updateProgress();
+        if (autoItem != null) tickH.postDelayed(this, 300);
+    } };
+    LinearLayout progBox;
+    TextView progLabel, progTime;
+    ProgressBar progBar;
     Updater.Release pending;
     Object deviceCallback;
 
@@ -243,6 +270,7 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         LinearLayout side = col();
         subtitle = text("Bir düğmeye bas, Pokapu konuşsun!", 15, INK, false);
         subtitle.setMaxLines(3);
+        subtitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         subtitle.setEllipsize(TextUtils.TruncateAt.END);
         subtitle.setGravity(Gravity.CENTER_VERTICAL);
         side.addView(subtitle, new LinearLayout.LayoutParams(-1, 0, 1));
@@ -250,11 +278,32 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         stopBtn.setTypeface(Typeface.DEFAULT_BOLD);
         stopBtn.setBackground(ripple(RED, 20, 0, 0));
         LinearLayout.LayoutParams stl = new LinearLayout.LayoutParams(-2, px(40));
-        stl.gravity = Gravity.END;
-        side.addView(stopBtn, stl);
+        stl.leftMargin = px(8);
+        LinearLayout bottom = row();
+        progBox = col();
+        progLabel = text("", 12, INK, true);
+        progLabel.setSingleLine(true);
+        progLabel.setEllipsize(TextUtils.TruncateAt.END);
+        progBox.addView(progLabel);
+        LinearLayout pr = row();
+        progBar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        progBar.setMax(1000);
+        progBar.setProgressTintList(ColorStateList.valueOf(TEAL_D));
+        progBar.setProgressBackgroundTintList(ColorStateList.valueOf(0xFFBFE6E1));
+        pr.addView(progBar, new LinearLayout.LayoutParams(0, px(8), 1));
+        progTime = text("", 12, TEAL_D, true);
+        progTime.setSingleLine(true);
+        LinearLayout.LayoutParams ptl = new LinearLayout.LayoutParams(-2, -2);
+        ptl.leftMargin = px(6);
+        pr.addView(progTime, ptl);
+        progBox.addView(pr, new LinearLayout.LayoutParams(-1, -2));
+        progBox.setVisibility(View.INVISIBLE);
+        bottom.addView(progBox, new LinearLayout.LayoutParams(0, -2, 1));
+        bottom.addView(stopBtn, stl);
+        side.addView(bottom, new LinearLayout.LayoutParams(-1, -2));
         stopBtn.setVisibility(View.INVISIBLE);
         stopBtn.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { stopAll(); } });
-        face.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { if (playingKey != null) stopAll(); } });
+        face.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { if (playingKey != null || autoItem != null) stopAll(); } });
         LinearLayout.LayoutParams sdl = new LinearLayout.LayoutParams(0, px(108), 1);
         sdl.leftMargin = px(4);
         stage.addView(side, sdl);
@@ -341,7 +390,10 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         }
         boolean hasAuto = false;
         for (Section s : sections) if (onCurrentTab(s)) for (Clip c : s.items) if (c.auto != null) hasAuto = true;
-        if (hasAuto) body.addView(listenCard(), lp(-1, -2, 12));
+        boolean flowHere = curTab == flowTab && !acts.isEmpty();
+        if (hasAuto || flowHere) body.addView(listenCard(), lp(-1, -2, 12));
+        flowBtn = null;
+        if (flowHere) body.addView(flowCard(), lp(-1, -2, 12));
         for (final Section s : sections) {
             if (!onCurrentTab(s)) continue;
             LinearLayout card = col();
@@ -637,26 +689,80 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
     /* ================= kendiliğinden akan program ================= */
 
     void startAuto(Clip c) {
+        int[] sa = new int[c.auto.length];
+        startProgram(c, c.auto, sa, new String[]{ c.n.replaceAll(" · \\d+ dk$", "") });
+    }
+
+    void startProgram(Clip item, Step[] steps, int[] sa, String[] names) {
         stopAll();
-        autoItem = c;
-        autoSteps = c.auto;
+        autoItem = item;
+        autoSteps = steps;
+        stepAct = sa;
+        actNames = names;
+        stepEst = new double[steps.length];
+        totalEst = 0;
+        for (int i = 0; i < steps.length; i++) { stepEst[i] = est(steps[i]); totalEst += stepEst[i]; }
         autoIdx = 0;
         final int g = ++autoGen;
         stopBtn.setVisibility(View.VISIBLE);
+        progBox.setVisibility(View.VISIBLE);
+        updateFlowBtn();
         highlight();
         runStep(g);
+        tickH.removeCallbacks(ticker);
+        tickH.post(ticker);
+    }
+
+    double est(Step st) {
+        if (st.f == null) return st.sec;
+        Double d = durs.get(st.f);
+        return (d != null ? d : 2.0) + 0.25;
+    }
+
+    static double est(Step[] steps, HashMap<String, Double> durs) {
+        double t = 0;
+        for (Step st : steps) {
+            if (st.f == null) t += st.sec;
+            else { Double d = durs.get(st.f); t += (d != null ? d : 2.0) + 0.25; }
+        }
+        return t;
+    }
+
+    static String mmss(double sec) {
+        int s = (int) Math.round(Math.max(0, sec));
+        return (s / 60) + ":" + (s % 60 < 10 ? "0" : "") + (s % 60);
+    }
+
+    void updateProgress() {
+        if (autoItem == null || autoSteps == null) { progBox.setVisibility(View.INVISIBLE); return; }
+        int cur = autoIdx - 1;
+        double rem = 0;
+        for (int i = Math.max(0, autoIdx); i < autoSteps.length; i++) rem += stepEst[i];
+        if (cur >= 0) rem += Math.max(0, stepEst[cur] - (SystemClock.uptimeMillis() - stepStart) / 1000.0);
+        int a = cur >= 0 && cur < stepAct.length ? stepAct[cur] : 0;
+        String name = actNames[Math.min(a, actNames.length - 1)];
+        progLabel.setText(actNames.length > 1 ? (a + 1) + "/" + actNames.length + " · " + name : name);
+        progTime.setText("⏱ " + mmss(rem) + " kaldı");
+        progBar.setProgress(totalEst > 0 ? (int) Math.round(1000 * (1 - rem / totalEst)) : 0);
     }
 
     void runStep(final int g) {
         if (g != autoGen || autoItem == null) return;
         if (autoIdx >= autoSteps.length) { cancelAuto(); stopBtn.setVisibility(View.INVISIBLE); highlight(); return; }
         Step st = autoSteps[autoIdx++];
+        stepStart = SystemClock.uptimeMillis();
         if (st.f != null) {
             Clip c = new Clip();
             c.f = st.f;
             c.n = autoItem.n;
             String t = texts.get(st.f);
             c.t = t != null ? t : "";
+            c.keepSub = st.f.startsWith("sfx_");
+            int cur = autoIdx - 1;
+            if (c.keepSub && (cur == 0 || stepAct[cur] != stepAct[cur - 1])) {   // etkinlik efektle başlıyor
+                subtitle.setTextColor(INK);
+                subtitle.setText(actNames[stepAct[cur]]);
+            }
             autoClipKey = st.f;
             play(c);
             return;
@@ -668,7 +774,7 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
             subtitle.setText("👂 Pokapu dinliyor… Sıra Yusuf'ta!");
             final VoiceWaiter w = new VoiceWaiter();
             waiter = w;
-            w.start(450, Math.max(8000, ms + 4000), new VoiceWaiter.Callback() {
+            w.start(bluetoothOut() ? 450 : 250, Math.max(4000, ms + 2000), new VoiceWaiter.Callback() {
                 @Override public void onVoice() {
                     if (g == autoGen) subtitle.setText("👂 Yusuf konuşuyor…");
                 }
@@ -697,7 +803,143 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         autoItem = null;
         autoSteps = null;
         autoClipKey = null;
+        tickH.removeCallbacks(ticker);
+        if (progBox != null) progBox.setVisibility(View.INVISIBLE);
         if (was && subtitle != null) subtitle.setTextColor(INK);
+        if (was) updateFlowBtn();
+    }
+
+    /* ================= Akışım ================= */
+
+    Act act(String id) { for (Act a : acts) if (a.id.equals(id)) return a; return null; }
+
+    void saveFlow() { prefs.edit().putString("flow", TextUtils.join(",", flow)).apply(); }
+
+    void loadFlow(JSONArray def) {
+        flow.clear();
+        String saved = prefs.getString("flow", null);
+        if (saved != null) { for (String id : saved.split(",")) if (act(id) != null) flow.add(id); }
+        else if (def != null) for (int i = 0; i < def.length(); i++) { String id = def.optString(i); if (act(id) != null) flow.add(id); }
+    }
+
+    double flowEst() {
+        double t = 0;
+        for (int i = 0; i < flow.size(); i++) t += act(flow.get(i)).est + (i > 0 ? 1.0 : 0);
+        return t;
+    }
+
+    void startFlow() {
+        if (flow.isEmpty()) { toast("Önce akışa etkinlik ekleyin."); return; }
+        ArrayList<Step> st = new ArrayList<Step>();
+        ArrayList<Integer> sa = new ArrayList<Integer>();
+        String[] names = new String[flow.size()];
+        for (int i = 0; i < flow.size(); i++) {
+            Act a = act(flow.get(i));
+            names[i] = a.n;
+            if (i > 0) { Step p = new Step(); p.sec = 1.0f; st.add(p); sa.add(i); }
+            for (Step x : a.steps) { st.add(x); sa.add(i); }
+        }
+        int[] arr = new int[sa.size()];
+        for (int i = 0; i < arr.length; i++) arr[i] = sa.get(i);
+        flowItem.f = "__akis";
+        flowItem.n = "🧩 Akışım";
+        startProgram(flowItem, st.toArray(new Step[0]), arr, names);
+    }
+
+    void updateFlowBtn() {
+        if (flowBtn == null) return;
+        boolean running = autoItem == flowItem;
+        flowBtn.setText(running ? "■  Durdur" : "▶  Başlat · " + mmss(flowEst()));
+        int bg = running ? RED : TEAL;
+        flowBtn.setTag(new int[]{bg});
+        flowBtn.setBackground(ripple(bg, 18, 0, 0));
+    }
+
+    View smallBtn(String t, boolean enabled, View.OnClickListener l) {
+        Button b = button(t, STAGE, INK);
+        b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+        b.setPadding(0, 0, 0, 0);
+        b.setMinWidth(0); b.setMinimumWidth(0);
+        b.setMinHeight(0); b.setMinimumHeight(0);
+        b.setBackground(ripple(STAGE, 14, 0, 0));
+        b.setEnabled(enabled);
+        b.setAlpha(enabled ? 1f : 0.3f);
+        b.setOnClickListener(l);
+        return b;
+    }
+
+    View flowCard() {
+        LinearLayout card = col();
+        card.setBackground(round(CARD, 22, 2, 0xFFFFD45A));
+        card.setPadding(px(14), px(12), px(12), px(14));
+        LinearLayout head = row();
+        head.addView(text("🧩 Akışım", 18, INK, true), new LinearLayout.LayoutParams(0, -2, 1));
+        head.addView(text("Toplam ⏱ " + mmss(flowEst()), 15, TEAL_D, true));
+        card.addView(head);
+        if (flow.isEmpty()) {
+            card.addView(text("“➕ Ekle” ile etkinlikleri seçin; Pokapu hepsini sırayla, kendiliğinden oynatır.", 13, SOFT, false), lp(-1, -2, 6));
+        }
+        for (int i = 0; i < flow.size(); i++) {
+            final int idx = i;
+            Act a = act(flow.get(i));
+            LinearLayout r = row();
+            TextView nm = text((i + 1) + ". " + a.n, 15, INK, false);
+            nm.setSingleLine(true);
+            nm.setEllipsize(TextUtils.TruncateAt.END);
+            r.addView(nm, new LinearLayout.LayoutParams(0, -2, 1));
+            TextView d = text(mmss(a.est), 13, SOFT, false);
+            LinearLayout.LayoutParams dl = new LinearLayout.LayoutParams(-2, -2);
+            dl.rightMargin = px(6);
+            r.addView(d, dl);
+            LinearLayout.LayoutParams bl = new LinearLayout.LayoutParams(px(40), px(40));
+            bl.leftMargin = px(4);
+            r.addView(smallBtn("↑", i > 0, new View.OnClickListener() { @Override public void onClick(View v) {
+                if (autoItem == flowItem) stopAll();
+                String x = flow.remove(idx); flow.add(idx - 1, x); saveFlow(); renderBody(); } }), bl);
+            r.addView(smallBtn("↓", i < flow.size() - 1, new View.OnClickListener() { @Override public void onClick(View v) {
+                if (autoItem == flowItem) stopAll();
+                String x = flow.remove(idx); flow.add(idx + 1, x); saveFlow(); renderBody(); } }), new LinearLayout.LayoutParams(bl));
+            r.addView(smallBtn("✕", true, new View.OnClickListener() { @Override public void onClick(View v) {
+                if (autoItem == flowItem) stopAll();
+                flow.remove(idx); saveFlow(); renderBody(); } }), new LinearLayout.LayoutParams(bl));
+            card.addView(r, lp(-1, -2, 6));
+        }
+        LinearLayout btns = row();
+        Button add = button("➕ Ekle", STAGE, INK);
+        add.setTypeface(Typeface.DEFAULT_BOLD);
+        add.setBackground(ripple(STAGE, 18, 0, 0));
+        add.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { showAddAct(); } });
+        btns.addView(add, new LinearLayout.LayoutParams(0, px(52), 1));
+        Button go = button("", TEAL, Color.WHITE);
+        go.setTypeface(Typeface.DEFAULT_BOLD);
+        go.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17);
+        go.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+            v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+            if (autoItem == flowItem) stopAll(); else startFlow();
+        } });
+        LinearLayout.LayoutParams gl = new LinearLayout.LayoutParams(0, px(52), 1.6f);
+        gl.leftMargin = px(8);
+        btns.addView(go, gl);
+        flowBtn = go;
+        updateFlowBtn();
+        card.addView(btns, lp(-1, -2, 12));
+        return card;
+    }
+
+    void showAddAct() {
+        final String[] labels = new String[acts.size()];
+        for (int i = 0; i < labels.length; i++) labels[i] = acts.get(i).n + "  ·  " + mmss(acts.get(i).est);
+        new AlertDialog.Builder(this, android.R.style.Theme_Material_Light_Dialog_Alert)
+            .setTitle("Akışa ekle")
+            .setItems(labels, new DialogInterface.OnClickListener() { @Override public void onClick(DialogInterface d, int which) {
+                if (flow.size() >= 30) { toast("Akış en fazla 30 etkinlik olabilir."); return; }
+                if (autoItem == flowItem) stopAll();
+                flow.add(acts.get(which).id);
+                saveFlow();
+                renderBody();
+            } })
+            .setNegativeButton("Kapat", null)
+            .show();
     }
 
     boolean micGranted() {
@@ -761,7 +1003,7 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         AudioManager am = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
         if (am != null && am.getStreamVolume(AudioManager.STREAM_MUSIC) == 0) toast("Telefonun medya sesi kapalı. Ses açma tuşuna basın.");
         subtitle.setTextColor(INK);
-        subtitle.setText("“" + (c.t != null && c.t.length() > 0 ? c.t : c.n) + "”");
+        if (!c.keepSub) subtitle.setText("“" + (c.t != null && c.t.length() > 0 ? c.t : c.n) + "”");
         final File df = clipFile(f);
         if (df == null && !inAssets(f)) {
             player.stop();
@@ -785,7 +1027,9 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
             return;
         }
         waitingKey = null;
-        player.leadMs = btLead && bluetoothOut() ? 450 : 0;
+        // Bluetooth hoparlör uykudaysa ilk hece kesilmesin; art arda çalan seslerde gerekmez
+        boolean recent = lastAudioEnd > 0 && SystemClock.uptimeMillis() - lastAudioEnd < 2500;
+        player.leadMs = btLead && bluetoothOut() && !recent ? 450 : 0;
         String cacheKey = df != null ? f + "@" + df.lastModified() : f + "@app";
         player.play(f, cacheKey, new PokapuPlayer.Source() {
             @Override public void open(MediaExtractor ex) throws Exception {
@@ -820,6 +1064,7 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
     @Override public void onLevel(float level) { face.setLevel(level); }
 
     @Override public void onEnd(String key, boolean completed) {
+        lastAudioEnd = SystemClock.uptimeMillis();
         boolean next = false;
         if (autoItem != null && key.equals(autoClipKey)) {
             autoClipKey = null;
@@ -893,6 +1138,24 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
             ArrayList<Section> ml = new ArrayList<Section>();
             JSONArray ma = o.optJSONArray("more");
             if (ma != null) for (int i = 0; i < ma.length(); i++) ml.add(section(ma.getJSONObject(i)));
+            durs.clear();
+            JSONObject du = o.optJSONObject("dur");
+            if (du != null) { JSONArray names = du.names(); if (names != null) for (int i = 0; i < names.length(); i++) durs.put(names.getString(i), du.getDouble(names.getString(i))); }
+            JSONArray tx = o.optJSONArray("texts");
+            if (tx != null) for (int i = 0; i < tx.length(); i++) { JSONObject x = tx.getJSONObject(i); texts.put(x.getString("f"), x.getString("t")); }
+            acts.clear();
+            JSONArray ac = o.optJSONArray("acts");
+            if (ac != null) for (int i = 0; i < ac.length(); i++) {
+                JSONObject x = ac.getJSONObject(i);
+                Act a = new Act();
+                a.id = x.getString("id");
+                a.n = x.getString("n");
+                a.steps = steps(x.getJSONArray("auto"));
+                a.est = est(a.steps, durs);
+                acts.add(a);
+            }
+            flowTab = o.optInt("flowTab", -1);
+            loadFlow(o.optJSONArray("flow"));
             sections.clear();
             sections.addAll(list);
             tabs.clear();

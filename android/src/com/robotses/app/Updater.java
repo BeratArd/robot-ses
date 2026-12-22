@@ -136,6 +136,41 @@ public final class Updater {
                 items(it, false);
             }
         }
+        JSONObject dur = o.optJSONObject("dur");
+        if (dur != null) {
+            JSONArray names = dur.names();
+            if (names != null) {
+                if (names.length() > 2000) throw new Exception("içerik çok büyük");
+                for (int i = 0; i < names.length(); i++) {
+                    if (!names.getString(i).matches(NAME_RE)) throw new Exception("geçersiz ses adı");
+                    double d = dur.getDouble(names.getString(i));
+                    if (d < 0 || d > 600) throw new Exception("geçersiz süre");
+                }
+            }
+        }
+        JSONArray tx = o.optJSONArray("texts");
+        if (tx != null) {
+            if (tx.length() > 2000) throw new Exception("içerik çok büyük");
+            for (int i = 0; i < tx.length(); i++) {
+                JSONObject x = tx.getJSONObject(i);
+                if (!x.getString("f").matches(NAME_RE)) throw new Exception("geçersiz ses adı");
+                str(x.getString("t"), 1200);
+            }
+        }
+        JSONArray ac = o.optJSONArray("acts");
+        if (ac != null) {
+            if (ac.length() > 40) throw new Exception("çok fazla etkinlik");
+            for (int i = 0; i < ac.length(); i++) {
+                JSONObject x = ac.getJSONObject(i);
+                if (!x.getString("id").matches(NAME_RE)) throw new Exception("geçersiz etkinlik");
+                str(x.getString("n"), 40);
+                auto(x.getJSONArray("auto"));
+            }
+        }
+        JSONArray fl = o.optJSONArray("flow");
+        if (fl != null && fl.length() > 30) throw new Exception("akış çok uzun");
+        int ft = o.optInt("flowTab", -1);
+        if (ft < -1 || ft >= Math.max(nTabs, 0)) throw new Exception("geçersiz sekme");
         JSONObject dock = o.optJSONObject("dock");
         if (dock != null) {
             str(dock.optString("h", ""), 40);
@@ -157,15 +192,8 @@ public final class Updater {
             if (!x.getString("f").matches(NAME_RE)) throw new Exception("geçersiz ses adı");
             JSONArray au = x.optJSONArray("auto");
             if (au != null) {
-                if (!allowThen || au.length() == 0 || au.length() > 800) throw new Exception("geçersiz program");
-                for (int k = 0; k < au.length(); k++) {
-                    Object st = au.get(k);
-                    double sec = -1;
-                    if (st instanceof String) { if (!((String) st).matches(NAME_RE)) throw new Exception("geçersiz ses adı"); continue; }
-                    if (st instanceof Number) sec = ((Number) st).doubleValue();
-                    else if (st instanceof JSONObject) sec = ((JSONObject) st).getDouble("p");
-                    if (sec < 0 || sec > 30) throw new Exception("geçersiz bekleme");
-                }
+                if (!allowThen) throw new Exception("geçersiz program");
+                auto(au);
             }
             JSONArray th = x.optJSONArray("then");
             if (th != null) {
@@ -179,6 +207,18 @@ public final class Updater {
                     if (!y.getString("f").matches(NAME_RE)) throw new Exception("geçersiz ses adı");
                 }
             }
+        }
+    }
+
+    private static void auto(JSONArray au) throws Exception {
+        if (au.length() == 0 || au.length() > 800) throw new Exception("geçersiz program");
+        for (int k = 0; k < au.length(); k++) {
+            Object st = au.get(k);
+            double sec = -1;
+            if (st instanceof String) { if (!((String) st).matches(NAME_RE)) throw new Exception("geçersiz ses adı"); continue; }
+            if (st instanceof Number) sec = ((Number) st).doubleValue();
+            else if (st instanceof JSONObject) sec = ((JSONObject) st).getDouble("p");
+            if (sec < 0 || sec > 30) throw new Exception("geçersiz bekleme");
         }
     }
 
