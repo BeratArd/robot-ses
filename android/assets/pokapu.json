@@ -1,5 +1,5 @@
 {
- "version": 8,
+ "version": 9,
  "sections": [
   {
    "h": "Tanışma",
@@ -946,6 +946,564 @@
    ]
   },
   {
+   "h": "Bu ses ne? oyunu",
+   "c": "#D7F0FF",
+   "tab": 4,
+   "items": [
+    {
+     "n": "🎬 Oyunu başlat",
+     "f": "hk_sesne_01",
+     "t": "Yeni bir oyun! Adı: Bu ses ne? Ben sana bir ses dinleteceğim, sen de ne olduğunu bileceksin. Kulaklarını aç Yusuf! Poka poka puuu!"
+    },
+    {
+     "n": "🏁 Oyun bitti",
+     "f": "hk_sesne_26",
+     "t": "Oyun bitti! Bütün sesleri dinledin! Senin kulakların çok iyi duyuyor Yusuf! Puku puku puku!"
+    }
+   ]
+  },
+  {
+   "h": "Bu ses ne?",
+   "c": "#E3F3FF",
+   "tab": 4,
+   "seq": true,
+   "next": "Sıradaki ses",
+   "cols": 3,
+   "items": [
+    {
+     "n": "🚂 Tren",
+     "f": "hk_sesne_02",
+     "t": "Dinle bakalım Yusuf, bu ne sesi? (ses çalar)",
+     "ask": "Yusuf ne dedi?",
+     "then": [
+      {
+       "n": "🗣️ Cevap",
+       "f": "hk_sesne_03",
+       "t": "Bu bir tren! Çuf çuf çuf! Raylarda gidiyor!",
+       "c": "#B9F3C9"
+      },
+      {
+       "n": "❌ Yanlış dedi",
+       "f": "hk_oyun_13",
+       "t": "Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!",
+       "c": "#FFD1D1"
+      },
+      {
+       "n": "🔊 Bir daha dinle",
+       "f": "fx_tren_gecis",
+       "t": "(gerçek ses)",
+       "c": "#DCDCFF"
+      }
+     ]
+    },
+    {
+     "n": "✈️ Uçak",
+     "f": "hk_sesne_04",
+     "t": "Şşş… Bu sesi duydun mu? (ses çalar)",
+     "ask": "Yusuf ne dedi?",
+     "then": [
+      {
+       "n": "🗣️ Cevap",
+       "f": "hk_sesne_05",
+       "t": "Bu bir uçak! Gökyüzünde uçuyor! Vıııın!",
+       "c": "#B9F3C9"
+      },
+      {
+       "n": "❌ Yanlış dedi",
+       "f": "hk_oyun_13",
+       "t": "Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!",
+       "c": "#FFD1D1"
+      },
+      {
+       "n": "🔊 Bir daha dinle",
+       "f": "fx_ucak",
+       "t": "(gerçek ses)",
+       "c": "#DCDCFF"
+      }
+     ]
+    },
+    {
+     "n": "🚗 Korna",
+     "f": "hk_sesne_06",
+     "t": "Kulaklar hazır mı? Bu ne sesi? (ses çalar)",
+     "ask": "Yusuf ne dedi?",
+     "then": [
+      {
+       "n": "🗣️ Cevap",
+       "f": "hk_sesne_07",
+       "t": "Düt düt! Bu bir araba kornası! Çekil yoldan diyor!",
+       "c": "#B9F3C9"
+      },
+      {
+       "n": "❌ Yanlış dedi",
+       "f": "hk_oyun_13",
+       "t": "Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!",
+       "c": "#FFD1D1"
+      },
+      {
+       "n": "🔊 Bir daha dinle",
+       "f": "fx_korna",
+       "t": "(gerçek ses)",
+       "c": "#DCDCFF"
+      }
+     ]
+    },
+    {
+     "n": "🚢 Gemi",
+     "f": "hk_sesne_08",
+     "t": "Hmm, bu ses nereden geliyor? (ses çalar)",
+     "ask": "Yusuf ne dedi?",
+     "then": [
+      {
+       "n": "🗣️ Cevap",
+       "f": "hk_sesne_09",
+       "t": "Bu bir gemi! Denizde yüzüyor! Düüüt!",
+       "c": "#B9F3C9"
+      },
+      {
+       "n": "❌ Yanlış dedi",
+       "f": "hk_oyun_13",
+       "t": "Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!",
+       "c": "#FFD1D1"
+      },
+      {
+       "n": "🔊 Bir daha dinle",
+       "f": "fx_gemi",
+       "t": "(gerçek ses)",
+       "c": "#DCDCFF"
+      }
+     ]
+    },
+    {
+     "n": "🚲 Bisiklet zili",
+     "f": "hk_sesne_10",
+     "t": "Dinle bakalım Yusuf, bu ne sesi? (ses çalar)",
+     "ask": "Yusuf ne dedi?",
+     "then": [
+      {
+       "n": "🗣️ Cevap",
+       "f": "hk_sesne_11",
+       "t": "Zırr zırr! Bu bir bisiklet zili! Dikkat, bisiklet geliyor!",
+       "c": "#B9F3C9"
+      },
+      {
+       "n": "❌ Yanlış dedi",
+       "f": "hk_oyun_13",
+       "t": "Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!",
+       "c": "#FFD1D1"
+      },
+      {
+       "n": "🔊 Bir daha dinle",
+       "f": "fx_bisiklet_zili",
+       "t": "(gerçek ses)",
+       "c": "#DCDCFF"
+      }
+     ]
+    },
+    {
+     "n": "🔔 Kapı zili",
+     "f": "hk_sesne_12",
+     "t": "Şşş… Bu sesi duydun mu? (ses çalar)",
+     "ask": "Yusuf ne dedi?",
+     "then": [
+      {
+       "n": "🗣️ Cevap",
+       "f": "hk_sesne_13",
+       "t": "Ding dong! Bu kapı zili! Kim geldi acaba?",
+       "c": "#B9F3C9"
+      },
+      {
+       "n": "❌ Yanlış dedi",
+       "f": "hk_oyun_13",
+       "t": "Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!",
+       "c": "#FFD1D1"
+      },
+      {
+       "n": "🔊 Bir daha dinle",
+       "f": "fx_kapi_zili",
+       "t": "(gerçek ses)",
+       "c": "#DCDCFF"
+      }
+     ]
+    },
+    {
+     "n": "🚪 Kapı çalınıyor",
+     "f": "hk_sesne_14",
+     "t": "Kulaklar hazır mı? Bu ne sesi? (ses çalar)",
+     "ask": "Yusuf ne dedi?",
+     "then": [
+      {
+       "n": "🗣️ Cevap",
+       "f": "hk_sesne_15",
+       "t": "Biri kapıyı çalıyor! Tak tak tak! Kim o?",
+       "c": "#B9F3C9"
+      },
+      {
+       "n": "❌ Yanlış dedi",
+       "f": "hk_oyun_13",
+       "t": "Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!",
+       "c": "#FFD1D1"
+      },
+      {
+       "n": "🔊 Bir daha dinle",
+       "f": "fx_kapi_vurma",
+       "t": "(gerçek ses)",
+       "c": "#DCDCFF"
+      }
+     ]
+    },
+    {
+     "n": "⏰ Saat",
+     "f": "hk_sesne_16",
+     "t": "Hmm, bu ses nereden geliyor? (ses çalar)",
+     "ask": "Yusuf ne dedi?",
+     "then": [
+      {
+       "n": "🗣️ Cevap",
+       "f": "hk_sesne_17",
+       "t": "Tik tak, tik tak! Bu bir saat!",
+       "c": "#B9F3C9"
+      },
+      {
+       "n": "❌ Yanlış dedi",
+       "f": "hk_oyun_13",
+       "t": "Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!",
+       "c": "#FFD1D1"
+      },
+      {
+       "n": "🔊 Bir daha dinle",
+       "f": "fx_saat",
+       "t": "(gerçek ses)",
+       "c": "#DCDCFF"
+      }
+     ]
+    },
+    {
+     "n": "💧 Su",
+     "f": "hk_sesne_18",
+     "t": "Dinle bakalım Yusuf, bu ne sesi? (ses çalar)",
+     "ask": "Yusuf ne dedi?",
+     "then": [
+      {
+       "n": "🗣️ Cevap",
+       "f": "hk_sesne_19",
+       "t": "Şırıl şırıl! Bu su sesi! Bardağa su dolduruyoruz!",
+       "c": "#B9F3C9"
+      },
+      {
+       "n": "❌ Yanlış dedi",
+       "f": "hk_oyun_13",
+       "t": "Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!",
+       "c": "#FFD1D1"
+      },
+      {
+       "n": "🔊 Bir daha dinle",
+       "f": "fx_su_dokme",
+       "t": "(gerçek ses)",
+       "c": "#DCDCFF"
+      }
+     ]
+    },
+    {
+     "n": "😴 Horlama",
+     "f": "hk_sesne_20",
+     "t": "Şşş… Bu sesi duydun mu? (ses çalar)",
+     "ask": "Yusuf ne dedi?",
+     "then": [
+      {
+       "n": "🗣️ Cevap",
+       "f": "hk_sesne_21",
+       "t": "Biri horluyor! Horr, horr! Puku puku puku!",
+       "c": "#B9F3C9"
+      },
+      {
+       "n": "❌ Yanlış dedi",
+       "f": "hk_oyun_13",
+       "t": "Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!",
+       "c": "#FFD1D1"
+      },
+      {
+       "n": "🔊 Bir daha dinle",
+       "f": "fx_horlama",
+       "t": "(gerçek ses)",
+       "c": "#DCDCFF"
+      }
+     ]
+    },
+    {
+     "n": "🐘 Fil",
+     "f": "hk_sesne_22",
+     "t": "Kulaklar hazır mı? Bu ne sesi? (ses çalar)",
+     "ask": "Yusuf ne dedi?",
+     "then": [
+      {
+       "n": "🗣️ Cevap",
+       "f": "hk_sesne_23",
+       "t": "Bu bir fil! Hortumunu kaldırıp böyle bağırıyor:",
+       "c": "#B9F3C9"
+      },
+      {
+       "n": "❌ Yanlış dedi",
+       "f": "hk_oyun_13",
+       "t": "Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!",
+       "c": "#FFD1D1"
+      },
+      {
+       "n": "🔊 Bir daha dinle",
+       "f": "fx_fil",
+       "t": "(gerçek ses)",
+       "c": "#DCDCFF"
+      }
+     ]
+    },
+    {
+     "n": "🫏 Eşek",
+     "f": "hk_sesne_24",
+     "t": "Hmm, bu ses nereden geliyor? (ses çalar)",
+     "ask": "Yusuf ne dedi?",
+     "then": [
+      {
+       "n": "🗣️ Cevap",
+       "f": "hk_sesne_25",
+       "t": "Bu bir eşek! İi-aa, i-aa!",
+       "c": "#B9F3C9"
+      },
+      {
+       "n": "❌ Yanlış dedi",
+       "f": "hk_oyun_13",
+       "t": "Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!",
+       "c": "#FFD1D1"
+      },
+      {
+       "n": "🔊 Bir daha dinle",
+       "f": "fx_esek",
+       "t": "(gerçek ses)",
+       "c": "#DCDCFF"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Pokapu diyor ki",
+   "c": "#FFE3EC",
+   "tab": 4,
+   "items": [
+    {
+     "n": "🎬 Hareket zamanı",
+     "f": "hk_hareket_01",
+     "t": "Hareket zamanı! Bu oyunun adı: Pokapu diyor ki! Ben ne dersem, sen onu yapacaksın. Ayağa kalk Yusuf! Hazır mısın? Poka poka puuu!"
+    },
+    {
+     "n": "🧘 Sakinleşelim",
+     "f": "hk_hareket_22",
+     "t": "Çok güzel hareket ettin! Şimdi yere otur. Derin bir nefes al… ve ver. Bir daha: nefes al… ve ver. Aferin Yusuf! Poka poka puuu!"
+    }
+   ]
+  },
+  {
+   "h": "Hareketler",
+   "c": "#FFEEF3",
+   "tab": 4,
+   "cols": 2,
+   "items": [
+    {
+     "n": "🐰 Tavşan gibi zıpla",
+     "f": "hk_hareket_02",
+     "t": "Pokapu diyor ki: Tavşan gibi zıpla! Hop, hop, hop!",
+     "then": [
+      {
+       "n": "👏 Aferin",
+       "f": "hk_hareket_03",
+       "t": "Aferin Yusuf!",
+       "c": "#B9F3C9"
+      },
+      {
+       "n": "🌟 Harikasın",
+       "f": "hk_hareket_05",
+       "t": "Harikasın!",
+       "c": "#FFF1A8"
+      }
+     ],
+     "ask": "Yusuf yaptı mı?"
+    },
+    {
+     "n": "🌀 Kendi etrafında dön",
+     "f": "hk_hareket_04",
+     "t": "Pokapu diyor ki: Kendi etrafında dön! Döööön!",
+     "then": [
+      {
+       "n": "👏 Aferin",
+       "f": "hk_hareket_03",
+       "t": "Aferin Yusuf!",
+       "c": "#B9F3C9"
+      },
+      {
+       "n": "🌟 Harikasın",
+       "f": "hk_hareket_05",
+       "t": "Harikasın!",
+       "c": "#FFF1A8"
+      }
+     ],
+     "ask": "Yusuf yaptı mı?"
+    },
+    {
+     "n": "👏 Ellerini çırp",
+     "f": "hk_hareket_06",
+     "t": "Pokapu diyor ki: Ellerini çırp! Şak, şak, şak!",
+     "then": [
+      {
+       "n": "👏 Aferin",
+       "f": "hk_hareket_03",
+       "t": "Aferin Yusuf!",
+       "c": "#B9F3C9"
+      },
+      {
+       "n": "🌟 Harikasın",
+       "f": "hk_hareket_05",
+       "t": "Harikasın!",
+       "c": "#FFF1A8"
+      }
+     ],
+     "ask": "Yusuf yaptı mı?"
+    },
+    {
+     "n": "✈️ Uçak ol",
+     "f": "hk_hareket_08",
+     "t": "Pokapu diyor ki: Kollarını aç, uçak ol! Uç, uç, uç!",
+     "then": [
+      {
+       "n": "👏 Aferin",
+       "f": "hk_hareket_03",
+       "t": "Aferin Yusuf!",
+       "c": "#B9F3C9"
+      },
+      {
+       "n": "🌟 Harikasın",
+       "f": "hk_hareket_05",
+       "t": "Harikasın!",
+       "c": "#FFF1A8"
+      }
+     ],
+     "ask": "Yusuf yaptı mı?"
+    },
+    {
+     "n": "🐘 Fil gibi yürü",
+     "f": "hk_hareket_10",
+     "t": "Pokapu diyor ki: Fil gibi güm güm yürü! Güm, güm, güm!",
+     "then": [
+      {
+       "n": "👏 Aferin",
+       "f": "hk_hareket_03",
+       "t": "Aferin Yusuf!",
+       "c": "#B9F3C9"
+      },
+      {
+       "n": "🌟 Harikasın",
+       "f": "hk_hareket_05",
+       "t": "Harikasın!",
+       "c": "#FFF1A8"
+      }
+     ],
+     "ask": "Yusuf yaptı mı?"
+    },
+    {
+     "n": "🐸 Kurbağa gibi zıpla",
+     "f": "hk_hareket_12",
+     "t": "Pokapu diyor ki: Kurbağa gibi zıpla! Vırak vırak!",
+     "then": [
+      {
+       "n": "👏 Aferin",
+       "f": "hk_hareket_03",
+       "t": "Aferin Yusuf!",
+       "c": "#B9F3C9"
+      },
+      {
+       "n": "🌟 Harikasın",
+       "f": "hk_hareket_05",
+       "t": "Harikasın!",
+       "c": "#FFF1A8"
+      }
+     ],
+     "ask": "Yusuf yaptı mı?"
+    },
+    {
+     "n": "🚂 Tren ol",
+     "f": "hk_hareket_14",
+     "t": "Pokapu diyor ki: Tren ol, çuf çuf çuf yürü!",
+     "then": [
+      {
+       "n": "👏 Aferin",
+       "f": "hk_hareket_03",
+       "t": "Aferin Yusuf!",
+       "c": "#B9F3C9"
+      },
+      {
+       "n": "🌟 Harikasın",
+       "f": "hk_hareket_05",
+       "t": "Harikasın!",
+       "c": "#FFF1A8"
+      }
+     ],
+     "ask": "Yusuf yaptı mı?"
+    },
+    {
+     "n": "⭐ Yıldızlara uzan",
+     "f": "hk_hareket_16",
+     "t": "Pokapu diyor ki: Kollarını kaldır, yıldızlara uzan! Uzan, uzan!",
+     "then": [
+      {
+       "n": "👏 Aferin",
+       "f": "hk_hareket_03",
+       "t": "Aferin Yusuf!",
+       "c": "#B9F3C9"
+      },
+      {
+       "n": "🌟 Harikasın",
+       "f": "hk_hareket_05",
+       "t": "Harikasın!",
+       "c": "#FFF1A8"
+      }
+     ],
+     "ask": "Yusuf yaptı mı?"
+    },
+    {
+     "n": "🌳 Ağaç ol, sallan",
+     "f": "hk_hareket_18",
+     "t": "Pokapu diyor ki: Ağaç ol, rüzgarda sallan! Sağa, sola…",
+     "then": [
+      {
+       "n": "👏 Aferin",
+       "f": "hk_hareket_03",
+       "t": "Aferin Yusuf!",
+       "c": "#B9F3C9"
+      },
+      {
+       "n": "🌟 Harikasın",
+       "f": "hk_hareket_05",
+       "t": "Harikasın!",
+       "c": "#FFF1A8"
+      }
+     ],
+     "ask": "Yusuf yaptı mı?"
+    },
+    {
+     "n": "🗿 Heykel ol",
+     "f": "hk_hareket_20",
+     "t": "Pokapu diyor ki: Şimdi heykel ol! Hiç kıpırdama!",
+     "then": [
+      {
+       "n": "🔓 Çözüldün",
+       "f": "hk_hareket_21",
+       "t": "Tamam, çözüldün! Puku puku puku!",
+       "c": "#B9F3C9"
+      }
+     ],
+     "ask": "Yusuf yaptı mı?"
+    }
+   ]
+  },
+  {
    "h": "Kendiliğinden akan oyunlar",
    "c": "#FFE8A3",
    "tab": 5,
@@ -1334,6 +1892,180 @@
       "pk_sayi_bitis",
       "fx_alkis"
      ]
+    },
+    {
+     "n": "🤸 Pokapu diyor ki · 3 dk",
+     "f": "hk_hareket_01",
+     "t": "",
+     "auto": [
+      "hk_hareket_01",
+      3.0,
+      "hk_hareket_02",
+      {
+       "p": 0.4
+      },
+      "hk_hareket_03",
+      {
+       "p": 0.6
+      },
+      "hk_hareket_04",
+      {
+       "p": 0.4
+      },
+      "hk_hareket_05",
+      {
+       "p": 0.6
+      },
+      "hk_hareket_06",
+      {
+       "p": 0.4
+      },
+      "hk_hareket_07",
+      {
+       "p": 0.6
+      },
+      "hk_hareket_08",
+      {
+       "p": 0.4
+      },
+      "hk_hareket_09",
+      {
+       "p": 0.6
+      },
+      "hk_hareket_10",
+      {
+       "p": 0.4
+      },
+      "hk_hareket_11",
+      {
+       "p": 0.6
+      },
+      "hk_hareket_12",
+      {
+       "p": 0.4
+      },
+      "hk_hareket_13",
+      {
+       "p": 0.6
+      },
+      "hk_hareket_14",
+      {
+       "p": 0.4
+      },
+      "hk_hareket_15",
+      {
+       "p": 0.6
+      },
+      "hk_hareket_16",
+      {
+       "p": 0.4
+      },
+      "hk_hareket_17",
+      {
+       "p": 0.6
+      },
+      "hk_hareket_18",
+      {
+       "p": 0.4
+      },
+      "hk_hareket_19",
+      {
+       "p": 0.6
+      },
+      "hk_hareket_20",
+      {
+       "p": 4.0
+      },
+      "hk_hareket_21",
+      {
+       "p": 0.8
+      },
+      "hk_hareket_22"
+     ]
+    },
+    {
+     "n": "👂 Bu ses ne? · 4 dk",
+     "f": "hk_sesne_01",
+     "t": "",
+     "auto": [
+      "hk_sesne_01",
+      {
+       "p": 0.6
+      },
+      "hk_sesne_02",
+      4.0,
+      "hk_sesne_03",
+      {
+       "p": 0.6
+      },
+      "hk_sesne_04",
+      4.0,
+      "hk_sesne_05",
+      {
+       "p": 0.6
+      },
+      "hk_sesne_06",
+      4.0,
+      "hk_sesne_07",
+      {
+       "p": 0.6
+      },
+      "hk_sesne_08",
+      4.0,
+      "hk_sesne_09",
+      {
+       "p": 0.6
+      },
+      "hk_sesne_10",
+      4.0,
+      "hk_sesne_11",
+      {
+       "p": 0.6
+      },
+      "hk_sesne_12",
+      4.0,
+      "hk_sesne_13",
+      {
+       "p": 0.6
+      },
+      "hk_sesne_14",
+      4.0,
+      "hk_sesne_15",
+      {
+       "p": 0.6
+      },
+      "hk_sesne_16",
+      4.0,
+      "hk_sesne_17",
+      {
+       "p": 0.6
+      },
+      "hk_sesne_18",
+      4.0,
+      "hk_sesne_19",
+      {
+       "p": 0.6
+      },
+      "hk_sesne_20",
+      4.0,
+      "hk_sesne_21",
+      {
+       "p": 0.6
+      },
+      "hk_sesne_22",
+      4.0,
+      "hk_sesne_23",
+      {
+       "p": 0.6
+      },
+      "hk_sesne_24",
+      4.0,
+      "hk_sesne_25",
+      {
+       "p": 0.6
+      },
+      "hk_sesne_26"
+     ]
     }
    ]
   },
@@ -1381,11 +2113,23 @@
       "hk_tavsan_01",
       "hk_tavsan_02",
       "hk_tavsan_03",
+      {
+       "p": 0,
+       "bg": "bg_orman"
+      },
       4.0,
       "hk_tavsan_04",
+      {
+       "p": 0,
+       "bg": "bg_orman"
+      },
       4.0,
       "hk_tavsan_05",
       "hk_tavsan_06",
+      {
+       "p": 0,
+       "bg": "bg_dere_60"
+      },
       3.0,
       "hk_tavsan_07",
       "hk_tavsan_08",
@@ -1409,6 +2153,104 @@
       "hk_isilti_09",
       "hk_isilti_10",
       "hk_isilti_11"
+     ]
+    },
+    {
+     "n": "🐙 Pokapu denizin altında · 3 dk",
+     "f": "hk_denizalti_01",
+     "t": "",
+     "auto": [
+      "hk_denizalti_01",
+      "hk_denizalti_02",
+      {
+       "p": 0,
+       "bg": "bg_deniz_70"
+      },
+      3.0,
+      "hk_denizalti_03",
+      "hk_denizalti_04",
+      {
+       "p": 0,
+       "bg": "bg_denizalti_70"
+      },
+      4.0,
+      "hk_denizalti_05",
+      "hk_denizalti_06",
+      "hk_denizalti_07",
+      {
+       "p": 0,
+       "bg": "bg_denizalti_70"
+      },
+      4.0,
+      "hk_denizalti_08",
+      "hk_denizalti_09",
+      "hk_denizalti_10",
+      "hk_denizalti_11"
+     ]
+    },
+    {
+     "n": "🐔 Çiftlikte bir gün · 3 dk",
+     "f": "hk_ciftlik_01",
+     "t": "",
+     "auto": [
+      "hk_ciftlik_01",
+      {
+       "p": 0,
+       "bg": "bg_ciftlik_80"
+      },
+      4.0,
+      "hk_ciftlik_02",
+      "hk_ciftlik_03",
+      "hk_ciftlik_04",
+      {
+       "p": 0,
+       "bg": "bg_ciftlik_80"
+      },
+      4.0,
+      "hk_ciftlik_05",
+      {
+       "p": 0,
+       "bg": "bg_ciftlik_80"
+      },
+      4.0,
+      "hk_ciftlik_06",
+      "hk_ciftlik_07",
+      "hk_ciftlik_08",
+      "hk_ciftlik_09",
+      "hk_ciftlik_10",
+      "hk_ciftlik_11"
+     ]
+    },
+    {
+     "n": "🌈 Yağmurlu gün · 2 dk",
+     "f": "hk_yagmur_01",
+     "t": "",
+     "auto": [
+      "hk_yagmur_01",
+      "hk_yagmur_02",
+      "hk_yagmur_03",
+      "hk_yagmur_04",
+      "hk_yagmur_05",
+      "hk_yagmur_06",
+      {
+       "p": 0,
+       "bg": "bg_yagmur_70"
+      },
+      4.0,
+      "hk_yagmur_07",
+      {
+       "p": 0,
+       "bg": "bg_yagmur_70"
+      },
+      4.0,
+      "hk_yagmur_08",
+      {
+       "p": 0,
+       "bg": "bg_kus_sabah_60"
+      },
+      5.0,
+      "hk_yagmur_09",
+      "hk_yagmur_10"
      ]
     }
    ]
@@ -1795,6 +2637,178 @@
    ]
   },
   {
+   "id": "sesne",
+   "n": "👂 Bu ses ne?",
+   "auto": [
+    "hk_sesne_01",
+    {
+     "p": 0.6
+    },
+    "hk_sesne_02",
+    4.0,
+    "hk_sesne_03",
+    {
+     "p": 0.6
+    },
+    "hk_sesne_04",
+    4.0,
+    "hk_sesne_05",
+    {
+     "p": 0.6
+    },
+    "hk_sesne_06",
+    4.0,
+    "hk_sesne_07",
+    {
+     "p": 0.6
+    },
+    "hk_sesne_08",
+    4.0,
+    "hk_sesne_09",
+    {
+     "p": 0.6
+    },
+    "hk_sesne_10",
+    4.0,
+    "hk_sesne_11",
+    {
+     "p": 0.6
+    },
+    "hk_sesne_12",
+    4.0,
+    "hk_sesne_13",
+    {
+     "p": 0.6
+    },
+    "hk_sesne_14",
+    4.0,
+    "hk_sesne_15",
+    {
+     "p": 0.6
+    },
+    "hk_sesne_16",
+    4.0,
+    "hk_sesne_17",
+    {
+     "p": 0.6
+    },
+    "hk_sesne_18",
+    4.0,
+    "hk_sesne_19",
+    {
+     "p": 0.6
+    },
+    "hk_sesne_20",
+    4.0,
+    "hk_sesne_21",
+    {
+     "p": 0.6
+    },
+    "hk_sesne_22",
+    4.0,
+    "hk_sesne_23",
+    {
+     "p": 0.6
+    },
+    "hk_sesne_24",
+    4.0,
+    "hk_sesne_25",
+    {
+     "p": 0.6
+    },
+    "hk_sesne_26"
+   ]
+  },
+  {
+   "id": "hareket",
+   "n": "🤸 Pokapu diyor ki",
+   "auto": [
+    "hk_hareket_01",
+    3.0,
+    "hk_hareket_02",
+    {
+     "p": 0.4
+    },
+    "hk_hareket_03",
+    {
+     "p": 0.6
+    },
+    "hk_hareket_04",
+    {
+     "p": 0.4
+    },
+    "hk_hareket_05",
+    {
+     "p": 0.6
+    },
+    "hk_hareket_06",
+    {
+     "p": 0.4
+    },
+    "hk_hareket_07",
+    {
+     "p": 0.6
+    },
+    "hk_hareket_08",
+    {
+     "p": 0.4
+    },
+    "hk_hareket_09",
+    {
+     "p": 0.6
+    },
+    "hk_hareket_10",
+    {
+     "p": 0.4
+    },
+    "hk_hareket_11",
+    {
+     "p": 0.6
+    },
+    "hk_hareket_12",
+    {
+     "p": 0.4
+    },
+    "hk_hareket_13",
+    {
+     "p": 0.6
+    },
+    "hk_hareket_14",
+    {
+     "p": 0.4
+    },
+    "hk_hareket_15",
+    {
+     "p": 0.6
+    },
+    "hk_hareket_16",
+    {
+     "p": 0.4
+    },
+    "hk_hareket_17",
+    {
+     "p": 0.6
+    },
+    "hk_hareket_18",
+    {
+     "p": 0.4
+    },
+    "hk_hareket_19",
+    {
+     "p": 0.6
+    },
+    "hk_hareket_20",
+    {
+     "p": 4.0
+    },
+    "hk_hareket_21",
+    {
+     "p": 0.8
+    },
+    "hk_hareket_22"
+   ]
+  },
+  {
    "id": "uzay",
    "n": "🚀 Uzaya yolculuk",
    "auto": [
@@ -1830,11 +2844,23 @@
     "hk_tavsan_01",
     "hk_tavsan_02",
     "hk_tavsan_03",
+    {
+     "p": 0,
+     "bg": "bg_orman"
+    },
     4.0,
     "hk_tavsan_04",
+    {
+     "p": 0,
+     "bg": "bg_orman"
+    },
     4.0,
     "hk_tavsan_05",
     "hk_tavsan_06",
+    {
+     "p": 0,
+     "bg": "bg_dere_60"
+    },
     3.0,
     "hk_tavsan_07",
     "hk_tavsan_08",
@@ -1857,6 +2883,101 @@
     "hk_isilti_09",
     "hk_isilti_10",
     "hk_isilti_11"
+   ]
+  },
+  {
+   "id": "denizalti",
+   "n": "🐙 Pokapu denizin altında",
+   "auto": [
+    "hk_denizalti_01",
+    "hk_denizalti_02",
+    {
+     "p": 0,
+     "bg": "bg_deniz_70"
+    },
+    3.0,
+    "hk_denizalti_03",
+    "hk_denizalti_04",
+    {
+     "p": 0,
+     "bg": "bg_denizalti_70"
+    },
+    4.0,
+    "hk_denizalti_05",
+    "hk_denizalti_06",
+    "hk_denizalti_07",
+    {
+     "p": 0,
+     "bg": "bg_denizalti_70"
+    },
+    4.0,
+    "hk_denizalti_08",
+    "hk_denizalti_09",
+    "hk_denizalti_10",
+    "hk_denizalti_11"
+   ]
+  },
+  {
+   "id": "ciftlik",
+   "n": "🐔 Çiftlikte bir gün",
+   "auto": [
+    "hk_ciftlik_01",
+    {
+     "p": 0,
+     "bg": "bg_ciftlik_80"
+    },
+    4.0,
+    "hk_ciftlik_02",
+    "hk_ciftlik_03",
+    "hk_ciftlik_04",
+    {
+     "p": 0,
+     "bg": "bg_ciftlik_80"
+    },
+    4.0,
+    "hk_ciftlik_05",
+    {
+     "p": 0,
+     "bg": "bg_ciftlik_80"
+    },
+    4.0,
+    "hk_ciftlik_06",
+    "hk_ciftlik_07",
+    "hk_ciftlik_08",
+    "hk_ciftlik_09",
+    "hk_ciftlik_10",
+    "hk_ciftlik_11"
+   ]
+  },
+  {
+   "id": "yagmur",
+   "n": "🌈 Yağmurlu gün",
+   "auto": [
+    "hk_yagmur_01",
+    "hk_yagmur_02",
+    "hk_yagmur_03",
+    "hk_yagmur_04",
+    "hk_yagmur_05",
+    "hk_yagmur_06",
+    {
+     "p": 0,
+     "bg": "bg_yagmur_70"
+    },
+    4.0,
+    "hk_yagmur_07",
+    {
+     "p": 0,
+     "bg": "bg_yagmur_70"
+    },
+    4.0,
+    "hk_yagmur_08",
+    {
+     "p": 0,
+     "bg": "bg_kus_sabah_60"
+    },
+    5.0,
+    "hk_yagmur_09",
+    "hk_yagmur_10"
    ]
   },
   {
@@ -1884,19 +3005,60 @@
  ],
  "flowTab": 5,
  "dur": {
+  "bg_ciftlik_80": 24.0,
+  "bg_deniz_70": 24.0,
+  "bg_denizalti_70": 24.0,
+  "bg_dere_60": 24.0,
+  "bg_kus_sabah_60": 24.0,
+  "bg_orman": 24.0,
+  "bg_yagmur_70": 24.0,
   "fx_alkis": 4.0,
   "fx_ari": 3.96,
   "fx_aslan": 3.28,
   "fx_at": 1.9,
   "fx_baykus": 3.96,
+  "fx_bisiklet_zili": 1.26,
   "fx_civciv": 1.69,
+  "fx_esek": 4.96,
+  "fx_fil": 2.11,
+  "fx_gemi": 4.19,
+  "fx_horlama": 2.32,
   "fx_horoz": 1.67,
   "fx_inek": 4.96,
+  "fx_kapi_vurma": 1.29,
+  "fx_kapi_zili": 2.51,
   "fx_kedi": 0.88,
   "fx_kopek": 1.61,
+  "fx_korna": 0.53,
   "fx_koyun": 2.69,
   "fx_kurbaga": 1.36,
   "fx_ordek": 0.55,
+  "fx_saat": 4.96,
+  "fx_su_dokme": 3.88,
+  "fx_tren_gecis": 4.8,
+  "fx_ucak": 5.87,
+  "hk_ciftlik_01": 12.64,
+  "hk_ciftlik_02": 9.96,
+  "hk_ciftlik_03": 15.3,
+  "hk_ciftlik_04": 8.73,
+  "hk_ciftlik_05": 14.22,
+  "hk_ciftlik_06": 14.46,
+  "hk_ciftlik_07": 7.92,
+  "hk_ciftlik_08": 12.02,
+  "hk_ciftlik_09": 13.48,
+  "hk_ciftlik_10": 15.75,
+  "hk_ciftlik_11": 13.05,
+  "hk_denizalti_01": 17.26,
+  "hk_denizalti_02": 7.91,
+  "hk_denizalti_03": 12.01,
+  "hk_denizalti_04": 12.18,
+  "hk_denizalti_05": 21.03,
+  "hk_denizalti_06": 13.19,
+  "hk_denizalti_07": 11.08,
+  "hk_denizalti_08": 10.79,
+  "hk_denizalti_09": 11.03,
+  "hk_denizalti_10": 8.48,
+  "hk_denizalti_11": 13.93,
   "hk_gunluk_01": 6.53,
   "hk_gunluk_02": 4.43,
   "hk_gunluk_03": 4.22,
@@ -1905,6 +3067,28 @@
   "hk_gunluk_06": 6.15,
   "hk_gunluk_07": 5.2,
   "hk_gunluk_08": 9.09,
+  "hk_hareket_01": 14.16,
+  "hk_hareket_02": 8.32,
+  "hk_hareket_03": 1.47,
+  "hk_hareket_04": 8.81,
+  "hk_hareket_05": 1.32,
+  "hk_hareket_06": 8.61,
+  "hk_hareket_07": 1.48,
+  "hk_hareket_08": 10.79,
+  "hk_hareket_09": 1.66,
+  "hk_hareket_10": 10.55,
+  "hk_hareket_11": 1.49,
+  "hk_hareket_12": 8.38,
+  "hk_hareket_13": 1.32,
+  "hk_hareket_14": 9.5,
+  "hk_hareket_15": 1.43,
+  "hk_hareket_16": 11.24,
+  "hk_hareket_17": 1.71,
+  "hk_hareket_18": 10.89,
+  "hk_hareket_19": 1.47,
+  "hk_hareket_20": 4.33,
+  "hk_hareket_21": 3.22,
+  "hk_hareket_22": 16.28,
   "hk_isilti_01": 10.45,
   "hk_isilti_02": 17.88,
   "hk_isilti_03": 17.17,
@@ -1932,6 +3116,32 @@
   "hk_oyun_14": 13.08,
   "hk_oyun_15": 11.28,
   "hk_oyun_16": 3.64,
+  "hk_sesne_01": 13.18,
+  "hk_sesne_02": 7.08,
+  "hk_sesne_03": 7.43,
+  "hk_sesne_04": 7.31,
+  "hk_sesne_05": 4.53,
+  "hk_sesne_06": 4.73,
+  "hk_sesne_07": 4.83,
+  "hk_sesne_08": 6.96,
+  "hk_sesne_09": 4.07,
+  "hk_sesne_10": 5.57,
+  "hk_sesne_11": 6.21,
+  "hk_sesne_12": 4.75,
+  "hk_sesne_13": 6.06,
+  "hk_sesne_14": 5.94,
+  "hk_sesne_15": 4.98,
+  "hk_sesne_16": 7.2,
+  "hk_sesne_17": 3.19,
+  "hk_sesne_18": 6.54,
+  "hk_sesne_19": 4.44,
+  "hk_sesne_20": 7.01,
+  "hk_sesne_21": 6.49,
+  "hk_sesne_22": 4.86,
+  "hk_sesne_23": 6.16,
+  "hk_sesne_24": 6.71,
+  "hk_sesne_25": 5.7,
+  "hk_sesne_26": 10.99,
   "hk_tavsan_01": 13.26,
   "hk_tavsan_02": 14.2,
   "hk_tavsan_03": 8.28,
@@ -1942,6 +3152,7 @@
   "hk_tavsan_08": 17.18,
   "hk_tavsan_09": 10.55,
   "hk_tavsan_10": 14.4,
+  "hk_uyku_01": 7.9,
   "hk_uzay_01": 14.86,
   "hk_uzay_02": 8.76,
   "hk_uzay_03": 12.41,
@@ -1953,6 +3164,16 @@
   "hk_uzay_09": 15.99,
   "hk_uzay_10": 14.23,
   "hk_uzay_11": 19.76,
+  "hk_yagmur_01": 11.58,
+  "hk_yagmur_02": 9.26,
+  "hk_yagmur_03": 12.14,
+  "hk_yagmur_04": 15.8,
+  "hk_yagmur_05": 14.95,
+  "hk_yagmur_06": 9.94,
+  "hk_yagmur_07": 11.88,
+  "hk_yagmur_08": 11.79,
+  "hk_yagmur_09": 12.5,
+  "hk_yagmur_10": 15.09,
   "pk_belki": 0.97,
   "pk_bilmiyorum": 1.13,
   "pk_bitis1": 5.11,
@@ -2065,7 +3286,11 @@
   "pk_uzgun1": 5.4,
   "pk_uzgun2": 6.34,
   "pk_uzgun3": 4.23,
-  "pk_uzgun4": 2.78
+  "pk_uzgun4": 2.78,
+  "uyku_deniz": 150.0,
+  "uyku_gece": 150.0,
+  "uyku_ninni": 102.12,
+  "uyku_yagmur": 150.0
  },
  "texts": [
   {
@@ -2111,90 +3336,6 @@
   {
    "f": "hk_uzay_11",
    "t": "Ve… Pat! Evimize indik. Ne güzel bir yolculuktu Yusuf! Uzaya gittik, Ay'a indik, yeni bir arkadaş bulduk. Seninle macera yaşamak çok güzel. Poka poka puuu!"
-  },
-  {
-   "f": "hk_tavsan_01",
-   "t": "Poka poka puuu! Yusuf, bugün ormanda yürüyüşe çıkıyoruz. Hadi yürüyelim: Tıp, tıp, tıp…"
-  },
-  {
-   "f": "hk_tavsan_02",
-   "t": "Kuşlar şarkı söylüyor: Cik cik cik! Rüzgâr esiyor: Fışşş… Ağaçlar kocaman! Sen de kollarını kaldır, ağaç gibi uzun ol!"
-  },
-  {
-   "f": "hk_tavsan_03",
-   "t": "Aaa, dinle! Bir ses geliyor… Hıçk… hıçk… Biri ağlıyor galiba. Gidip bakalım mı?"
-  },
-  {
-   "f": "hk_tavsan_04",
-   "t": "Bir çalının arkasında minicik, bembeyaz bir yavru tavşan var. Adı Pıtırcık. Annesini kaybetmiş. Hadi ona, üzülme, biz sana yardım edeceğiz, diyelim."
-  },
-  {
-   "f": "hk_tavsan_05",
-   "t": "Annesini bulmak için yola çıktık. Önce bir dereye geldik, şırıl şırıl akıyor. Taşların üstünden atlayarak geçelim: Hop! Hop! Hop!"
-  },
-  {
-   "f": "hk_tavsan_06",
-   "t": "Derenin kenarında bir ördek var. Vak vak! Ördek hanım, tavşan anneyi gördün mü? Ördek dedi ki: Vak vak! Büyük ağaca doğru gitti! Ördeğe teşekkür edelim: Teşekkürler ördek hanım!"
-  },
-  {
-   "f": "hk_tavsan_07",
-   "t": "Yolda fındık yiyen bir sincap gördük. Kıtır kıtır! Sincap kuyruğunu salladı, bize yolu gösterdi."
-  },
-  {
-   "f": "hk_tavsan_08",
-   "t": "İşte büyük ağaç! Altında kocaman, bembeyaz bir tavşan var. Pıtırcık bağırdı: Anneciğim! Sarıldılar, sarıldılar! Sen de kocaman sarılmak ister misin?"
-  },
-  {
-   "f": "hk_tavsan_09",
-   "t": "Tavşan anne dedi ki: Yavrumu bulduğunuz için çok teşekkür ederim! Ve bize kocaman, turuncu bir havuç verdi. Puku puku puku!"
-  },
-  {
-   "f": "hk_tavsan_10",
-   "t": "Yusuf, bugün çok iyi bir şey yaptın, birine yardım ettin. Seninle gurur duyuyorum! Poka poka puuu!"
-  },
-  {
-   "f": "hk_isilti_01",
-   "t": "Yusuf, şimdi sana sakin bir masal anlatacağım. Rahatça uzan. İstersen gözlerini kapatabilirsin."
-  },
-  {
-   "f": "hk_isilti_02",
-   "t": "Gökyüzünde minicik bir yıldız varmış. Adı Işıltı'ymış. Işıltı her gece pırıl pırıl parlarmış. Bir gece Işıltı esnemiş: Haaa… Uykum geldi, demiş. Ama uyumadan önce bütün hayvanlara iyi geceler demek istemiş."
-  },
-  {
-   "f": "hk_isilti_03",
-   "t": "Önce çiftliğe bakmış. İnek ahırda uyuyormuş. Işıltı fısıldamış: İyi geceler inek. İnek de yavaşça demiş: Mööö… İyi geceler."
-  },
-  {
-   "f": "hk_isilti_04",
-   "t": "Sonra kediyi görmüş. Kedi yumuşacık minderinde kıvrılmış. Mırr… mırr… İyi geceler kedicik."
-  },
-  {
-   "f": "hk_isilti_05",
-   "t": "Kuşlar yuvalarında birbirine sokulmuş. Cik… cik… İyi geceler kuşlar. Göldeki balıklar da yavaş yavaş yüzüyormuş. İyi geceler balıklar."
-  },
-  {
-   "f": "hk_isilti_06",
-   "t": "Şimdi biz de Işıltı gibi derin bir nefes alalım. Burnundan yavaşça al…"
-  },
-  {
-   "f": "hk_isilti_07",
-   "t": "Ve ağzından yavaşça ver… Fuuu…"
-  },
-  {
-   "f": "hk_isilti_08",
-   "t": "Bir kere daha. Burnundan al…"
-  },
-  {
-   "f": "hk_isilti_09",
-   "t": "Ağzından ver… Fuuu…"
-  },
-  {
-   "f": "hk_isilti_10",
-   "t": "Sonra Işıltı, Yusuf'un penceresine bakmış. Yusuf yatağında, yorganının altında, mışıl mışıl. Işıltı fısıldamış: İyi geceler Yusuf. Tatlı rüyalar."
-  },
-  {
-   "f": "hk_isilti_11",
-   "t": "Işıltı da yumuşacık bir bulutun üstüne kıvrılıp uyumuş. Gökyüzü sessizmiş. Her yer huzurluymuş. İyi geceler Yusuf."
   },
   {
    "f": "hk_oyun_01",
@@ -2291,6 +3432,729 @@
   {
    "f": "hk_gunluk_08",
    "t": "Günaydın Yusuf! Benim hâlâ uykum var… Biraz daha uyuyalım mı?"
+  },
+  {
+   "f": "hk_tavsan_01",
+   "t": "Poka poka puuu! Yusuf, bugün ormanda yürüyüşe çıkıyoruz. Hadi yürüyelim: Tıp, tıp, tıp…"
+  },
+  {
+   "f": "hk_tavsan_02",
+   "t": "Kuşlar şarkı söylüyor: Cik cik cik! Rüzgâr esiyor: Fışşş… Ağaçlar kocaman! Sen de kollarını kaldır, ağaç gibi uzun ol!"
+  },
+  {
+   "f": "hk_tavsan_03",
+   "t": "Aaa, dinle! Bir ses geliyor… Hıçk… hıçk… Biri ağlıyor galiba. Gidip bakalım mı?"
+  },
+  {
+   "f": "hk_tavsan_04",
+   "t": "Bir çalının arkasında minicik, bembeyaz bir yavru tavşan var. Adı Pıtırcık. Annesini kaybetmiş. Hadi ona, üzülme, biz sana yardım edeceğiz, diyelim."
+  },
+  {
+   "f": "hk_tavsan_05",
+   "t": "Annesini bulmak için yola çıktık. Önce bir dereye geldik, şırıl şırıl akıyor. Taşların üstünden atlayarak geçelim: Hop! Hop! Hop!"
+  },
+  {
+   "f": "hk_tavsan_06",
+   "t": "Derenin kenarında bir ördek var. Vak vak! Ördek hanım, tavşan anneyi gördün mü? Ördek dedi ki: Vak vak! Büyük ağaca doğru gitti! Ördeğe teşekkür edelim: Teşekkürler ördek hanım!"
+  },
+  {
+   "f": "hk_tavsan_07",
+   "t": "Yolda fındık yiyen bir sincap gördük. Kıtır kıtır! Sincap kuyruğunu salladı, bize yolu gösterdi."
+  },
+  {
+   "f": "hk_tavsan_08",
+   "t": "İşte büyük ağaç! Altında kocaman, bembeyaz bir tavşan var. Pıtırcık bağırdı: Anneciğim! Sarıldılar, sarıldılar! Sen de kocaman sarılmak ister misin?"
+  },
+  {
+   "f": "hk_tavsan_09",
+   "t": "Tavşan anne dedi ki: Yavrumu bulduğunuz için çok teşekkür ederim! Ve bize kocaman, turuncu bir havuç verdi. Puku puku puku!"
+  },
+  {
+   "f": "hk_tavsan_10",
+   "t": "Yusuf, bugün çok iyi bir şey yaptın, birine yardım ettin. Seninle gurur duyuyorum! Poka poka puuu!"
+  },
+  {
+   "f": "hk_isilti_01",
+   "t": "Yusuf, şimdi sana sakin bir masal anlatacağım. Rahatça uzan. İstersen gözlerini kapatabilirsin."
+  },
+  {
+   "f": "hk_isilti_02",
+   "t": "Gökyüzünde minicik bir yıldız varmış. Adı Işıltı'ymış. Işıltı her gece pırıl pırıl parlarmış. Bir gece Işıltı esnemiş: Haaa… Uykum geldi, demiş. Ama uyumadan önce bütün hayvanlara iyi geceler demek istemiş."
+  },
+  {
+   "f": "hk_isilti_03",
+   "t": "Önce çiftliğe bakmış. İnek ahırda uyuyormuş. Işıltı fısıldamış: İyi geceler inek. İnek de yavaşça demiş: Mööö… İyi geceler."
+  },
+  {
+   "f": "hk_isilti_04",
+   "t": "Sonra kediyi görmüş. Kedi yumuşacık minderinde kıvrılmış. Mırr… mırr… İyi geceler kedicik."
+  },
+  {
+   "f": "hk_isilti_05",
+   "t": "Kuşlar yuvalarında birbirine sokulmuş. Cik… cik… İyi geceler kuşlar. Göldeki balıklar da yavaş yavaş yüzüyormuş. İyi geceler balıklar."
+  },
+  {
+   "f": "hk_isilti_06",
+   "t": "Şimdi biz de Işıltı gibi derin bir nefes alalım. Burnundan yavaşça al…"
+  },
+  {
+   "f": "hk_isilti_07",
+   "t": "Ve ağzından yavaşça ver… Fuuu…"
+  },
+  {
+   "f": "hk_isilti_08",
+   "t": "Bir kere daha. Burnundan al…"
+  },
+  {
+   "f": "hk_isilti_09",
+   "t": "Ağzından ver… Fuuu…"
+  },
+  {
+   "f": "hk_isilti_10",
+   "t": "Sonra Işıltı, Yusuf'un penceresine bakmış. Yusuf yatağında, yorganının altında, mışıl mışıl. Işıltı fısıldamış: İyi geceler Yusuf. Tatlı rüyalar."
+  },
+  {
+   "f": "hk_isilti_11",
+   "t": "Işıltı da yumuşacık bir bulutun üstüne kıvrılıp uyumuş. Gökyüzü sessizmiş. Her yer huzurluymuş. İyi geceler Yusuf."
+  },
+  {
+   "f": "hk_denizalti_01",
+   "t": "Poka poka puuu! Yusuf, bugün deniz kenarındayız. Dalgaları dinle: Şşşaa… şşşaa…"
+  },
+  {
+   "f": "hk_denizalti_02",
+   "t": "Bak, kumların üstünde sarı, yuvarlak bir denizaltı var! Hadi içine girelim. Hazır mısın?"
+  },
+  {
+   "f": "hk_denizalti_03",
+   "t": "Kapağı kapattık, düğmeye bastık… Çıt! Ve suyun altına iniyoruz! Blup, blup, blup!"
+  },
+  {
+   "f": "hk_denizalti_04",
+   "t": "Camdan dışarı bak! Bir sürü balık var: kırmızı balıklar, sarı balıklar, mavi balıklar! Yusuf, sen en çok hangi renk balığı sevdin?"
+  },
+  {
+   "f": "hk_denizalti_05",
+   "t": "Aaa, kocaman bir ahtapot! Sekiz kolu var ve bize el sallıyor. Hadi kollarını sayalım: bir, iki, üç, dört, beş, altı, yedi, sekiz! Sen de ahtapota el salla!"
+  },
+  {
+   "f": "hk_denizalti_06",
+   "t": "Şimdi de bir kaplumbağa geçiyor. Yavaş, yavaş, çok yavaş yüzüyor. Sen de kaplumbağa gibi kollarını yavaşça sallar mısın?"
+  },
+  {
+   "f": "hk_denizalti_07",
+   "t": "Kumların arasında minicik bir deniz yıldızı var. Adı Pırıl. Pırıl ağlıyor: Evimi bulamıyorum, diyor. Ona yardım edelim mi?"
+  },
+  {
+   "f": "hk_denizalti_08",
+   "t": "Pırıl'ın evi kırmızı mercanların yanındaymış. Denizaltıyla yavaşça gidiyoruz. Blup, blup…"
+  },
+  {
+   "f": "hk_denizalti_09",
+   "t": "İşte kırmızı mercanlar! Pırıl'ın annesi orada bekliyor. Pırıl evine kavuştu! Sevinçten parıl parıl parlıyorlar!"
+  },
+  {
+   "f": "hk_denizalti_10",
+   "t": "Eve dönme vakti. Düğmeye bastık, yukarı çıkıyoruz. Ve işte, yine deniz kenarındayız!"
+  },
+  {
+   "f": "hk_denizalti_11",
+   "t": "Yusuf, bugün denizin altında bir arkadaşa yardım ettin. Ne kadar iyi kalplisin! Poka poka puuu!"
+  },
+  {
+   "f": "hk_ciftlik_01",
+   "t": "Ü-ürü-üüü! Günaydın Yusuf! Bugün çiftlikteyiz. Horoz bizi uyandırdı. Sen de horoz gibi ötebilir misin?"
+  },
+  {
+   "f": "hk_ciftlik_02",
+   "t": "Aferin! Bak, Ali Dede traktörüyle geliyor: Tıkı tıkı tık! Merhaba Ali Dede! Hadi traktöre binelim!"
+  },
+  {
+   "f": "hk_ciftlik_03",
+   "t": "Önce tavuk kümesine gidiyoruz. Gıt gıt gıdak! Bak, minicik sarı civcivler! Cik cik! Hadi civcivleri sayalım: bir, iki, üç, dört, beş!"
+  },
+  {
+   "f": "hk_ciftlik_04",
+   "t": "Şimdi ahıra gidelim. Orada kocaman, benekli bir inek var. İnek nasıl ses çıkarır? Sen yapar mısın?"
+  },
+  {
+   "f": "hk_ciftlik_05",
+   "t": "Mööö! Aferin! İnek bize günaydın dedi. İneğin sütünden yoğurt yapılır. Sen yoğurt sever misin?"
+  },
+  {
+   "f": "hk_ciftlik_06",
+   "t": "Aaa, bir ses! İi-aa! Bu, eşek Boncuk. Ama Boncuk biraz üzgün. Hasır şapkasını kaybetmiş! Hadi şapkayı arayalım!"
+  },
+  {
+   "f": "hk_ciftlik_07",
+   "t": "Samanların arasına baktık… yok! Traktörün arkasına baktık… yok! Göle gidelim."
+  },
+  {
+   "f": "hk_ciftlik_08",
+   "t": "Gölde ördekler yüzüyor. Vak vak! Bak, bir ördek yavrusu şapkanın içinde oturuyor! Şapka kayık olmuş! Puku puku puku!"
+  },
+  {
+   "f": "hk_ciftlik_09",
+   "t": "Ördek yavrusu şapkayı geri verdi. Boncuk çok sevindi: İi-aa! Teşekkür ederim! dedi."
+  },
+  {
+   "f": "hk_ciftlik_10",
+   "t": "Akşam oldu, güneş batıyor. Hayvanlar uyuyor. Hadi hepsine iyi geceler diyelim: İyi geceler tavuklar! İyi geceler inek! İyi geceler Boncuk!"
+  },
+  {
+   "f": "hk_ciftlik_11",
+   "t": "Yusuf, çiftlikte çok güzel bir gün geçirdik. Seni çok seviyorum! Poka poka puuu!"
+  },
+  {
+   "f": "hk_yagmur_01",
+   "t": "Poka poka puuu! Yusuf, dinle… Şıp, şıp, şıp… Dışarıda yağmur yağıyor!"
+  },
+  {
+   "f": "hk_yagmur_02",
+   "t": "Ben biraz üzüldüm, dışarıda oynamak istiyordum. Ama aklıma bir fikir geldi! Hadi yağmurluklarımızı ve çizmelerimizi giyelim!"
+  },
+  {
+   "f": "hk_yagmur_03",
+   "t": "Önce yağmurluk. Fermuarı kapattık. Sonra çizmeler: sağ ayak, sol ayak! Sen de çizmelerini giyer misin?"
+  },
+  {
+   "f": "hk_yagmur_04",
+   "t": "Kapıyı açtık ve dışarı çıktık. Yağmur damlaları başımıza düşüyor: şıp, şıp, şıp! Sen de parmaklarınla yağmur yap: şıp, şıp, şıp!"
+  },
+  {
+   "f": "hk_yagmur_05",
+   "t": "Aaa, kocaman bir su birikintisi! Hadi içine zıplayalım! Bir, iki, üç… Şlap! Şlap! Puku puku puku!"
+  },
+  {
+   "f": "hk_yagmur_06",
+   "t": "Bir yaprağın altında minik bir salyangoz var. Adı Yavaşçık. Sırtında evini taşıyor. Hadi Yavaşçık'a merhaba de!"
+  },
+  {
+   "f": "hk_yagmur_07",
+   "t": "Yavaşçık dedi ki: Ben yağmuru çok severim! Yağmur yağınca çiçekler ve ağaçlar su içer, büyür. Sen su içmeyi sever misin?"
+  },
+  {
+   "f": "hk_yagmur_08",
+   "t": "Bak, yağmur yavaş yavaş duruyor… Güneş çıktı! Gökyüzünde kocaman bir gökkuşağı var! Gökkuşağında hangi renkler var Yusuf?"
+  },
+  {
+   "f": "hk_yagmur_09",
+   "t": "Kırmızı, turuncu, sarı, yeşil, mavi, mor! Ne kadar güzel! Kuşlar da şarkı söylemeye başladı."
+  },
+  {
+   "f": "hk_yagmur_10",
+   "t": "Eve döndük, çizmelerimizi çıkardık. Yusuf, yağmurlu günler de çok eğlenceliymiş, değil mi? Poka poka puuu!"
+  },
+  {
+   "f": "hk_sesne_01",
+   "t": "Yeni bir oyun! Adı: Bu ses ne? Ben sana bir ses dinleteceğim, sen de ne olduğunu bileceksin. Kulaklarını aç Yusuf! Poka poka puuu!"
+  },
+  {
+   "f": "hk_sesne_02",
+   "t": "Dinle bakalım Yusuf, bu ne sesi?"
+  },
+  {
+   "f": "hk_sesne_03",
+   "t": "Bu bir tren! Çuf çuf çuf! Raylarda gidiyor!"
+  },
+  {
+   "f": "hk_sesne_04",
+   "t": "Şşş… Bu sesi duydun mu?"
+  },
+  {
+   "f": "hk_sesne_05",
+   "t": "Bu bir uçak! Gökyüzünde uçuyor! Vıııın!"
+  },
+  {
+   "f": "hk_sesne_06",
+   "t": "Kulaklar hazır mı? Bu ne sesi?"
+  },
+  {
+   "f": "hk_sesne_07",
+   "t": "Düt düt! Bu bir araba kornası! Çekil yoldan diyor!"
+  },
+  {
+   "f": "hk_sesne_08",
+   "t": "Hmm, bu ses nereden geliyor?"
+  },
+  {
+   "f": "hk_sesne_09",
+   "t": "Bu bir gemi! Denizde yüzüyor! Düüüt!"
+  },
+  {
+   "f": "hk_sesne_10",
+   "t": "Dinle bakalım Yusuf, bu ne sesi?"
+  },
+  {
+   "f": "hk_sesne_11",
+   "t": "Zırr zırr! Bu bir bisiklet zili! Dikkat, bisiklet geliyor!"
+  },
+  {
+   "f": "hk_sesne_12",
+   "t": "Şşş… Bu sesi duydun mu?"
+  },
+  {
+   "f": "hk_sesne_13",
+   "t": "Ding dong! Bu kapı zili! Kim geldi acaba?"
+  },
+  {
+   "f": "hk_sesne_14",
+   "t": "Kulaklar hazır mı? Bu ne sesi?"
+  },
+  {
+   "f": "hk_sesne_15",
+   "t": "Biri kapıyı çalıyor! Tak tak tak! Kim o?"
+  },
+  {
+   "f": "hk_sesne_16",
+   "t": "Hmm, bu ses nereden geliyor?"
+  },
+  {
+   "f": "hk_sesne_17",
+   "t": "Tik tak, tik tak! Bu bir saat!"
+  },
+  {
+   "f": "hk_sesne_18",
+   "t": "Dinle bakalım Yusuf, bu ne sesi?"
+  },
+  {
+   "f": "hk_sesne_19",
+   "t": "Şırıl şırıl! Bu su sesi! Bardağa su dolduruyoruz!"
+  },
+  {
+   "f": "hk_sesne_20",
+   "t": "Şşş… Bu sesi duydun mu?"
+  },
+  {
+   "f": "hk_sesne_21",
+   "t": "Biri horluyor! Horr, horr! Puku puku puku!"
+  },
+  {
+   "f": "hk_sesne_22",
+   "t": "Kulaklar hazır mı? Bu ne sesi?"
+  },
+  {
+   "f": "hk_sesne_23",
+   "t": "Bu bir fil! Hortumunu kaldırıp böyle bağırıyor:"
+  },
+  {
+   "f": "hk_sesne_24",
+   "t": "Hmm, bu ses nereden geliyor?"
+  },
+  {
+   "f": "hk_sesne_25",
+   "t": "Bu bir eşek! İi-aa, i-aa!"
+  },
+  {
+   "f": "hk_sesne_26",
+   "t": "Oyun bitti! Bütün sesleri dinledin! Senin kulakların çok iyi duyuyor Yusuf! Puku puku puku!"
+  },
+  {
+   "f": "hk_hareket_01",
+   "t": "Hareket zamanı! Bu oyunun adı: Pokapu diyor ki! Ben ne dersem, sen onu yapacaksın. Ayağa kalk Yusuf! Hazır mısın? Poka poka puuu!"
+  },
+  {
+   "f": "hk_hareket_02",
+   "t": "Pokapu diyor ki: Tavşan gibi zıpla! Hop, hop, hop!"
+  },
+  {
+   "f": "hk_hareket_03",
+   "t": "Aferin Yusuf!"
+  },
+  {
+   "f": "hk_hareket_04",
+   "t": "Pokapu diyor ki: Kendi etrafında dön! Döööön!"
+  },
+  {
+   "f": "hk_hareket_05",
+   "t": "Harikasın!"
+  },
+  {
+   "f": "hk_hareket_06",
+   "t": "Pokapu diyor ki: Ellerini çırp! Şak, şak, şak!"
+  },
+  {
+   "f": "hk_hareket_07",
+   "t": "Süper hareket!"
+  },
+  {
+   "f": "hk_hareket_08",
+   "t": "Pokapu diyor ki: Kollarını aç, uçak ol! Uç, uç, uç!"
+  },
+  {
+   "f": "hk_hareket_09",
+   "t": "Çok güzel yaptın!"
+  },
+  {
+   "f": "hk_hareket_10",
+   "t": "Pokapu diyor ki: Fil gibi güm güm yürü! Güm, güm, güm!"
+  },
+  {
+   "f": "hk_hareket_11",
+   "t": "Aferin Yusuf!"
+  },
+  {
+   "f": "hk_hareket_12",
+   "t": "Pokapu diyor ki: Kurbağa gibi zıpla! Vırak vırak!"
+  },
+  {
+   "f": "hk_hareket_13",
+   "t": "Harikasın!"
+  },
+  {
+   "f": "hk_hareket_14",
+   "t": "Pokapu diyor ki: Tren ol, çuf çuf çuf yürü!"
+  },
+  {
+   "f": "hk_hareket_15",
+   "t": "Süper hareket!"
+  },
+  {
+   "f": "hk_hareket_16",
+   "t": "Pokapu diyor ki: Kollarını kaldır, yıldızlara uzan! Uzan, uzan!"
+  },
+  {
+   "f": "hk_hareket_17",
+   "t": "Çok güzel yaptın!"
+  },
+  {
+   "f": "hk_hareket_18",
+   "t": "Pokapu diyor ki: Ağaç ol, rüzgarda sallan! Sağa, sola…"
+  },
+  {
+   "f": "hk_hareket_19",
+   "t": "Aferin Yusuf!"
+  },
+  {
+   "f": "hk_hareket_20",
+   "t": "Pokapu diyor ki: Şimdi heykel ol! Hiç kıpırdama!"
+  },
+  {
+   "f": "hk_hareket_21",
+   "t": "Tamam, çözüldün! Puku puku puku!"
+  },
+  {
+   "f": "hk_hareket_22",
+   "t": "Çok güzel hareket ettin! Şimdi yere otur. Derin bir nefes al… ve ver. Bir daha: nefes al… ve ver. Aferin Yusuf! Poka poka puuu!"
+  },
+  {
+   "f": "hk_uyku_01",
+   "t": "İyi geceler Yusuf. Şimdi gözlerini kapat ve dinle… Ben de buradayım, yanındayım. Tatlı rüyalar, Yusuf."
   }
- ]
+ ],
+ "uyku": {
+  "sesler": [
+   {
+    "n": "🌧️ Yağmur",
+    "f": "uyku_yagmur"
+   },
+   {
+    "n": "🌊 Deniz",
+    "f": "uyku_deniz"
+   },
+   {
+    "n": "🦗 Gece",
+    "f": "uyku_gece"
+   },
+   {
+    "n": "🎵 Ninni",
+    "f": "uyku_ninni"
+   }
+  ],
+  "dk": [
+   15,
+   30,
+   45
+  ],
+  "giris": "hk_uyku_01",
+  "masal": "isilti"
+ },
+ "h": {
+  "bg_ciftlik_80": "99fef16fa76b",
+  "bg_deniz_70": "0bb7cd8b554a",
+  "bg_denizalti_70": "b1100c6d5fbd",
+  "bg_dere_60": "9f87477afd7b",
+  "bg_kus_sabah_60": "2201211b6975",
+  "bg_orman": "cfe0d8604b85",
+  "bg_yagmur_70": "1cb7d90ce2bc",
+  "fx_alkis": "08590ee3cf94",
+  "fx_ari": "0f2fdbb10bf4",
+  "fx_aslan": "11a48abee59f",
+  "fx_at": "5799f8279646",
+  "fx_baykus": "033f24a2b3c7",
+  "fx_bisiklet_zili": "1c46542f9653",
+  "fx_civciv": "00b6752f28ef",
+  "fx_esek": "04ce15013096",
+  "fx_fil": "48906010a017",
+  "fx_gemi": "c81224d7219d",
+  "fx_horlama": "66fd47e5c423",
+  "fx_horoz": "186f9635fb3c",
+  "fx_inek": "7d50c7106563",
+  "fx_kapi_vurma": "4876f19791e3",
+  "fx_kapi_zili": "5b4f3f4bda23",
+  "fx_kedi": "a816503cda96",
+  "fx_kopek": "16eb8fd5a147",
+  "fx_korna": "5ec3fd719a6d",
+  "fx_koyun": "37184f3017ca",
+  "fx_kurbaga": "67fb6f982afe",
+  "fx_ordek": "4e08bb879600",
+  "fx_saat": "a9c8ae73e0c6",
+  "fx_su_dokme": "7fa122accbaa",
+  "fx_tren_gecis": "ebd7eac2e8e4",
+  "fx_ucak": "75bfbd5605ca",
+  "hk_ciftlik_01": "7173f60b86c0",
+  "hk_ciftlik_02": "83e79645f473",
+  "hk_ciftlik_03": "c2fdca36e203",
+  "hk_ciftlik_04": "cbe2ee115e91",
+  "hk_ciftlik_05": "0c3e341a4eca",
+  "hk_ciftlik_06": "1fd7aa2457fd",
+  "hk_ciftlik_07": "313a193ef455",
+  "hk_ciftlik_08": "cfb3df73718a",
+  "hk_ciftlik_09": "d7d6b43b449a",
+  "hk_ciftlik_10": "41139c562845",
+  "hk_ciftlik_11": "1746ace9ae5d",
+  "hk_denizalti_01": "8836f0578fbe",
+  "hk_denizalti_02": "0e8a72225090",
+  "hk_denizalti_03": "f8a5a1193a53",
+  "hk_denizalti_04": "1903d6e3e91c",
+  "hk_denizalti_05": "5153b0512637",
+  "hk_denizalti_06": "2596ec886166",
+  "hk_denizalti_07": "2a2488065f29",
+  "hk_denizalti_08": "09a054156faf",
+  "hk_denizalti_09": "005ba816ef01",
+  "hk_denizalti_10": "d14053d9dab9",
+  "hk_denizalti_11": "c977431eab31",
+  "hk_gunluk_01": "59c76488f4f4",
+  "hk_gunluk_02": "5a6ae9a7857e",
+  "hk_gunluk_03": "a004ad2ca991",
+  "hk_gunluk_04": "6fc8a733a2db",
+  "hk_gunluk_05": "f53676582e40",
+  "hk_gunluk_06": "4e54cf7ed040",
+  "hk_gunluk_07": "dc51c5e0ff14",
+  "hk_gunluk_08": "c4e6401d3815",
+  "hk_hareket_01": "0c36c5a6e8a8",
+  "hk_hareket_02": "04573ebe0b78",
+  "hk_hareket_03": "81a9323879a4",
+  "hk_hareket_04": "60b33dfabdc9",
+  "hk_hareket_05": "a4f6a756321b",
+  "hk_hareket_06": "47bad1b90f22",
+  "hk_hareket_07": "084bdab27f66",
+  "hk_hareket_08": "982eb40165c8",
+  "hk_hareket_09": "9cab1c48930a",
+  "hk_hareket_10": "48ea8224eb7d",
+  "hk_hareket_11": "f96825ee934d",
+  "hk_hareket_12": "0fc5c2e84c13",
+  "hk_hareket_13": "d566a4ff4e75",
+  "hk_hareket_14": "72c8580efc3d",
+  "hk_hareket_15": "8f95d1f2646c",
+  "hk_hareket_16": "9a78d6588085",
+  "hk_hareket_17": "159f480b62d2",
+  "hk_hareket_18": "03df80f77726",
+  "hk_hareket_19": "112e3629bee7",
+  "hk_hareket_20": "8a8d9add72c5",
+  "hk_hareket_21": "89f0d8f40496",
+  "hk_hareket_22": "d1f770dc0150",
+  "hk_isilti_01": "3173ffd2c277",
+  "hk_isilti_02": "c8e51bb353e4",
+  "hk_isilti_03": "eba929cd3ee4",
+  "hk_isilti_04": "c318506b2d66",
+  "hk_isilti_05": "3227af33fa75",
+  "hk_isilti_06": "ef2ba8ce1a35",
+  "hk_isilti_07": "60df80f90196",
+  "hk_isilti_08": "553786c38c3a",
+  "hk_isilti_09": "695839babbd8",
+  "hk_isilti_10": "0b1e471267a4",
+  "hk_isilti_11": "c6623c17301e",
+  "hk_oyun_01": "ae408799e56e",
+  "hk_oyun_02": "f91c4b0d8b2d",
+  "hk_oyun_03": "f37f09345ba0",
+  "hk_oyun_04": "33845ed73cb6",
+  "hk_oyun_05": "6575e9028429",
+  "hk_oyun_06": "3da9f4a1a5b1",
+  "hk_oyun_07": "d53fb55c7071",
+  "hk_oyun_08": "a640f3866bb7",
+  "hk_oyun_09": "ed74efd612f2",
+  "hk_oyun_10": "6ea935338da9",
+  "hk_oyun_11": "b74d791333f4",
+  "hk_oyun_12": "69965f449212",
+  "hk_oyun_13": "292acd4f123b",
+  "hk_oyun_14": "965b069b6bd4",
+  "hk_oyun_15": "b981224e61b8",
+  "hk_oyun_16": "2082f152e30c",
+  "hk_sesne_01": "746580f68a31",
+  "hk_sesne_02": "e7726712dd29",
+  "hk_sesne_03": "d0224c6e520f",
+  "hk_sesne_04": "dca8dbd738a4",
+  "hk_sesne_05": "a66667f32c71",
+  "hk_sesne_06": "26e55810216a",
+  "hk_sesne_07": "6e14d997b0cf",
+  "hk_sesne_08": "51c3821a3252",
+  "hk_sesne_09": "70f7b68066a7",
+  "hk_sesne_10": "f1b80fdc0fb3",
+  "hk_sesne_11": "81fc736f7be6",
+  "hk_sesne_12": "7fabff463f29",
+  "hk_sesne_13": "ba031d66a71b",
+  "hk_sesne_14": "971bce20f3e2",
+  "hk_sesne_15": "0f1233d72ba0",
+  "hk_sesne_16": "ab54f3736bd0",
+  "hk_sesne_17": "7b6c38959462",
+  "hk_sesne_18": "426ee7b56351",
+  "hk_sesne_19": "4efc35628332",
+  "hk_sesne_20": "a106b9c95ff0",
+  "hk_sesne_21": "fa685e543b4d",
+  "hk_sesne_22": "fefee2a93967",
+  "hk_sesne_23": "532430dc1958",
+  "hk_sesne_24": "3e1637c70a4b",
+  "hk_sesne_25": "403611347b6f",
+  "hk_sesne_26": "1a4a448b5bf1",
+  "hk_tavsan_01": "3574a2ce0d69",
+  "hk_tavsan_02": "c03f9b9a5062",
+  "hk_tavsan_03": "d7396815d7e5",
+  "hk_tavsan_04": "c2509cab79d9",
+  "hk_tavsan_05": "a2657d4df615",
+  "hk_tavsan_06": "ceb88541d09f",
+  "hk_tavsan_07": "abdf7519069a",
+  "hk_tavsan_08": "c42bde550940",
+  "hk_tavsan_09": "70c334f3a3e4",
+  "hk_tavsan_10": "711b26cdb860",
+  "hk_uyku_01": "1de392590153",
+  "hk_uzay_01": "060956a87af0",
+  "hk_uzay_02": "8c98793147f1",
+  "hk_uzay_03": "f3fa76676216",
+  "hk_uzay_04": "ee5e4f30d102",
+  "hk_uzay_05": "7d10a9ce3502",
+  "hk_uzay_06": "89eb7e5acb85",
+  "hk_uzay_07": "60b77817a9ca",
+  "hk_uzay_08": "335beef21117",
+  "hk_uzay_09": "b93a343f8efe",
+  "hk_uzay_10": "ca1271b80144",
+  "hk_uzay_11": "170a06a32572",
+  "hk_yagmur_01": "1597a4deff13",
+  "hk_yagmur_02": "a8de200056fc",
+  "hk_yagmur_03": "d5f388e3b404",
+  "hk_yagmur_04": "b291f7120f9e",
+  "hk_yagmur_05": "acb618c6a040",
+  "hk_yagmur_06": "3d2ce54c4d2e",
+  "hk_yagmur_07": "0b01fa6ab588",
+  "hk_yagmur_08": "37964d7ef348",
+  "hk_yagmur_09": "dc9b8016c885",
+  "hk_yagmur_10": "7114f534956c",
+  "pk_belki": "332bfab6c512",
+  "pk_bilmiyorum": "457864c7e0fa",
+  "pk_bitis1": "e1849ab3d7cb",
+  "pk_bitis2": "907b5268a92b",
+  "pk_dusun": "f760158caff4",
+  "pk_evet": "4446281af22d",
+  "pk_gorusuruz": "44962431e6fc",
+  "pk_gunaydin_evet": "0bf6357ed246",
+  "pk_gunaydin_hayir": "4b67b1e80f49",
+  "pk_h_ari_cevap": "3d3447255875",
+  "pk_h_ari_ipucu": "aac58747fb91",
+  "pk_h_ari_soru": "0cac3c4cc225",
+  "pk_h_ari_tahmin": "ef9269528cbd",
+  "pk_h_aslan_cevap": "e3cc79332e32",
+  "pk_h_aslan_ipucu": "7478a2d6bf84",
+  "pk_h_aslan_soru": "d030dc5623c1",
+  "pk_h_aslan_tahmin": "9aa4a0b4d737",
+  "pk_h_at_cevap": "ff7aeee4824e",
+  "pk_h_at_ipucu": "5421765b4444",
+  "pk_h_at_soru": "149bc53ee493",
+  "pk_h_at_tahmin": "da289f088971",
+  "pk_h_baykus_cevap": "509a70cc8335",
+  "pk_h_baykus_ipucu": "b16d563cce1d",
+  "pk_h_baykus_soru": "38853b0e25b3",
+  "pk_h_baykus_tahmin": "c5d892699997",
+  "pk_h_civciv_cevap": "dbc9d24c5838",
+  "pk_h_civciv_ipucu": "dc7ba0a67c3f",
+  "pk_h_civciv_soru": "0453005a7a11",
+  "pk_h_civciv_tahmin": "344de3714dee",
+  "pk_h_horoz_cevap": "a53f32d8af22",
+  "pk_h_horoz_ipucu": "15ffd527abf5",
+  "pk_h_horoz_soru": "937ed5f873a1",
+  "pk_h_horoz_tahmin": "dc044f5ae0d5",
+  "pk_h_inek_cevap": "8fbc2ae87d56",
+  "pk_h_inek_ipucu": "3b5e4da28005",
+  "pk_h_inek_soru": "76b1e074e249",
+  "pk_h_inek_tahmin": "8b2db6232ded",
+  "pk_h_kedi_cevap": "93c2948207cb",
+  "pk_h_kedi_ipucu": "3f86634dc77d",
+  "pk_h_kedi_soru": "85fc62735ec8",
+  "pk_h_kedi_tahmin": "c4794666c197",
+  "pk_h_kopek_cevap": "2d1b6997878e",
+  "pk_h_kopek_ipucu": "062b0d1754a8",
+  "pk_h_kopek_soru": "9742b716eb8b",
+  "pk_h_kopek_tahmin": "75638e62d125",
+  "pk_h_koyun_cevap": "539bcb299c4d",
+  "pk_h_koyun_ipucu": "227ae49b8eb4",
+  "pk_h_koyun_soru": "e5ae576b5b08",
+  "pk_h_koyun_tahmin": "2601d8635d86",
+  "pk_h_kurbaga_cevap": "f9e0a0e7a5d0",
+  "pk_h_kurbaga_ipucu": "97206ac52128",
+  "pk_h_kurbaga_soru": "e7854681eef7",
+  "pk_h_kurbaga_tahmin": "ea7f0943d14c",
+  "pk_h_ordek_cevap": "4749e01f503c",
+  "pk_h_ordek_ipucu": "9c6c383a3bc7",
+  "pk_h_ordek_soru": "9e9e2280e999",
+  "pk_h_ordek_tahmin": "142560584706",
+  "pk_hayir": "2be2c21017ed",
+  "pk_hosgeldin": "978165c2d34d",
+  "pk_iyigeceler": "451aba854387",
+  "pk_lutfen": "20178516e61d",
+  "pk_nasilsin": "fcb70d331340",
+  "pk_okul01": "c8bcd837a386",
+  "pk_okul02": "a9054578c778",
+  "pk_okul03": "bd5e912d0fae",
+  "pk_okul04": "82a25f1937df",
+  "pk_okul05": "23f84be8561d",
+  "pk_okul06": "b1b9e1d7d24d",
+  "pk_okul07": "7f5a6beb78dc",
+  "pk_okul08": "a1cebb8a9b52",
+  "pk_okul09": "07a929284dab",
+  "pk_okul10": "6796ffbc3092",
+  "pk_okul11": "c07b6c41db0f",
+  "pk_oyun_sira": "1a024f338695",
+  "pk_ozur": "7957a904724a",
+  "pk_rica": "7389db74009d",
+  "pk_sayi01": "fb7d99a22fc3",
+  "pk_sayi02": "a877be2e1542",
+  "pk_sayi03": "eccb623d47c5",
+  "pk_sayi04": "f81d1df7e912",
+  "pk_sayi05": "63d5f2b5a6c8",
+  "pk_sayi06": "ff322caad674",
+  "pk_sayi07": "abdbd51f0429",
+  "pk_sayi08": "072f618610fa",
+  "pk_sayi09": "6a2269fd35cf",
+  "pk_sayi10": "dd6c448f0ded",
+  "pk_sayi11": "3643be6b98e6",
+  "pk_sayi12": "0ad8f6c6609c",
+  "pk_sayi13": "dc9bf6d106a8",
+  "pk_sayi14": "9acb757eb234",
+  "pk_sayi15": "1b0dd7544a94",
+  "pk_sayi16": "6e625fd019f2",
+  "pk_sayi17": "7ecb7c4ef0c1",
+  "pk_sayi18": "7e9da0c7fea8",
+  "pk_sayi19": "da73bdf0b942",
+  "pk_sayi20": "4598a6145e63",
+  "pk_sayi_basla": "2e56fb0e5d96",
+  "pk_sayi_bitis": "9749421a1fe1",
+  "pk_sayi_hepsi": "a69428a4a810",
+  "pk_tabii": "b68c10cda1b9",
+  "pk_tanitim": "f2d874f49473",
+  "pk_tepki1": "76e9bad8381f",
+  "pk_tepki2": "8b38355e5e4a",
+  "pk_tepki3": "f617ef6c2c9e",
+  "pk_tepki4": "8554fab6a857",
+  "pk_tepki5": "b308ef9fc0e9",
+  "pk_tepki6": "38b8005b4e98",
+  "pk_tepki7": "a7fe7a9c509f",
+  "pk_tesekkur": "4779b11b11b1",
+  "pk_uzgun1": "4ee5ae3fb973",
+  "pk_uzgun2": "a71bc761c0c7",
+  "pk_uzgun3": "863efccf7216",
+  "pk_uzgun4": "f3579120db20",
+  "uyku_deniz": "c9889dba876e",
+  "uyku_gece": "57a2272df0e1",
+  "uyku_ninni": "7bf26c9b0811",
+  "uyku_yagmur": "c5e081f67b71"
+ }
 }

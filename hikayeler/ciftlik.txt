@@ -1,0 +1,26 @@
+id: ciftlik
+baslik: 🐔 Çiftlikte bir gün
+
+[ortam: amb_ciftlik %80]
+> {fx_horoz >} Ü-ürü-üüü! Günaydın Yusuf! Bugün çiftlikteyiz. Horoz bizi uyandırdı. Sen de horoz gibi ötebilir misin?
+? 4
+> Aferin! Bak, Ali Dede traktörüyle geliyor: {fx_traktor 4s} Tıkı tıkı tık! Merhaba Ali Dede! Hadi traktöre binelim!
+~ 1
+> Önce tavuk kümesine gidiyoruz. {fx_tavuk %80} Gıt gıt gıdak! Bak, minicik sarı civcivler! {fx_civciv %80} Cik cik! Hadi civcivleri sayalım: bir, iki, üç, dört, beş!
+~ 2
+> Şimdi ahıra gidelim. Orada kocaman, benekli bir inek var. İnek nasıl ses çıkarır? Sen yapar mısın?
+? 4
+> {fx_inek >} Mööö! Aferin! İnek bize günaydın dedi. İneğin sütünden yoğurt yapılır. Sen yoğurt sever misin?
+? 4
+> Aaa, bir ses! {fx_esek 2.5s >} İi-aa! Bu, eşek Boncuk. Ama Boncuk biraz üzgün. Hasır şapkasını kaybetmiş! Hadi şapkayı arayalım!
+~ 1
+> Samanların arasına baktık… {fx_yaprak %70} yok! Traktörün arkasına baktık… yok! Göle gidelim.
+~ 1
+> Gölde ördekler yüzüyor. {fx_ordek >} Vak vak! Bak, bir ördek yavrusu şapkanın içinde oturuyor! Şapka kayık olmuş! Puku puku puku!
+~ 1
+> Ördek yavrusu şapkayı geri verdi. Boncuk çok sevindi: {fx_esek %60 2s >} İi-aa! Teşekkür ederim! dedi. {fx_parilti %70}
+~ 1
+[ortam: amb_gece %60]
+> Akşam oldu, güneş batıyor. Hayvanlar uyuyor. Hadi hepsine iyi geceler diyelim: İyi geceler tavuklar! İyi geceler inek! İyi geceler Boncuk!
+~ 3
+> Yusuf, çiftlikte çok güzel bir gün geçirdik. Seni çok seviyorum! Poka poka puuu! {fx_alkis %70}

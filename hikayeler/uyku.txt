@@ -1,0 +1,5 @@
+id: uyku
+baslik: (uyku modu)
+
+# Uyku modunun girişi; ardından seçilen uyku sesi çalar.
+> İyi geceler Yusuf. Şimdi gözlerini kapat ve dinle… Ben de buradayım, yanındayım. Tatlı rüyalar, Yusuf.

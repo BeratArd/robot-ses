@@ -4,6 +4,7 @@ Hepsi [Freesound](https://freesound.org)'dan seçilmiş **CC0 (kamu malı)** kay
 Seçimde bir ses-tanıma modeliyle (CLAP) içerik doğrulandı, açıklamalar okunup taklit/sentetik kayıtlar elendi;
 en iyi bölüm kesildi, uğultu azaltıldı, seviye eşitlendi (efektler ≈ -18 LUFS, ortamlar ≈ -22 LUFS ve kesintisiz döngü).
 `amb_` ile başlayanlar ortam sesidir (hikayede `[ortam: ...]`), `fx_` ile başlayanlar tek efekttir (`{fx_...}`).
+`uyku_` ile başlayanlar uyku modunun 2–3 dakikalık kesintisiz döngüleridir (müzik kutusu ninnisi: Brahms, kamu malı beste).
 
 | Ad | Ne | Süre | Kaynak | Kaydeden |
 |---|---|---|---|---|
@@ -85,3 +86,13 @@ en iyi bölüm kesildi, uğultu azaltıldı, seviye eşitlendi (efektler ≈ -18
 | `fx_ding` | Zil, ding | 1.8 sn | [desk bell center.mp3](https://freesound.org/people/tonmayster/sounds/685111/) | tonmayster |
 | `fx_ksilofon` | Ksilofon | 3.0 sn | [fun with fisher price xlophone.wav](https://freesound.org/people/jcookvoice/sounds/609387/) | jcookvoice |
 | `fx_muzik_kutusu` | Müzik kutusu | 8.8 sn | [Swan Lake, Tiny Keychain Music Box (Loopable).fl](https://freesound.org/people/Rolly-SFX/sounds/485516/) | Rolly-SFX |
+| `amb_uzay_gemi` | Uzay gemisi içi (yumuşak uğultu) | 24.0 sn | [Spaceship Ambience](https://freesound.org/people/PotatokingXII/sounds/443499/) | PotatokingXII |
+| `amb_uzay_yildiz` | Pırıltılı yıldızlar (rüzgâr çanları) | 40.0 sn | [Tree Tone Wind Chimes Bells Drifting over a Soft Synthetic Breeze - Minor Scale](https://freesound.org/people/bassimat/sounds/867565/) | bassimat |
+| `fx_kabarcik` | Su kabarcıkları | 3.5 sn | [Bubble Long Sequence.wav](https://freesound.org/people/murraysortz/sounds/192491/) | murraysortz |
+| `fx_dalga` | Dalga | 6.3 sn | [Waves breaking on beach](https://freesound.org/people/tristan.martini/sounds/587107/) | tristan.martini |
+| `fx_traktor` | Traktör | 6.3 sn | [tractor idling](https://freesound.org/people/videog/sounds/149193/) | videog |
+| `fx_birikinti` | Su birikintisine zıplama | 2.1 sn | [JumpIntoPuddle.wav](https://freesound.org/people/wildtofurkey/sounds/506526/) | wildtofurkey |
+| `uyku_yagmur` | Uyku: kiremitte yağmur | 150.0 sn | [Soft rain on a tile roof](https://freesound.org/people/richwise/sounds/466241/) | richwise |
+| `uyku_deniz` | Uyku: sakin dalgalar | 150.0 sn | [Calm ocean waves](https://freesound.org/people/SamsterBirdies/sounds/578524/) | SamsterBirdies |
+| `uyku_gece` | Uyku: gece cırcır böcekleri | 150.0 sn | [Crickets At Night - Raw sound](https://freesound.org/people/Defelozedd94/sounds/522299/) | Defelozedd94 |
+| `uyku_ninni` | Uyku: müzik kutusu ninnisi (Brahms) | 102.1 sn | [Field recording Brahms lullaby music box](https://freesound.org/people/Garuda1982/sounds/416384/) | Garuda1982 |

@@ -148,6 +148,34 @@ public final class Updater {
                 }
             }
         }
+        JSONObject hs = o.optJSONObject("h");
+        if (hs != null) {
+            JSONArray names = hs.names();
+            if (names != null) {
+                if (names.length() > 2000) throw new Exception("içerik çok büyük");
+                for (int i = 0; i < names.length(); i++) {
+                    if (!names.getString(i).matches(NAME_RE)) throw new Exception("geçersiz ses adı");
+                    if (!hs.getString(names.getString(i)).matches("[0-9a-f]{12}")) throw new Exception("geçersiz parmak izi");
+                }
+            }
+        }
+        JSONObject uy = o.optJSONObject("uyku");
+        if (uy != null) {
+            JSONArray ss = uy.getJSONArray("sesler");
+            if (ss.length() == 0 || ss.length() > 5) throw new Exception("geçersiz uyku sesleri");
+            for (int i = 0; i < ss.length(); i++) {
+                JSONObject x = ss.getJSONObject(i);
+                str(x.getString("n"), 20);
+                if (!x.getString("f").matches(NAME_RE)) throw new Exception("geçersiz ses adı");
+            }
+            JSONArray mm = uy.optJSONArray("dk");
+            if (mm != null) {
+                if (mm.length() == 0 || mm.length() > 5) throw new Exception("geçersiz uyku süresi");
+                for (int i = 0; i < mm.length(); i++) { int m = mm.getInt(i); if (m < 1 || m > 120) throw new Exception("geçersiz uyku süresi"); }
+            }
+            if (uy.has("giris") && !uy.getString("giris").matches(NAME_RE)) throw new Exception("geçersiz ses adı");
+            if (uy.has("masal") && !uy.getString("masal").matches(NAME_RE)) throw new Exception("geçersiz etkinlik");
+        }
         JSONArray tx = o.optJSONArray("texts");
         if (tx != null) {
             if (tx.length() > 2000) throw new Exception("içerik çok büyük");
@@ -217,7 +245,11 @@ public final class Updater {
             double sec = -1;
             if (st instanceof String) { if (!((String) st).matches(NAME_RE)) throw new Exception("geçersiz ses adı"); continue; }
             if (st instanceof Number) sec = ((Number) st).doubleValue();
-            else if (st instanceof JSONObject) sec = ((JSONObject) st).getDouble("p");
+            else if (st instanceof JSONObject) {
+                JSONObject j = (JSONObject) st;
+                sec = j.getDouble("p");
+                if (j.has("bg") && !(j.getString("bg").length() == 0 || j.getString("bg").matches(NAME_RE))) throw new Exception("geçersiz ses adı");
+            }
             if (sec < 0 || sec > 30) throw new Exception("geçersiz bekleme");
         }
     }

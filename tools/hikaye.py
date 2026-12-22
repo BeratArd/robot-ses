@@ -26,7 +26,16 @@ NAME_RE = re.compile(r"^[a-z0-9_]{1,40}$")
 FX_GAIN, FX_DUCK = -1.0, 7.0          # efekt; Pokapu konuşurken 7 dB kısılır
 AMB_GAIN, AMB_DUCK = -9.0, 6.0        # ortam; konuşurken 6 dB daha kısık
 PRE_ROLL = 0.8                         # ortam sesi bölümün başında sesten önce açılır
-FADE_OUT = 1.2                         # cevap beklemesinden önce ortam yavaşça susar
+FADE_OUT = 1.2                         # cevap beklemesinden önce ortam yavaşça kısılır
+BEKLE_DB = 5.0                         # cevap beklenirken ortam bu kadar daha kısık sürer (uygulama 3.5+)
+
+def bekleme_adi(ad, vol):
+    """Cevap beklemesinde uygulamanın döndürdüğü ortam sesinin adı (ör. bg_orman, bg_dere_60)."""
+    return "bg_" + ad[4:] + ("" if abs(vol - 1) < 1e-6 else f"_{int(round(vol * 100))}")
+
+def bekleme_sesi(ad, vol):
+    """Döngüye uygun ortam parçası, bekleme seviyesinde."""
+    return efekt(ad) * vol * db(AMB_GAIN - BEKLE_DB)
 
 # ---------------------------------------------------------------- dosya okuma
 
@@ -294,13 +303,20 @@ def karistir(soz, kel, isr, T, onceki_ortam, ortam, son_bekleme, ilk):
             fo = min(X, len(z)); z[-fo:] *= np.cos(np.linspace(0, np.pi / 2, fo)) ** 2
         amb[i0:i1] += p * z
     son_ad, son_vol = gecis[-1][1], gecis[-1][2]
-    if kuyruk and (son_bekleme is None or son_bekleme[0] in ("bekle", "son")):
+    bekleme = None
+    if kuyruk and son_bekleme and son_bekleme[0] == "bekle" and son_ad:
+        # ortam susmaz: bekleme seviyesine iner; uygulama bekleme boyunca aynı sesi döndürür
+        bekleme = bekleme_adi(son_ad, son_vol)
+        f = int(FADE_OUT * SR); s0 = int(0.3 * SR)
+        r = np.ones(f); r[:f - s0] = np.linspace(1, db(-BEKLE_DB), f - s0); r[f - s0:] = db(-BEKLE_DB) * np.linspace(1, 0, s0) ** 0.5
+        amb[-f:] *= r
+    elif kuyruk and (son_bekleme is None or son_bekleme[0] in ("bekle", "son")):
         f = int(FADE_OUT * SR); amb[-f:] *= np.cos(np.linspace(0, np.pi / 2, f)) ** 2
     elif son_bekleme and son_bekleme[0] == "dur" and son_ad:
         f = int(0.3 * SR); amb[-f:] *= np.linspace(1, 0, f)
     amb *= db(AMB_GAIN) * db(-AMB_DUCK * duck)
     ortam.ad, ortam.vol = son_ad, son_vol
-    return v + fx + amb, kuyruk if (son_bekleme and son_bekleme[0] == "dur") else 0.0
+    return v + fx + amb, kuyruk if (son_bekleme and son_bekleme[0] == "dur") else 0.0, bekleme
 
 # ---------------------------------------------------------------- ana akış
 
@@ -317,6 +333,7 @@ def main():
     ortam = Ortam(); onceki = None
     adimlar, metinler, sureler, onizleme = [], [], {}, []
     soz_no = 0
+    yazilan = set()
     for i, g in enumerate(govde):
         if g[0] == "ortam":
             ortam.ad, ortam.vol = g[1], g[2]; continue
@@ -343,7 +360,7 @@ def main():
             if h[0] == "soz": break
         if sonraki is None and not any(h[0] == "soz" for h in govde[i + 1:]): sonraki = ("son", 0)
         ilk = soz_no == 1
-        y, emilen = karistir(yukle(yol), kel, isr, T, onceki, ortam, sonraki, ilk)
+        y, emilen, bekleme = karistir(yukle(yol), kel, isr, T, onceki, ortam, sonraki, ilk)
         onceki = None if (sonraki and sonraki[0] == "bekle") else ortam.ad   # beklemede ortam susar, sonra yeniden açılır
         cikti = f"{on}_{soz_no:02d}"
         if not NAME_RE.match(cikti): raise SystemExit(f"ad çok uzun: {cikti}")
@@ -354,7 +371,15 @@ def main():
         if sonraki and sonraki[0] in ("bekle", "dur"):
             kalan = round(sonraki[1] - emilen, 2)
             if sonraki[0] == "bekle":
-                adimlar.append(sonraki[1]); onizleme.append(np.zeros(int(sonraki[1] * SR)))
+                if bekleme:
+                    if bekleme not in yazilan:
+                        yaz_ogg(bekleme_sesi(ortam.ad, ortam.vol), os.path.join(POK, bekleme + ".ogg")); yazilan.add(bekleme)
+                    adimlar.append({"p": 0, "bg": bekleme})
+                    n = int(sonraki[1] * SR); b = ortam.parca(ortam.ad, n) * ortam.vol * db(AMB_GAIN - BEKLE_DB)
+                    f = int(0.3 * SR); b[:f] *= np.linspace(0, 1, f); b[-f:] *= np.linspace(1, 0, f)
+                    onizleme.append(b)
+                else: onizleme.append(np.zeros(int(sonraki[1] * SR)))
+                adimlar.append(sonraki[1])
             elif kalan > 0.05:
                 adimlar.append({"p": kalan}); onizleme.append(np.zeros(int(kalan * SR)))
         print(f"{cikti}  {sureler[cikti]:5.1f} sn  {temiz[:50]}", flush=True)

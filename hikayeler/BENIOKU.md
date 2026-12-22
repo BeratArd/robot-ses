@@ -31,7 +31,7 @@ baslik: 🦔 Kirpi Diken
 | `id:` / `baslik:` | Kısa ad (küçük harf, Türkçe karakter yok) ve uygulamadaki düğme adı (başına bir emoji). |
 | `> metin` | Yeni bir Pokapu cümlesi. İlk çalıştırmada seslendirilir; metin değişirse yeniden seslendirilir. |
 | `pk_m1_03: metin` | Hazır bir ses dosyasını kullan (eski hikayeler için). |
-| `? 4` | Soru: 4 saniye Yusuf'un cevabını bekle. "Pokapu dinlesin" açıksa dinler; ortam sesi bu sırada susar. |
+| `? 4` | Soru: 4 saniye Yusuf'un cevabını bekle. "Pokapu dinlesin" açıksa dinler; ortam sesi bu sırada kısık sürer (uygulama 3.5+, `bg_...` dosyası kendiliğinden üretilir). |
 | `~ 1.5` | Düz bekleme: ortam sesi bu süre boyunca çalmaya devam eder. |
 | `[ortam: amb_orman %70]` | Sonraki cümlelerin altında çalacak ortam sesi; `%70` daha kısık demektir. `[ortam: yok]` kapatır. |
 
@@ -55,7 +55,22 @@ Efekt, yazıldığı yerden sonra gelen kelimenin söylendiği anda başlar. Cü
 - Efekt anlatılanı desteklesin. Her cümleye koymayın; çoğu bölümde bir ya da iki efekt yeterli.
 - Pokapu "Vak vak!" gibi bir taklit yapıyorsa gerçek sesi `>` ile önce çalın. Yoksa ikisi üst üste biner.
 - Uyku hikayelerinde efektler `%40–60` seviyesinde olsun; ortam olarak `amb_gece` kullanın.
-- Soru (`?`) sırasında ortam sesi susar. Böylece Yusuf sıranın kendisinde olduğunu anlar, mikrofon da ortam sesini Yusuf'un sesi sanmaz.
+- Soru (`?`) sırasında ortam sesi 5 dB daha kısık, kesintisiz sürer; Yusuf sıranın kendisinde olduğunu yine anlar. Dinleme ortamın sabit sesini ölçüp ona göre ayarlandığı için bu bölümlerde ani sesler (kuş, köpek) olmayan, düzgün akan ortamlar seçin.
+
+## Yayından önce
+
+Hikayeyi karıştırdıktan sonra içeriği denetleyip sürümü artırın:
+
+```
+python3 tools/icerik.py --surum
+```
+
+Bu araç kullanılan bütün seslerin `pokapu/` klasöründe olduğunu denetler; süreleri ve parmak izlerini yazar
+(uygulama 3.5+ değişen sesi adı aynı kalsa da yeniden indirir), "· N dk" etiketlerini günceller ve
+`android/assets/pokapu.json` kopyasını yazar.
+
+Oyunlar da aynı biçimle yazılabilir (`sesne.txt`, `hareket.txt`): bunları `--sadece-ses` olmadan çalıştırınca
+"Hikayeler" bölümüne eklenirler, sonra Oyun sekmesine taşınır.
 
 ## Efekt kütüphanesi
 

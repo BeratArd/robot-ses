@@ -16,8 +16,8 @@ Uygulamada telefonun ses motoru kullanılmaz: bütün cümleler önceden hazırl
 | 🏫 Okul | 11 soru (“Sıradaki soru” düğmesi sırayla ilerler) ve bitiş cümleleri |
 | 🤗 Üzgün | Teselli cümleleri |
 | 🪥 Günlük | Diş fırçalama, el yıkama, yemek, oyuncak toplama, giyinme, uyku vakti |
-| 🎲 Oyun | Hayvan tahmin: Pokapu bir hayvanı taklit eder, Yusuf tahmin eder (Bildi / Yanlış / İpucu / Cevap). “Sıra sende”: Yusuf taklit eder, Pokapu tahmin eder. |
-| ✨ Otomatik | 🧩 Akışım: etkinlikleri seçip sıralayın, toplam ve kalan süre görünür. Kendiliğinden akan programlar: Oyun saati, Okul sohbeti, Hayvan oyunu, Sayma ve üç hikaye (Uzaya yolculuk, Kayıp yavru tavşan, Uykucu yıldız Işıltı). “👂 Pokapu dinlesin” açıksa mikrofonla Yusuf'un cevap verip susmasını bekler (yalnızca ses yüksekliğine bakar; kaydetmez, göndermez), kapalıysa süreyle bekler. |
+| 🎲 Oyun | Hayvan tahmin: Pokapu bir hayvanı taklit eder, Yusuf tahmin eder (Bildi / Yanlış / İpucu / Cevap / Gerçek ses). “Sıra sende”: Yusuf taklit eder, Pokapu tahmin eder. “Bu ses ne?”: 12 gerçek ses (tren, uçak, kapı zili…), Yusuf tahmin eder. “Pokapu diyor ki”: 10 hareket (zıpla, dön, uçak ol, heykel ol…), her biri kendi sesiyle. |
+| ✨ Otomatik | 🧩 Akışım: etkinlikleri seçip sıralayın, toplam ve kalan süre görünür. Kendiliğinden akan programlar: Oyun saati, Okul sohbeti, Hayvan oyunu, Sayma, Bu ses ne?, Pokapu diyor ki ve altı efektli hikaye (Uzaya yolculuk, Kayıp yavru tavşan, Uykucu yıldız Işıltı, Pokapu denizin altında, Çiftlikte bir gün, Yağmurlu gün); cevap beklenirken sahnenin ortam sesi kısık sürer. 🌙 Uyku modu: yağmur, deniz, gece ya da müzik kutusu ninnisi 15/30/45 dakika çalar, sonunda yavaşça kapanır; istenirse önce Işıltı masalı (ekran kararır, ses telefon uyusa da sürer). “👂 Pokapu dinlesin” açıksa mikrofonla Yusuf'un cevap verip susmasını bekler (yalnızca ses yüksekliğine bakar; kaydetmez, göndermez), kapalıysa süreyle bekler. |
 
 Tepki şeridi: “Sonra ne oldu?”, “Puku puku!”, “Aferin!” … ve “➕ Daha fazla” paneli
 (kısa cevaplar, nezaket sözleri, vedalaşma).

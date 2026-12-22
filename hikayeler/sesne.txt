@@ -1,0 +1,56 @@
+id: sesne
+baslik: 👂 Bu ses ne?
+
+# Oyun: Pokapu gerçek bir ses dinletir, Yusuf tahmin eder, Pokapu cevabı söyler.
+# Sırası: giriş, sonra her ses için soru (sesle) + cevap, en sonda bitiş.
+> {fx_ksilofon >} Yeni bir oyun! Adı: Bu ses ne? Ben sana bir ses dinleteceğim, sen de ne olduğunu bileceksin. Kulaklarını aç Yusuf! Poka poka puuu!
+~ 0.6
+> Dinle bakalım Yusuf, bu ne sesi? {fx_tren_gecis 4.5s}
+? 4
+> Bu bir tren! {fx_tren %70 >} Çuf çuf çuf! Raylarda gidiyor!
+~ 0.6
+> Şşş… Bu sesi duydun mu? {fx_ucak 5s}
+? 4
+> Bu bir uçak! Gökyüzünde uçuyor! Vıııın!
+~ 0.6
+> Kulaklar hazır mı? Bu ne sesi? {fx_korna} {fx_korna +1.3}
+? 4
+> {fx_korna >} Düt düt! Bu bir araba kornası! Çekil yoldan diyor!
+~ 0.6
+> Hmm, bu ses nereden geliyor? {fx_gemi %70}
+? 4
+> Bu bir gemi! Denizde yüzüyor! Düüüt!
+~ 0.6
+> Dinle bakalım Yusuf, bu ne sesi? {fx_bisiklet_zili} {fx_bisiklet_zili +1.6}
+? 4
+> {fx_bisiklet_zili >} Zırr zırr! Bu bir bisiklet zili! Dikkat, bisiklet geliyor!
+~ 0.6
+> Şşş… Bu sesi duydun mu? {fx_kapi_zili}
+? 4
+> {fx_kapi_zili %80 >} Ding dong! Bu kapı zili! Kim geldi acaba?
+~ 0.6
+> Kulaklar hazır mı? Bu ne sesi? {fx_kapi_vurma} {fx_kapi_vurma +1.8}
+? 4
+> Biri kapıyı çalıyor! {fx_kapi_vurma >} Tak tak tak! Kim o?
+~ 0.6
+> Hmm, bu ses nereden geliyor? {fx_saat 4.5s}
+? 4
+> Tik tak, tik tak! Bu bir saat!
+~ 0.6
+> Dinle bakalım Yusuf, bu ne sesi? {fx_su_dokme}
+? 4
+> Şırıl şırıl! Bu su sesi! Bardağa su dolduruyoruz!
+~ 0.6
+> Şşş… Bu sesi duydun mu? {fx_horlama} {fx_horlama +2.4}
+? 4
+> Biri horluyor! {fx_horlama >} Horr, horr! Puku puku puku!
+~ 0.6
+> Kulaklar hazır mı? Bu ne sesi? {fx_fil}
+? 4
+> Bu bir fil! Hortumunu kaldırıp böyle bağırıyor: {fx_fil %80}
+~ 0.6
+> Hmm, bu ses nereden geliyor? {fx_esek 4s %70}
+? 4
+> Bu bir eşek! {fx_esek 2.5s >} İi-aa, i-aa!
+~ 0.6
+> Oyun bitti! Bütün sesleri dinledin! Senin kulakların çok iyi duyuyor Yusuf! Puku puku puku! {fx_tada}

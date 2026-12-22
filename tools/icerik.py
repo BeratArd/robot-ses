@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""pokapu.json'u yayına hazırlar.
+
+  python3 tools/icerik.py            # denetle ve düzelt
+  python3 tools/icerik.py --surum    # ayrıca sürüm numarasını bir artır
+
+Yaptıkları:
+  - içerikte geçen bütün sesleri bulur (düğmeler, cevaplar, programlar, etkinlikler,
+    bekleme sesleri, uyku modu) ve pokapu/ klasöründe olduklarını denetler;
+  - "dur" (süre) ve "h" (parmak izi) alanlarını yeniden yazar. Uygulama 3.5+ parmak izi
+    değişen sesi, adı aynı kalsa da yeniden indirir;
+  - kullanılmayan metinleri atar, Otomatik sekmesindeki "· N dk" etiketlerini günceller;
+  - android/assets/pokapu.json kopyasını yazar.
+"""
+import json, os, re, sys, hashlib, subprocess
+
+KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+POK = os.path.join(KOK, "pokapu")
+NAME_RE = re.compile(r"^[a-z0-9_]{1,40}$")
+
+
+def sure(ad):
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                        os.path.join(POK, ad + ".ogg")], capture_output=True, text=True)
+    return round(float(r.stdout), 2)
+
+
+def iz(ad):
+    return hashlib.sha256(open(os.path.join(POK, ad + ".ogg"), "rb").read()).hexdigest()[:12]
+
+
+def main():
+    yol = os.path.join(KOK, "pokapu.json")
+    d = json.load(open(yol, encoding="utf-8"))
+    kullanilan, metin = set(), {}
+
+    def adimlar(st):
+        for x in st:
+            if isinstance(x, str): kullanilan.add(x)
+            elif isinstance(x, dict) and x.get("bg"): kullanilan.add(x["bg"])
+
+    def dugme(c):
+        kullanilan.add(c["f"])
+        if c.get("t"): metin.setdefault(c["f"], c["t"])
+        for t in c.get("then", []): dugme(t)
+        adimlar(c.get("auto", []))
+
+    gruplar = d["sections"] + d.get("more", []) + ([d["dock"]] if d.get("dock") else [])
+    for s in gruplar:
+        for c in s["items"]: dugme(c)
+    for a in d.get("acts", []): adimlar(a["auto"])
+    u = d.get("uyku")
+    if u:
+        kullanilan.update(x["f"] for x in u["sesler"])
+        if u.get("giris"): kullanilan.add(u["giris"])
+        if u.get("masal") and not any(a["id"] == u["masal"] for a in d["acts"]):
+            raise SystemExit(f"uyku masalı etkinliklerde yok: {u['masal']}")
+
+    eksik = sorted(x for x in kullanilan if not os.path.exists(os.path.join(POK, x + ".ogg")))
+    if eksik: raise SystemExit("pokapu/ klasöründe olmayan sesler: " + ", ".join(eksik))
+    kotu = sorted(x for x in kullanilan if not NAME_RE.match(x))
+    if kotu: raise SystemExit("geçersiz ses adları: " + ", ".join(kotu))
+
+    d["dur"] = {x: sure(x) for x in sorted(kullanilan)}
+    d["h"] = {x: iz(x) for x in sorted(kullanilan)}
+    eski = {x["f"]: x["t"] for x in d.get("texts", [])}
+    d["texts"] = [{"f": f, "t": t} for f, t in eski.items() if f in kullanilan]
+
+    def tahmin(st):
+        return sum(d["dur"][x] + 0.25 if isinstance(x, str) else (x["p"] if isinstance(x, dict) else x) for x in st)
+
+    oto = next((i for i, t in enumerate(d["tabs"]) if t["h"] == "Otomatik"), None)
+    for s in d["sections"]:
+        if s.get("tab") == oto:
+            for c in s["items"]:
+                if c.get("auto"):
+                    c["n"] = re.sub(r" · \d+ dk$", "", c["n"]) + f" · {max(1, round(tahmin(c['auto']) / 60))} dk"
+    if "--surum" in sys.argv: d["version"] += 1
+
+    js = json.dumps(d, ensure_ascii=False, indent=1) + "\n"
+    open(yol, "w", encoding="utf-8").write(js)
+    open(os.path.join(KOK, "android", "assets", "pokapu.json"), "w", encoding="utf-8").write(js)
+    kullanilmayan = sorted(f[:-4] for f in os.listdir(POK) if f.endswith(".ogg") and f[:-4] not in kullanilan)
+    print(f"sürüm {d['version']} · {len(kullanilan)} ses · {len(js.encode()) // 1024} KB")
+    for a in d.get("acts", []):
+        t = tahmin(a["auto"]); print(f"  {a['n']:<30} {int(t // 60)}:{int(t % 60):02d}")
+    if kullanilmayan: print("pokapu/ içinde kullanılmayan dosyalar:", ", ".join(kullanilmayan))
+
+
+if __name__ == "__main__":
+    main()

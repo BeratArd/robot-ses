@@ -1,0 +1,23 @@
+id: yagmur
+baslik: 🌈 Yağmurlu gün
+
+[ortam: amb_yagmur %70]
+> {fx_ksilofon >} Poka poka puuu! Yusuf, dinle… Şıp, şıp, şıp… Dışarıda yağmur yağıyor!
+~ 1.5
+> Ben biraz üzüldüm, dışarıda oynamak istiyordum. Ama aklıma bir fikir geldi! {fx_ding %80} Hadi yağmurluklarımızı ve çizmelerimizi giyelim!
+~ 0.5
+> Önce yağmurluk. {fx_fermuar %80} Fermuarı kapattık. Sonra çizmeler: sağ ayak, sol ayak! Sen de çizmelerini giyer misin?
+~ 3
+> {fx_kapi_acilma %80 >} Kapıyı açtık ve dışarı çıktık. Yağmur damlaları başımıza düşüyor: şıp, şıp, şıp! Sen de parmaklarınla yağmur yap: şıp, şıp, şıp!
+~ 3
+> Aaa, kocaman bir su birikintisi! Hadi içine zıplayalım! Bir, iki, üç… {fx_birikinti >} Şlap! {fx_birikinti >} Şlap! Puku puku puku!
+~ 1
+> Bir yaprağın altında minik bir salyangoz var. Adı Yavaşçık. Sırtında evini taşıyor. Hadi Yavaşçık'a merhaba de!
+? 4
+> Yavaşçık dedi ki: Ben yağmuru çok severim! Yağmur yağınca çiçekler ve ağaçlar su içer, büyür. Sen su içmeyi sever misin?
+? 4
+> Bak, yağmur yavaş yavaş duruyor… {ortam amb_kus_sabah %60} Güneş çıktı! Gökyüzünde kocaman bir {fx_parilti} gökkuşağı var! Gökkuşağında hangi renkler var Yusuf?
+? 5
+> Kırmızı, turuncu, sarı, yeşil, mavi, mor! {fx_yildiz %80} Ne kadar güzel! Kuşlar da şarkı söylemeye başladı.
+~ 2
+> Eve döndük, çizmelerimizi çıkardık. Yusuf, yağmurlu günler de çok eğlenceliymiş, değil mi? Poka poka puuu! {fx_alkis %70}

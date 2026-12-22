@@ -780,5 +780,105 @@
   "baslik": "Swan Lake, Tiny Keychain Music Box (Loopable).flac",
   "kaydeden": "Rolly-SFX",
   "lisans": "CC0"
+ },
+ "amb_uzay_gemi": {
+  "ad": "Uzay gemisi içi (yumuşak uğultu)",
+  "tur": "ortam",
+  "sure": 24.0,
+  "lufs": -22.0,
+  "kaynak": "https://freesound.org/people/PotatokingXII/sounds/443499/",
+  "baslik": "Spaceship Ambience",
+  "kaydeden": "PotatokingXII",
+  "lisans": "CC0"
+ },
+ "amb_uzay_yildiz": {
+  "ad": "Pırıltılı yıldızlar (rüzgâr çanları)",
+  "tur": "ortam",
+  "sure": 40.0,
+  "lufs": -22.0,
+  "kaynak": "https://freesound.org/people/bassimat/sounds/867565/",
+  "baslik": "Tree Tone Wind Chimes Bells Drifting over a Soft Synthetic Breeze - Minor Scale",
+  "kaydeden": "bassimat",
+  "lisans": "CC0"
+ },
+ "fx_kabarcik": {
+  "ad": "Su kabarcıkları",
+  "tur": "efekt",
+  "sure": 3.5,
+  "lufs": -23.1,
+  "kaynak": "https://freesound.org/people/murraysortz/sounds/192491/",
+  "baslik": "Bubble Long Sequence.wav",
+  "kaydeden": "murraysortz",
+  "lisans": "CC0"
+ },
+ "fx_dalga": {
+  "ad": "Dalga",
+  "tur": "efekt",
+  "sure": 6.3,
+  "lufs": -19.1,
+  "kaynak": "https://freesound.org/people/tristan.martini/sounds/587107/",
+  "baslik": "Waves breaking on beach",
+  "kaydeden": "tristan.martini",
+  "lisans": "CC0"
+ },
+ "fx_traktor": {
+  "ad": "Traktör",
+  "tur": "efekt",
+  "sure": 6.3,
+  "lufs": -18.0,
+  "kaynak": "https://freesound.org/people/videog/sounds/149193/",
+  "baslik": "tractor idling",
+  "kaydeden": "videog",
+  "lisans": "CC0"
+ },
+ "fx_birikinti": {
+  "ad": "Su birikintisine zıplama",
+  "tur": "efekt",
+  "sure": 2.1,
+  "lufs": -24.8,
+  "kaynak": "https://freesound.org/people/wildtofurkey/sounds/506526/",
+  "baslik": "JumpIntoPuddle.wav",
+  "kaydeden": "wildtofurkey",
+  "lisans": "CC0"
+ },
+ "uyku_yagmur": {
+  "ad": "Uyku: kiremitte yağmur",
+  "tur": "uyku",
+  "sure": 150.0,
+  "lufs": -24.0,
+  "kaynak": "https://freesound.org/people/richwise/sounds/466241/",
+  "baslik": "Soft rain on a tile roof",
+  "kaydeden": "richwise",
+  "lisans": "CC0"
+ },
+ "uyku_deniz": {
+  "ad": "Uyku: sakin dalgalar",
+  "tur": "uyku",
+  "sure": 150.0,
+  "lufs": -24.0,
+  "kaynak": "https://freesound.org/people/SamsterBirdies/sounds/578524/",
+  "baslik": "Calm ocean waves",
+  "kaydeden": "SamsterBirdies",
+  "lisans": "CC0"
+ },
+ "uyku_gece": {
+  "ad": "Uyku: gece cırcır böcekleri",
+  "tur": "uyku",
+  "sure": 150.0,
+  "lufs": -24.0,
+  "kaynak": "https://freesound.org/people/Defelozedd94/sounds/522299/",
+  "baslik": "Crickets At Night - Raw sound",
+  "kaydeden": "Defelozedd94",
+  "lisans": "CC0"
+ },
+ "uyku_ninni": {
+  "ad": "Uyku: müzik kutusu ninnisi (Brahms)",
+  "tur": "uyku",
+  "sure": 102.1,
+  "lufs": -26.0,
+  "kaynak": "https://freesound.org/people/Garuda1982/sounds/416384/",
+  "baslik": "Field recording Brahms lullaby music box",
+  "kaydeden": "Garuda1982",
+  "lisans": "CC0"
  }
 }

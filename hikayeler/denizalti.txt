@@ -1,0 +1,25 @@
+id: denizalti
+baslik: 🐙 Pokapu denizin altında
+
+[ortam: amb_deniz %70]
+> {fx_ksilofon >} Poka poka puuu! Yusuf, bugün deniz kenarındayız. Dalgaları dinle: {fx_dalga %70} Şşşaa… şşşaa…
+~ 1
+> Bak, kumların üstünde sarı, yuvarlak bir denizaltı var! Hadi içine girelim. Hazır mısın?
+? 3
+> Kapağı kapattık, düğmeye bastık… {fx_dugme} Çıt! {ortam amb_denizalti %70} Ve suyun altına iniyoruz! {fx_kabarcik 2.5s >} Blup, blup, blup!
+~ 1.5
+> Camdan dışarı bak! Bir sürü balık var: kırmızı balıklar, sarı balıklar, mavi balıklar! Yusuf, sen en çok hangi renk balığı sevdin?
+? 4
+> Aaa, kocaman bir ahtapot! Sekiz kolu var ve bize el sallıyor. Hadi kollarını sayalım: bir, iki, üç, dört, beş, altı, yedi, sekiz! {fx_parilti %70} Sen de ahtapota el salla!
+~ 3
+> Şimdi de bir kaplumbağa geçiyor. Yavaş, yavaş, çok yavaş yüzüyor. Sen de kaplumbağa gibi kollarını yavaşça sallar mısın?
+~ 3
+> Kumların arasında minicik bir deniz yıldızı var. Adı Pırıl. Pırıl ağlıyor: Evimi bulamıyorum, diyor. Ona yardım edelim mi?
+? 4
+> Pırıl'ın evi kırmızı mercanların yanındaymış. Denizaltıyla yavaşça gidiyoruz. {fx_kabarcik %60 2s >} Blup, blup…
+~ 1
+> İşte kırmızı mercanlar! Pırıl'ın annesi orada bekliyor. Pırıl evine kavuştu! {fx_yildiz %80} Sevinçten parıl parıl parlıyorlar!
+~ 1
+> Eve dönme vakti. Düğmeye bastık, {fx_kabarcik} yukarı çıkıyoruz. {ortam amb_deniz %70} Ve işte, yine deniz kenarındayız!
+~ 1
+> Yusuf, bugün denizin altında bir arkadaşa yardım ettin. Ne kadar iyi kalplisin! Poka poka puuu! {fx_alkis}

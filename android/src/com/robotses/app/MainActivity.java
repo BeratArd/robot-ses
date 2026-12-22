@@ -82,6 +82,13 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
     /** Kendiliğinden akan programın bir adımı: ses çal (f) ya da bekle. */
     static final class Step {
         String f; float sec; boolean answer;
+        String bg;        // arka plan sesi: başlat (ad) ya da kapat ("")
+        boolean sleep;    // uyku sesi: sec boyunca çalar, sonunda yavaşça kapanır
+    }
+
+    /** Uyku modunun seçenekleri (içerikten gelir). */
+    static final class SleepCfg {
+        String[] names, files; int[] mins; String intro, story;
     }
 
     static final class Section {
@@ -137,6 +144,13 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         updateProgress();
         if (autoItem != null) tickH.postDelayed(this, 300);
     } };
+    BgLoop bg;
+    final HashMap<String, String> hashes = new HashMap<String, String>();
+    final HashSet<String> staleOk = new HashSet<String>();
+    SleepCfg sleepCfg;
+    final Clip sleepItem = new Clip();
+    Button sleepBtn;
+    long clipLeadMs;
     LinearLayout progBox;
     TextView progLabel, progTime;
     ProgressBar progBar;
@@ -166,6 +180,8 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         cleanupOldFiles();
         loadContent();
         player = new PokapuPlayer(this);
+        bg = new BgLoop(this);
+        sleepItem.n = "🌙 Uyku modu";
         buildUi();
         renderAll();
         applyKeepScreen();
@@ -180,6 +196,7 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
 
     @Override protected void onDestroy() {
         cancelAuto();
+        if (bg != null) bg.stopNow();
         if (player != null) player.release();
         if (Build.VERSION.SDK_INT >= 23 && deviceCallback != null) {
             try { ((AudioManager) getSystemService(Context.AUDIO_SERVICE)).unregisterAudioDeviceCallback((AudioDeviceCallback) deviceCallback); } catch (Exception ignored) {}
@@ -394,6 +411,8 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         if (hasAuto || flowHere) body.addView(listenCard(), lp(-1, -2, 12));
         flowBtn = null;
         if (flowHere) body.addView(flowCard(), lp(-1, -2, 12));
+        sleepBtn = null;
+        if (curTab == flowTab && sleepCfg != null) body.addView(sleepCard(), lp(-1, -2, 12));
         for (final Section s : sections) {
             if (!onCurrentTab(s)) continue;
             LinearLayout card = col();
@@ -751,7 +770,12 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         if (autoIdx >= autoSteps.length) { cancelAuto(); stopBtn.setVisibility(View.INVISIBLE); highlight(); return; }
         Step st = autoSteps[autoIdx++];
         stepStart = SystemClock.uptimeMillis();
+        if (st.sleep) { runSleep(st, g); return; }
+        if (st.bg != null) {
+            if (st.bg.length() == 0) bg.stop(600); else startBg(st.bg, false, 300);
+        }
         if (st.f != null) {
+            if (bg.playing() != null) bg.stop(900);   // Pokapu konuşuyor: bekleme sesi yavaşça çekilir
             Clip c = new Clip();
             c.f = st.f;
             c.n = autoItem.n;
@@ -799,6 +823,8 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         autoGen++;
         autoH.removeCallbacksAndMessages(null);
         if (waiter != null) { waiter.cancel(); waiter = null; }
+        if (bg != null && bg.playing() != null) bg.stop(400);
+        endSleepScreen();
         boolean was = autoItem != null;
         autoItem = null;
         autoSteps = null;
@@ -806,7 +832,151 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         tickH.removeCallbacks(ticker);
         if (progBox != null) progBox.setVisibility(View.INVISIBLE);
         if (was && subtitle != null) subtitle.setTextColor(INK);
-        if (was) updateFlowBtn();
+        if (was) { updateFlowBtn(); updateSleepBtn(); }
+    }
+
+    /* ================= arka plan sesi ve uyku modu ================= */
+
+    /** Bekleme sesini (ya da uyku sesini) başlatır; telefonda yoksa önce indirir. */
+    void startBg(final String name, final boolean wake, final int fadeMs) {
+        if (!name.matches(Updater.NAME_RE)) return;
+        File df = clipFile(name);
+        boolean asset = df == null && inAssets(name);
+        if ((df != null || asset) && (staleOk.contains(name) || (df != null ? fresh(name, df) : assetFresh(name)))) {
+            bg.start(name, df, fadeMs, wake);
+            return;
+        }
+        final int g = autoGen;
+        final File old = df;
+        final boolean oldAsset = asset;
+        Updater.fetchClip(name, new Updater.Result<byte[]>() {
+            public void ok(byte[] b) {
+                saveClip(name, b);
+                if (g == autoGen && autoItem != null) bg.start(name, clipFile(name), fadeMs, wake);
+            }
+            public void fail(String m) {
+                staleOk.add(name);
+                if (g == autoGen && autoItem != null && (old != null || oldAsset)) bg.start(name, old, fadeMs, wake);
+            }
+        });
+    }
+
+    /** Uyku sesi: süre boyunca çalar, son 3 dakikada yavaşça kısılıp kapanır. */
+    void runSleep(Step st, final int g) {
+        face.setTalking(false);
+        subtitle.setTextColor(TEAL_D);
+        subtitle.setText("🌙 İyi uykular Yusuf…");
+        startBg(st.bg, true, 4000);
+        long total = Math.round(st.sec * 1000);
+        final long fm = Math.min(180000, total / 3);
+        autoH.postDelayed(new Runnable() { @Override public void run() { if (g == autoGen) bg.fade(0f, fm, null); } }, total - fm);
+        autoH.postDelayed(new Runnable() { @Override public void run() { runStep(g); } }, total + 500);
+        // ekran: kararır ve kendiliğinden kapanabilir; ses telefon uyusa da sürer
+        WindowManager.LayoutParams a = getWindow().getAttributes();
+        a.screenBrightness = 0.01f;
+        getWindow().setAttributes(a);
+        getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+    }
+
+    void endSleepScreen() {
+        WindowManager.LayoutParams a = getWindow().getAttributes();
+        if (a.screenBrightness >= 0) {
+            a.screenBrightness = WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE;
+            getWindow().setAttributes(a);
+            applyKeepScreen();
+        }
+    }
+
+    void startSleep() {
+        if (sleepCfg == null) return;
+        int si = Math.max(0, Math.min(sleepCfg.files.length - 1, prefs.getInt("uykuSes", 0)));
+        int mi = Math.max(0, Math.min(sleepCfg.mins.length - 1, prefs.getInt("uykuDk", 1)));
+        ArrayList<Step> st = new ArrayList<Step>();
+        ArrayList<Integer> sa = new ArrayList<Integer>();
+        ArrayList<String> names = new ArrayList<String>();
+        Act story = sleepCfg.story != null && prefs.getBoolean("uykuMasal", true) ? act(sleepCfg.story) : null;
+        if (story != null) {
+            names.add(story.n);
+            for (Step x : story.steps) { st.add(x); sa.add(0); }
+            Step p = new Step(); p.sec = 1.5f; st.add(p); sa.add(0);
+        }
+        int k = names.size();
+        names.add("🌙 " + sleepCfg.names[si].replaceAll("^\\S+\\s+", ""));
+        if (sleepCfg.intro != null) { Step i = new Step(); i.f = sleepCfg.intro; st.add(i); sa.add(k); }
+        Step s = new Step();
+        s.sleep = true; s.bg = sleepCfg.files[si]; s.sec = sleepCfg.mins[mi] * 60f;
+        st.add(s); sa.add(k);
+        int[] arr = new int[sa.size()];
+        for (int i = 0; i < arr.length; i++) arr[i] = sa.get(i);
+        startProgram(sleepItem, st.toArray(new Step[0]), arr, names.toArray(new String[0]));
+        updateSleepBtn();
+    }
+
+    void updateSleepBtn() {
+        if (sleepBtn == null) return;
+        boolean running = autoItem == sleepItem;
+        sleepBtn.setText(running ? "■  Durdur" : "🌙  Uyku modunu başlat");
+        sleepBtn.setBackground(ripple(running ? RED : 0xFF3D4A8F, 18, 0, 0));
+    }
+
+    View chip(String t, boolean on, View.OnClickListener l) {
+        Button b = button(t, on ? 0xFF3D4A8F : STAGE, on ? Color.WHITE : INK);
+        b.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
+        b.setPadding(px(10), 0, px(10), 0);
+        b.setMinWidth(0); b.setMinimumWidth(0);
+        b.setBackground(ripple(on ? 0xFF3D4A8F : STAGE, 16, 0, 0));
+        b.setOnClickListener(l);
+        return b;
+    }
+
+    View sleepCard() {
+        LinearLayout card = col();
+        card.setBackground(round(0xFFEEF0FB, 22, 2, 0xFF9AA5E0));
+        card.setPadding(px(14), px(12), px(12), px(14));
+        card.addView(text("🌙 Uyku modu", 18, INK, true));
+        card.addView(text("Seçtiğiniz ses çalar, son 3 dakikada yavaşça kısılıp kapanır. Ekran kararır; telefonu şarja takmanız iyi olur.", 13, SOFT, false), lp(-1, -2, 4));
+        int si = prefs.getInt("uykuSes", 0), mi = prefs.getInt("uykuDk", 1);
+        LinearLayout r1 = new LinearLayout(this);
+        r1.setOrientation(LinearLayout.HORIZONTAL);
+        for (int i = 0; i < sleepCfg.names.length; i++) {
+            final int k = i;
+            LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(0, px(48), 1);
+            if (i > 0) l.leftMargin = px(6);
+            r1.addView(chip(sleepCfg.names[i], i == si, new View.OnClickListener() { @Override public void onClick(View v) {
+                if (autoItem == sleepItem) stopAll();
+                prefs.edit().putInt("uykuSes", k).apply(); renderBody(); } }), l);
+        }
+        card.addView(r1, lp(-1, -2, 10));
+        LinearLayout r2 = row();
+        for (int i = 0; i < sleepCfg.mins.length; i++) {
+            final int k = i;
+            LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(0, px(44), 1);
+            if (i > 0) l.leftMargin = px(6);
+            r2.addView(chip(sleepCfg.mins[i] + " dk", i == mi, new View.OnClickListener() { @Override public void onClick(View v) {
+                if (autoItem == sleepItem) stopAll();
+                prefs.edit().putInt("uykuDk", k).apply(); renderBody(); } }), l);
+        }
+        card.addView(r2, lp(-1, -2, 8));
+        Act story = sleepCfg.story != null ? act(sleepCfg.story) : null;
+        if (story != null) {
+            CheckBox cb = check("Önce masal: " + story.n.replaceAll("^\\S+\\s+", ""), prefs.getBoolean("uykuMasal", true));
+            cb.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+                @Override public void onCheckedChanged(CompoundButton b, boolean c) { prefs.edit().putBoolean("uykuMasal", c).apply(); }
+            });
+            card.addView(cb, lp(-1, -2, 6));
+        }
+        Button go = button("", 0xFF3D4A8F, Color.WHITE);
+        go.setTypeface(Typeface.DEFAULT_BOLD);
+        go.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17);
+        go.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+            v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+            if (autoItem == sleepItem) stopAll(); else startSleep();
+        } });
+        card.addView(go, new LinearLayout.LayoutParams(-1, px(52)));
+        ((LinearLayout.LayoutParams) go.getLayoutParams()).topMargin = px(10);
+        sleepBtn = go;
+        updateSleepBtn();
+        return card;
     }
 
     /* ================= Akışım ================= */
@@ -1004,8 +1174,13 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         if (am != null && am.getStreamVolume(AudioManager.STREAM_MUSIC) == 0) toast("Telefonun medya sesi kapalı. Ses açma tuşuna basın.");
         subtitle.setTextColor(INK);
         if (!c.keepSub) subtitle.setText("“" + (c.t != null && c.t.length() > 0 ? c.t : c.n) + "”");
-        final File df = clipFile(f);
-        if (df == null && !inAssets(f)) {
+        File cached = clipFile(f);
+        boolean asset = cached == null && inAssets(f);
+        boolean stale = !staleOk.contains(f) && (cached != null ? !fresh(f, cached) : asset && !assetFresh(f));
+        if (stale) cached = null;
+        final File df = cached;
+        if (df == null && (!asset || stale)) {
+            final boolean haveOld = clipFile(f) != null || asset;
             player.stop();
             waitingKey = f;
             highlight();
@@ -1017,6 +1192,7 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
                 public void fail(String m) {
                     if (!f.equals(waitingKey)) return;
                     waitingKey = null;
+                    if (haveOld) { staleOk.add(f); play(c); return; }   // yenisi inmedi: eldekini çal
                     cancelAuto();
                     stopBtn.setVisibility(View.INVISIBLE);
                     highlight();
@@ -1028,8 +1204,9 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         }
         waitingKey = null;
         // Bluetooth hoparlör uykudaysa ilk hece kesilmesin; art arda çalan seslerde gerekmez
-        boolean recent = lastAudioEnd > 0 && SystemClock.uptimeMillis() - lastAudioEnd < 2500;
+        boolean recent = bg.playing() != null || (lastAudioEnd > 0 && SystemClock.uptimeMillis() - lastAudioEnd < 2500);
         player.leadMs = btLead && bluetoothOut() && !recent ? 450 : 0;
+        clipLeadMs = player.leadMs;
         String cacheKey = df != null ? f + "@" + df.lastModified() : f + "@app";
         player.play(f, cacheKey, new PokapuPlayer.Source() {
             @Override public void open(MediaExtractor ex) throws Exception {
@@ -1050,11 +1227,70 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
             File tmp = new File(dir, f + ".tmp");
             FileOutputStream os = new FileOutputStream(tmp);
             try { os.write(b); } finally { os.close(); }
-            return tmp.renameTo(new File(dir, f + ".ogg"));
+            new File(dir, f + ".h").delete();
+            if (!tmp.renameTo(new File(dir, f + ".ogg"))) return false;
+            writeText(new File(dir, f + ".h"), hash(b));
+            return true;
         } catch (Exception e) { return false; }
     }
 
+    /* ---------- parmak izi: aynı adla güncellenen sesler yeniden indirilir ---------- */
+
+    static String hash(byte[] b) {
+        try {
+            byte[] d = java.security.MessageDigest.getInstance("SHA-256").digest(b);
+            StringBuilder h = new StringBuilder();
+            for (int i = 0; i < 6; i++) h.append(String.format("%02x", d[i] & 0xff));
+            return h.toString();
+        } catch (Exception e) { return ""; }
+    }
+
+    static void writeText(File f, String t) {
+        try { FileOutputStream os = new FileOutputStream(f); try { os.write(t.getBytes("UTF-8")); } finally { os.close(); } }
+        catch (Exception ignored) {}
+    }
+
+    /** İndirilmiş dosya içerikteki parmak iziyle aynı mı? (iz yoksa eski içerik: geçerli sayılır) */
+    boolean fresh(String f, File df) {
+        String want;
+        synchronized (hashes) { want = hashes.get(f); }
+        if (want == null) return true;
+        File hf = new File(df.getParentFile(), f + ".h");
+        String have = null;
+        try { if (hf.exists()) have = new String(readStream(new FileInputStream(hf)), "UTF-8").trim(); } catch (Exception ignored) {}
+        if (have == null || have.length() == 0) {
+            try { have = hash(readStream(new FileInputStream(df))); writeText(hf, have); } catch (Exception e) { return true; }
+        }
+        return want.equals(have);
+    }
+
+    final HashMap<String, String> assetHashes = new HashMap<String, String>();
+
+    boolean assetFresh(String f) {
+        String want;
+        synchronized (hashes) { want = hashes.get(f); }
+        if (want == null) return true;
+        String have;
+        synchronized (assetHashes) { have = assetHashes.get(f); }
+        if (have == null) {
+            try { have = hash(readStream(getAssets().open("pokapu/" + f + ".ogg"))); } catch (Exception e) { return true; }
+            synchronized (assetHashes) { assetHashes.put(f, have); }
+        }
+        return want.equals(have);
+    }
+
     @Override public void onPlaying(String key) {
+        if (autoItem != null && key.equals(autoClipKey) && autoSteps != null && autoIdx < autoSteps.length) {
+            Step nx = autoSteps[autoIdx];
+            Double d = durs.get(key);
+            if (nx.f == null && !nx.sleep && nx.bg != null && nx.bg.length() > 0 && d != null) {
+                final String name = nx.bg;
+                final int g = autoGen;
+                autoH.postDelayed(new Runnable() { @Override public void run() {
+                    if (g == autoGen && autoItem != null) startBg(name, false, 400);
+                } }, Math.max(0, clipLeadMs + Math.round(d * 1000) - 350));
+            }
+        }
         playingKey = key;
         stopBtn.setVisibility(View.VISIBLE);
         face.setTalking(true);
@@ -1154,6 +1390,24 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
                 a.est = est(a.steps, durs);
                 acts.add(a);
             }
+            HashMap<String, String> hs = new HashMap<String, String>();
+            JSONObject ho = o.optJSONObject("h");
+            if (ho != null) { JSONArray names = ho.names(); if (names != null) for (int i = 0; i < names.length(); i++) hs.put(names.getString(i), ho.getString(names.getString(i))); }
+            synchronized (hashes) { hashes.clear(); hashes.putAll(hs); }
+            SleepCfg sc = null;
+            JSONObject uo = o.optJSONObject("uyku");
+            if (uo != null) {
+                JSONArray ss = uo.getJSONArray("sesler"), mm = uo.optJSONArray("dk");
+                sc = new SleepCfg();
+                sc.names = new String[ss.length()]; sc.files = new String[ss.length()];
+                for (int i = 0; i < ss.length(); i++) { sc.names[i] = ss.getJSONObject(i).getString("n"); sc.files[i] = ss.getJSONObject(i).getString("f"); }
+                if (mm == null) sc.mins = new int[]{15, 30, 45};
+                else { sc.mins = new int[mm.length()]; for (int i = 0; i < mm.length(); i++) sc.mins[i] = mm.getInt(i); }
+                sc.intro = uo.has("giris") ? uo.getString("giris") : null;
+                sc.story = uo.has("masal") ? uo.getString("masal") : null;
+                if (sc.names.length == 0 || sc.mins.length == 0) sc = null;
+            }
+            sleepCfg = sc;
             flowTab = o.optInt("flowTab", -1);
             loadFlow(o.optJSONArray("flow"));
             sections.clear();
@@ -1209,7 +1463,11 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
             Step st = new Step();
             if (o instanceof String) st.f = (String) o;
             else if (o instanceof Number) { st.sec = ((Number) o).floatValue(); st.answer = true; }
-            else if (o instanceof JSONObject) st.sec = (float) ((JSONObject) o).getDouble("p");
+            else if (o instanceof JSONObject) {
+                JSONObject j = (JSONObject) o;
+                st.sec = (float) j.getDouble("p");
+                if (j.has("bg")) st.bg = j.getString("bg");
+            }
             else throw new Exception("geçersiz adım");
             r[i] = st;
         }
@@ -1226,27 +1484,60 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         return Color.HSVToColor(hsv);
     }
 
-    /** Telefonda olmayan sesleri sırayla indirir. */
+    /** Telefonda olmayan ya da değişmiş sesleri sırayla indirir; artık kullanılmayanları siler. */
+    boolean prefetching = false;
+
     void prefetch() {
-        final ArrayList<String> need = new ArrayList<String>();
+        if (prefetching) return;
+        final java.util.LinkedHashSet<String> need = new java.util.LinkedHashSet<String>();
         ArrayList<Section> all = new ArrayList<Section>(sections);
         if (dock != null) all.add(dock);
         all.addAll(more);
         for (Section s : all) for (Clip c : s.items) {
             need.add(c.f);
             if (c.then != null) for (Clip t : c.then) need.add(t.f);
-            if (c.auto != null) for (Step st : c.auto) if (st.f != null && !need.contains(st.f)) need.add(st.f);
+            if (c.auto != null) addSteps(need, c.auto);
         }
-        prefetchNext(need, 0);
+        for (Act a : acts) addSteps(need, a.steps);
+        if (sleepCfg != null) {
+            if (sleepCfg.intro != null) need.add(sleepCfg.intro);
+            for (String f : sleepCfg.files) need.add(f);
+        }
+        if (need.isEmpty()) return;
+        prefetching = true;
+        new Thread(new Runnable() { @Override public void run() {
+            final ArrayList<String> get = new ArrayList<String>();
+            for (String f : need) {
+                if (!f.matches(Updater.NAME_RE)) continue;
+                File df = clipFile(f);
+                if (df != null ? !fresh(f, df) : (!inAssets(f) || !assetFresh(f))) get.add(f);
+            }
+            // içerikte artık geçmeyen indirilmiş sesleri sil (yer açılır)
+            try {
+                File[] fs = new File(getFilesDir(), "pokapu").listFiles();
+                if (fs != null && need.size() > 20) for (File x : fs) {
+                    String n = x.getName();
+                    String base = n.endsWith(".ogg") ? n.substring(0, n.length() - 4) : n.endsWith(".h") ? n.substring(0, n.length() - 2) : null;
+                    if (base != null && !need.contains(base)) x.delete();
+                }
+            } catch (Exception ignored) {}
+            tickH.post(new Runnable() { @Override public void run() { prefetchNext(get, 0); } });
+        } }, "pokapu-onindir").start();
     }
 
-    void prefetchNext(final List<String> need, final int i) {
-        if (i >= need.size()) return;
-        final String f = need.get(i);
-        if (!f.matches(Updater.NAME_RE) || clipFile(f) != null || inAssets(f)) { prefetchNext(need, i + 1); return; }
+    static void addSteps(java.util.Set<String> need, Step[] steps) {
+        for (Step st : steps) {
+            if (st.f != null) need.add(st.f);
+            if (st.bg != null && st.bg.length() > 0) need.add(st.bg);
+        }
+    }
+
+    void prefetchNext(final List<String> get, final int i) {
+        if (i >= get.size()) { prefetching = false; return; }
+        final String f = get.get(i);
         Updater.fetchClip(f, new Updater.Result<byte[]>() {
-            public void ok(byte[] b) { saveClip(f, b); prefetchNext(need, i + 1); }
-            public void fail(String m) { prefetchNext(need, i + 1); }
+            public void ok(byte[] b) { saveClip(f, b); prefetchNext(get, i + 1); }
+            public void fail(String m) { prefetchNext(get, i + 1); }
         });
     }
 

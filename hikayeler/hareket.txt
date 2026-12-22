@@ -1,0 +1,47 @@
+id: hareket
+baslik: 🤸 Pokapu diyor ki
+
+# Hareket oyunu: Pokapu bir hareket söyler, hareketin sesi çalarken Yusuf yapar, sonra Pokapu över.
+> {fx_ksilofon >} Hareket zamanı! Bu oyunun adı: Pokapu diyor ki! Ben ne dersem, sen onu yapacaksın. Ayağa kalk Yusuf! Hazır mısın? Poka poka puuu!
+? 3
+> Pokapu diyor ki: Tavşan gibi zıpla! Hop, hop, hop! {fx_boing} {fx_boing +0.8} {fx_boing +1.6} {fx_boing +2.4} {fx_boing +3.2}
+~ 0.4
+> Aferin Yusuf!
+~ 0.6
+> Pokapu diyor ki: Kendi etrafında dön! Döööön! {fx_vuus} {fx_vuus +1.5} {fx_vuus +3}
+~ 0.4
+> Harikasın!
+~ 0.6
+> Pokapu diyor ki: Ellerini çırp! Şak, şak, şak! {fx_alkis 4s}
+~ 0.4
+> Süper hareket!
+~ 0.6
+> Pokapu diyor ki: Kollarını aç, uçak ol! Uç, uç, uç! {fx_ucak 5s}
+~ 0.4
+> Çok güzel yaptın!
+~ 0.6
+> Pokapu diyor ki: Fil gibi güm güm yürü! Güm, güm, güm! {fx_fil %80} {fx_fil %60 +2.6}
+~ 0.4
+> Aferin Yusuf!
+~ 0.6
+> Pokapu diyor ki: Kurbağa gibi zıpla! Vırak vırak! {fx_kurbaga} {fx_boing +1.4} {fx_kurbaga +2.4} {fx_boing +3.8}
+~ 0.4
+> Harikasın!
+~ 0.6
+> Pokapu diyor ki: Tren ol, çuf çuf çuf yürü! {fx_tren_gecis 5s}
+~ 0.4
+> Süper hareket!
+~ 0.6
+> Pokapu diyor ki: Kollarını kaldır, yıldızlara uzan! Uzan, uzan! {fx_yildiz} {fx_parilti +2.2}
+~ 0.4
+> Çok güzel yaptın!
+~ 0.6
+> Pokapu diyor ki: Ağaç ol, rüzgarda sallan! Sağa, sola… {fx_ruzgar 5s}
+~ 0.4
+> Aferin Yusuf!
+~ 0.6
+> Pokapu diyor ki: Şimdi heykel ol! Hiç kıpırdama!
+~ 4
+> Tamam, çözüldün! Puku puku puku!
+~ 0.8
+> Çok güzel hareket ettin! Şimdi yere otur. Derin bir nefes al… ve ver. Bir daha: nefes al… ve ver. Aferin Yusuf! Poka poka puuu! {fx_yildiz %50}
