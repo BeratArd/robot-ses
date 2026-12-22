@@ -1,5 +1,5 @@
 {
- "version": 5,
+ "version": 6,
  "sections": [
   {
    "h": "Tanışma",
@@ -1234,6 +1234,136 @@
       "pk_sayi20",
       2,
       "pk_sayi_bitis"
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Hikayeler",
+   "c": "#CDE7FF",
+   "tab": 5,
+   "cols": 1,
+   "items": [
+    {
+     "n": "🚀 Uzaya yolculuk · 3 dk",
+     "f": "pk_m1_01",
+     "t": "Poka poka puuu! Yusuf, bugün seninle uzaya gideceğiz! Ama önce roketimize binmemiz lazım. Sence roketimiz hangi renk olsun?",
+     "auto": [
+      "pk_m1_01",
+      5,
+      "pk_m1_02",
+      4,
+      "pk_m1_03",
+      {
+       "p": 4
+      },
+      "pk_m1_04",
+      {
+       "p": 4
+      },
+      "pk_m1_05",
+      5,
+      "pk_m1_06",
+      {
+       "p": 4
+      },
+      "pk_m1_07",
+      5,
+      "pk_m1_08",
+      5,
+      "pk_m1_09",
+      4,
+      "pk_m1_10",
+      {
+       "p": 1
+      },
+      "pk_m1_11"
+     ]
+    },
+    {
+     "n": "🐰 Kayıp yavru tavşan · 2 dk",
+     "f": "pk_m2_01",
+     "t": "Poka poka puuu! Yusuf, bugün ormanda yürüyüşe çıkıyoruz. Hadi yürüyelim: Tıp, tıp, tıp…",
+     "auto": [
+      "pk_m2_01",
+      {
+       "p": 1
+      },
+      "pk_m2_02",
+      {
+       "p": 4
+      },
+      "pk_m2_03",
+      5,
+      "pk_m2_04",
+      5,
+      "pk_m2_05",
+      {
+       "p": 4
+      },
+      "pk_m2_06",
+      4,
+      "pk_m2_07",
+      {
+       "p": 0.5
+      },
+      "pk_m2_08",
+      {
+       "p": 5
+      },
+      "pk_m2_09",
+      {
+       "p": 0.5
+      },
+      "pk_m2_10"
+     ]
+    },
+    {
+     "n": "🌙 Uykucu yıldız Işıltı · 2 dk",
+     "f": "pk_m3_01",
+     "t": "Yusuf, şimdi sana sakin bir masal anlatacağım. Rahatça uzan. İstersen gözlerini kapatabilirsin.",
+     "auto": [
+      "pk_m3_01",
+      {
+       "p": 1.5
+      },
+      "pk_m3_02",
+      {
+       "p": 1
+      },
+      "pk_m3_03",
+      {
+       "p": 1
+      },
+      "pk_m3_04",
+      {
+       "p": 1
+      },
+      "pk_m3_05",
+      {
+       "p": 1.5
+      },
+      "pk_m3_06",
+      {
+       "p": 3
+      },
+      "pk_m3_07",
+      {
+       "p": 3
+      },
+      "pk_m3_08",
+      {
+       "p": 3
+      },
+      "pk_m3_09",
+      {
+       "p": 3
+      },
+      "pk_m3_10",
+      {
+       "p": 1.5
+      },
+      "pk_m3_11"
      ]
     }
    ]
