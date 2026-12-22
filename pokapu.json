@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "sections": [
   {
    "h": "Tanışma",
@@ -194,6 +194,138 @@
      "n": "🥱 Uykum geldi",
      "f": "pk_uykum",
      "t": "Uykum geldi… Haaaa…"
+    }
+   ]
+  },
+  {
+   "h": "Sayı sayalım",
+   "c": "#B8F2E6",
+   "tab": 4,
+   "items": [
+    {
+     "n": "▶ 1'den 20'ye birlikte sayalım",
+     "f": "pk_sayi_hepsi",
+     "t": "Hadi sayı sayalım! … Bir! İki! Üç! … On dokuz! Yirmi! … Yaşasın! Yirmiye kadar saydık!"
+    }
+   ]
+  },
+  {
+   "h": "Sırayla say",
+   "c": "#D3F8EF",
+   "tab": 4,
+   "seq": true,
+   "next": "Sıradaki",
+   "cols": 4,
+   "items": [
+    {
+     "n": "🎬 Başlayalım",
+     "f": "pk_sayi_basla",
+     "t": "Hadi sayı sayalım! Ben bir sayı söyleyeceğim, sen de benden sonra tekrar edeceksin. Hazır mısın? Poka poka puuu!"
+    },
+    {
+     "n": "1",
+     "f": "pk_sayi01",
+     "t": "Bir!"
+    },
+    {
+     "n": "2",
+     "f": "pk_sayi02",
+     "t": "İki!"
+    },
+    {
+     "n": "3",
+     "f": "pk_sayi03",
+     "t": "Üç!"
+    },
+    {
+     "n": "4",
+     "f": "pk_sayi04",
+     "t": "Dört!"
+    },
+    {
+     "n": "5",
+     "f": "pk_sayi05",
+     "t": "Beş!"
+    },
+    {
+     "n": "6",
+     "f": "pk_sayi06",
+     "t": "Altı!"
+    },
+    {
+     "n": "7",
+     "f": "pk_sayi07",
+     "t": "Yedi!"
+    },
+    {
+     "n": "8",
+     "f": "pk_sayi08",
+     "t": "Sekiz!"
+    },
+    {
+     "n": "9",
+     "f": "pk_sayi09",
+     "t": "Dokuz!"
+    },
+    {
+     "n": "10",
+     "f": "pk_sayi10",
+     "t": "On!"
+    },
+    {
+     "n": "11",
+     "f": "pk_sayi11",
+     "t": "On bir!"
+    },
+    {
+     "n": "12",
+     "f": "pk_sayi12",
+     "t": "On iki!"
+    },
+    {
+     "n": "13",
+     "f": "pk_sayi13",
+     "t": "On üç!"
+    },
+    {
+     "n": "14",
+     "f": "pk_sayi14",
+     "t": "On dört!"
+    },
+    {
+     "n": "15",
+     "f": "pk_sayi15",
+     "t": "On beş!"
+    },
+    {
+     "n": "16",
+     "f": "pk_sayi16",
+     "t": "On altı!"
+    },
+    {
+     "n": "17",
+     "f": "pk_sayi17",
+     "t": "On yedi!"
+    },
+    {
+     "n": "18",
+     "f": "pk_sayi18",
+     "t": "On sekiz!"
+    },
+    {
+     "n": "19",
+     "f": "pk_sayi19",
+     "t": "On dokuz!"
+    },
+    {
+     "n": "20",
+     "f": "pk_sayi20",
+     "t": "Yirmi!"
+    },
+    {
+     "n": "🏁 Bitti!",
+     "f": "pk_sayi_bitis",
+     "t": "Yaşasın! Yirmiye kadar saydık! Sen bir sayı ustasısın Yusuf! Puku puku puku!"
     }
    ]
   },
