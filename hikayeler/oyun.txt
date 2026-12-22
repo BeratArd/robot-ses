@@ -1,0 +1,20 @@
+id: oyun
+baslik: (oyun sesleri)
+
+# Hayvan oyununun cevap sesleri: tek tek düğmelerde çalar (tools/hikaye.py --sadece-ses)
+pk_h_kedi_bildi_ham: {fx_dogru >} Evet! Ben bir kediyim! Miyav! Aferin Yusuf, bildin!
+pk_h_kopek_bildi_ham: {fx_dogru >} Evet! Ben bir köpeğim! Hav hav! Aferin Yusuf, bildin!
+pk_h_inek_bildi_ham: {fx_dogru >} Evet! Ben bir ineğim! Mööö! Aferin Yusuf, bildin!
+pk_h_ordek_bildi_ham: {fx_dogru >} Evet! Ben bir ördeğim! Vak vak! Aferin Yusuf, bildin!
+pk_h_koyun_bildi_ham: {fx_dogru >} Evet! Ben bir koyunum! Meee! Aferin Yusuf, bildin!
+pk_h_horoz_bildi_ham: {fx_dogru >} Evet! Ben bir horozum! Ü-ürü-üüü! Aferin Yusuf, bildin!
+pk_h_kurbaga_bildi_ham: {fx_dogru >} Evet! Ben bir kurbağayım! Vırak vırak! Aferin Yusuf, bildin!
+pk_h_aslan_bildi_ham: {fx_dogru >} Evet! Ben bir aslanım! Rooaar! Aferin Yusuf, bildin!
+pk_h_civciv_bildi_ham: {fx_dogru >} Evet! Ben bir civcivim! Cik cik! Aferin Yusuf, bildin!
+pk_h_at_bildi_ham: {fx_dogru >} Evet! Ben bir atım! İhihihiii! Aferin Yusuf, bildin!
+pk_h_ari_bildi_ham: {fx_dogru >} Evet! Ben bir arıyım! Vızzz! Aferin Yusuf, bildin!
+pk_h_baykus_bildi_ham: {fx_dogru >} Evet! Ben bir baykuşum! Hu huuu! Aferin Yusuf, bildin!
+pk_oyun_yanlis_ham: {fx_yanlis %80 >} Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!
+pk_oyun_basla: {fx_ksilofon >} Hayvan tahmin oyunu başlıyor! Ben bir hayvan sesi yapacağım, sen de hangi hayvan olduğunu bileceksin. Hazır mısın? Poka poka puuu!
+pk_oyun_bitis: Oyun bitti! Bütün hayvanları tanıdın! Sen bir hayvan uzmanısın Yusuf! Puku puku puku! {fx_tada}
+pk_oyun_pbildi: {fx_kutlama %80} Yaşasın, bildim! Poka poka puuu!

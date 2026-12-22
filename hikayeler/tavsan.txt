@@ -1,0 +1,24 @@
+id: tavsan
+baslik: 🐰 Kayıp yavru tavşan
+
+[ortam: amb_orman]
+pk_m2_01: {fx_ksilofon >} Poka poka puuu! Yusuf, bugün ormanda yürüyüşe çıkıyoruz. Hadi yürüyelim: {fx_ayak_yaprak 2.5s} Tıp, tıp, tıp…
+~ 0.8
+pk_m2_02: Kuşlar şarkı söylüyor: {fx_kus} Cik cik cik! Rüzgâr esiyor: {fx_ruzgar} Fışşş… Ağaçlar kocaman! Sen de kollarını kaldır, ağaç gibi uzun ol!
+~ 3
+pk_m2_03: Aaa, dinle! Bir ses geliyor… Hıçk… hıçk… Biri ağlıyor galiba. Gidip bakalım mı?
+? 4
+pk_m2_04: Bir çalının {fx_yaprak} arkasında minicik, bembeyaz bir yavru tavşan var. Adı Pıtırcık. Annesini kaybetmiş. Hadi ona, üzülme, biz sana yardım edeceğiz, diyelim.
+? 4
+pk_m2_05: Annesini bulmak için yola çıktık. Önce bir {ortam amb_dere %60} dereye geldik, şırıl şırıl akıyor. Taşların üstünden atlayarak geçelim: {fx_boing} Hop! {fx_boing} Hop! {fx_boing} Hop!
+~ 3
+pk_m2_06: Derenin kenarında bir ördek var. {fx_ordek >} Vak vak! Ördek hanım, tavşan anneyi gördün mü? Ördek dedi ki: Vak vak! Büyük ağaca doğru gitti! Ördeğe teşekkür edelim: Teşekkürler ördek hanım!
+? 3
+[ortam: amb_orman]
+pk_m2_07: Yolda fındık yiyen bir sincap gördük. {fx_yemek} Kıtır kıtır! Sincap kuyruğunu {fx_yaprak %70} salladı, bize yolu gösterdi.
+~ 0.5
+pk_m2_08: İşte büyük ağaç! Altında kocaman, bembeyaz bir tavşan var. Pıtırcık bağırdı: Anneciğim! {fx_yildiz %80} Sarıldılar, sarıldılar! Sen de kocaman sarılmak ister misin?
+~ 4
+pk_m2_09: Tavşan anne dedi ki: Yavrumu bulduğunuz için çok teşekkür ederim! Ve bize kocaman, turuncu bir havuç {fx_parilti} verdi. Puku puku puku!
+~ 0.5
+pk_m2_10: Yusuf, bugün çok iyi bir şey yaptın, birine yardım ettin. Seninle gurur duyuyorum! Poka poka puuu! {fx_alkis}

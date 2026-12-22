@@ -1,0 +1,26 @@
+id: isilti
+baslik: 🌙 Uykucu yıldız Işıltı
+
+[ortam: amb_gece %80]
+pk_m3_01: {fx_muzik_kutusu %80 -0.5} Yusuf, şimdi sana sakin bir masal anlatacağım. Rahatça uzan. İstersen gözlerini kapatabilirsin.
+~ 1.2
+pk_m3_02: Gökyüzünde minicik bir yıldız varmış. Adı Işıltı'ymış. Işıltı her gece {fx_parilti %60} pırıl pırıl parlarmış. Bir gece Işıltı esnemiş: Haaa… Uykum geldi, demiş. Ama uyumadan önce bütün hayvanlara iyi geceler demek istemiş.
+~ 1
+pk_m3_03: Önce çiftliğe bakmış. İnek ahırda uyuyormuş. Işıltı fısıldamış: İyi geceler inek. İnek de yavaşça demiş: Mööö… İyi geceler. {fx_inek %45}
+~ 1
+pk_m3_04: Sonra kediyi görmüş. Kedi yumuşacık minderinde kıvrılmış. {fx_mirlama %70 -0.3} Mırr… mırr… İyi geceler kedicik.
+~ 1
+pk_m3_05: Kuşlar yuvalarında birbirine sokulmuş. {fx_kus %45} Cik… cik… İyi geceler kuşlar. Göldeki {ortam amb_dere %35} balıklar da yavaş yavaş yüzüyormuş. İyi geceler balıklar.
+~ 1.5
+[ortam: amb_gece %80]
+pk_m3_06: Şimdi biz de Işıltı gibi derin bir nefes alalım. Burnundan yavaşça al…
+~ 3
+pk_m3_07: Ve ağzından yavaşça ver… Fuuu…
+~ 3
+pk_m3_08: Bir kere daha. Burnundan al…
+~ 3
+pk_m3_09: Ağzından ver… Fuuu…
+~ 2.5
+pk_m3_10: Sonra Işıltı, Yusuf'un penceresine bakmış. {fx_ruzgar_cani %50} Yusuf yatağında, yorganının altında, mışıl mışıl. Işıltı fısıldamış: İyi geceler Yusuf. Tatlı rüyalar.
+~ 1.2
+pk_m3_11: {fx_muzik_kutusu %70 -0.5} Işıltı da yumuşacık bir bulutun üstüne kıvrılıp uyumuş. Gökyüzü sessizmiş. Her yer huzurluymuş. İyi geceler Yusuf.

@@ -1,0 +1,12 @@
+id: gunluk
+baslik: (günlük işler ve selamlaşma)
+
+pk_dis: Hadi dişlerimizi fırçalayalım! {fx_dis_fircalama %70 3s} Fırçala, fırçala, {fx_parilti %60} pırıl pırıl!
+pk_el: Hadi ellerimizi yıkayalım! {fx_banyo %80 2.5s} Şıpır şıpır!
+pk_yemek: {fx_ding >} Yemek vakti! Hadi sofraya!
+pk_oyuncak: Oyuncakları toplayalım mı? Kim daha hızlı toplayacak? {fx_ksilofon %80}
+pk_giyin: Hadi giyinelim! {fx_fermuar %70 -0.2} Önce çoraplar!
+pk_uyku: {fx_muzik_kutusu %60 6s -0.6} Uyku vakti geldi. Ben de uyuyorum.
+pk_uykum: Uykum geldi… Haaaa… {fx_horlama %70 +0.2}
+[ortam: amb_kus_sabah %60]
+pk_gunaydin: {fx_horoz %70 >} Günaydın Yusuf! Benim hâlâ uykum var… Biraz daha uyuyalım mı?

@@ -1,0 +1,784 @@
+{
+ "amb_orman": {
+  "ad": "Orman, kuş cıvıltısı",
+  "tur": "ortam",
+  "sure": 24.0,
+  "lufs": -22.0,
+  "kaynak": "https://freesound.org/people/BurghRecords/sounds/490846/",
+  "baslik": "Birds In Forest (Scotland)",
+  "kaydeden": "BurghRecords",
+  "lisans": "CC0"
+ },
+ "amb_gece": {
+  "ad": "Gece, cırcır böcekleri",
+  "tur": "ortam",
+  "sure": 24.0,
+  "lufs": -22.0,
+  "kaynak": "https://freesound.org/people/RyanKingArt/sounds/746366/",
+  "baslik": "Southern Summer Evening Ambience with Crickets 5",
+  "kaydeden": "RyanKingArt",
+  "lisans": "CC0"
+ },
+ "amb_ciftlik": {
+  "ad": "Çiftlik",
+  "tur": "ortam",
+  "sure": 24.0,
+  "lufs": -22.0,
+  "kaynak": "https://freesound.org/people/brunoboselli/sounds/458113/",
+  "baslik": "Countryside",
+  "kaydeden": "brunoboselli",
+  "lisans": "CC0"
+ },
+ "amb_deniz": {
+  "ad": "Deniz kıyısı",
+  "tur": "ortam",
+  "sure": 24.0,
+  "lufs": -22.0,
+  "kaynak": "https://freesound.org/people/jackmichaelking/sounds/518637/",
+  "baslik": "Gentle ocean waves birdsong and gull.WAV",
+  "kaydeden": "jackmichaelking",
+  "lisans": "CC0"
+ },
+ "amb_dere": {
+  "ad": "Dere",
+  "tur": "ortam",
+  "sure": 24.0,
+  "lufs": -23.3,
+  "kaynak": "https://freesound.org/people/kyles/sounds/637831/",
+  "baslik": "stream gentle nearby.flac",
+  "kaydeden": "kyles",
+  "lisans": "CC0"
+ },
+ "amb_yagmur": {
+  "ad": "Hafif yağmur",
+  "tur": "ortam",
+  "sure": 24.0,
+  "lufs": -30.0,
+  "kaynak": "https://freesound.org/people/yzhamua/sounds/188655/",
+  "baslik": "1 Minute Rain (Medium)",
+  "kaydeden": "yzhamua",
+  "lisans": "CC0"
+ },
+ "amb_ruzgar": {
+  "ad": "Ağaçlarda rüzgâr",
+  "tur": "ortam",
+  "sure": 24.0,
+  "lufs": -22.0,
+  "kaynak": "https://freesound.org/people/johanwestling/sounds/460178/",
+  "baslik": "forest_ambience_steady_breeze_summer_sweden_leaves_light_wind_distant_highway_loop_m10.wav",
+  "kaydeden": "johanwestling",
+  "lisans": "CC0"
+ },
+ "amb_uzay": {
+  "ad": "Uzay (rüya gibi)",
+  "tur": "ortam",
+  "sure": 24.0,
+  "lufs": -22.0,
+  "kaynak": "https://freesound.org/people/bassimat/sounds/825882/",
+  "baslik": "Ambient Pad Sample from Thyssia by Venus",
+  "kaydeden": "bassimat",
+  "lisans": "CC0"
+ },
+ "amb_ates": {
+  "ad": "Kamp ateşi",
+  "tur": "ortam",
+  "sure": 23.93,
+  "lufs": -37.0,
+  "kaynak": "https://freesound.org/people/bobv2/sounds/400900/",
+  "baslik": "Campfire 2_01.aif",
+  "kaydeden": "bobv2",
+  "lisans": "CC0"
+ },
+ "amb_denizalti": {
+  "ad": "Su altı",
+  "tur": "ortam",
+  "sure": 24.0,
+  "lufs": -22.0,
+  "kaynak": "https://freesound.org/people/Tim_Verberne/sounds/482167/",
+  "baslik": "Underwater Ambience.wav",
+  "kaydeden": "Tim_Verberne",
+  "lisans": "CC0"
+ },
+ "amb_kus_sabah": {
+  "ad": "Sabah, bahçe",
+  "tur": "ortam",
+  "sure": 24.0,
+  "lufs": -22.0,
+  "kaynak": "https://freesound.org/people/matucha/sounds/157848/",
+  "baslik": "AMB_garden_5am_birds.wav",
+  "kaydeden": "matucha",
+  "lisans": "CC0"
+ },
+ "fx_kedi": {
+  "ad": "Kedi",
+  "tur": "efekt",
+  "sure": 0.88,
+  "lufs": -18.0,
+  "kaynak": "https://freesound.org/people/Countrygirls13/sounds/725043/",
+  "baslik": "Kitten_Meows",
+  "kaydeden": "Countrygirls13",
+  "lisans": "CC0"
+ },
+ "fx_kopek": {
+  "ad": "Köpek",
+  "tur": "efekt",
+  "sure": 1.61,
+  "lufs": -20.8,
+  "kaynak": "https://freesound.org/people/abhisheky948/sounds/625496/",
+  "baslik": "Animal Dog Bark 21.wav",
+  "kaydeden": "abhisheky948",
+  "lisans": "CC0"
+ },
+ "fx_inek": {
+  "ad": "İnek",
+  "tur": "efekt",
+  "sure": 4.96,
+  "lufs": -18.0,
+  "kaynak": "https://freesound.org/people/spurioustransients/sounds/513563/",
+  "baslik": "Cow moo #5",
+  "kaydeden": "spurioustransients",
+  "lisans": "CC0"
+ },
+ "fx_ordek": {
+  "ad": "Ördek",
+  "tur": "efekt",
+  "sure": 0.55,
+  "lufs": -19.0,
+  "kaynak": "https://freesound.org/people/OwennewO/sounds/719114/",
+  "baslik": "Duck Quacking Loudly Three Times",
+  "kaydeden": "OwennewO",
+  "lisans": "CC0"
+ },
+ "fx_koyun": {
+  "ad": "Koyun",
+  "tur": "efekt",
+  "sure": 2.69,
+  "lufs": -18.0,
+  "kaynak": "https://freesound.org/people/michaelperfect/sounds/710297/",
+  "baslik": "Sheep baaing 2 - Norwegian sheep expressing itself concisely to her lamb",
+  "kaydeden": "michaelperfect",
+  "lisans": "CC0"
+ },
+ "fx_horoz": {
+  "ad": "Horoz",
+  "tur": "efekt",
+  "sure": 1.67,
+  "lufs": -18.0,
+  "kaynak": "https://freesound.org/people/BenjaminNelan/sounds/435506/",
+  "baslik": "Rooster Crow 3",
+  "kaydeden": "BenjaminNelan",
+  "lisans": "CC0"
+ },
+ "fx_kurbaga": {
+  "ad": "Kurbağa",
+  "tur": "efekt",
+  "sure": 1.36,
+  "lufs": -18.0,
+  "kaynak": "https://freesound.org/people/katzlbt/sounds/361117/",
+  "baslik": "frog_quak.mp3",
+  "kaydeden": "katzlbt",
+  "lisans": "CC0"
+ },
+ "fx_aslan": {
+  "ad": "Aslan",
+  "tur": "efekt",
+  "sure": 3.28,
+  "lufs": -18.0,
+  "kaynak": "https://freesound.org/people/Bidone/sounds/69571/",
+  "baslik": "Lions two.mp3",
+  "kaydeden": "Bidone",
+  "lisans": "CC0"
+ },
+ "fx_civciv": {
+  "ad": "Civciv",
+  "tur": "efekt",
+  "sure": 1.69,
+  "lufs": -18.4,
+  "kaynak": "https://freesound.org/people/TheKingOfGeeks360/sounds/826677/",
+  "baslik": "Fowl - Chicken; Baby Chick, Peep",
+  "kaydeden": "TheKingOfGeeks360",
+  "lisans": "CC0"
+ },
+ "fx_at": {
+  "ad": "At",
+  "tur": "efekt",
+  "sure": 1.9,
+  "lufs": -18.0,
+  "kaynak": "https://freesound.org/people/Salsero_classic/sounds/826753/",
+  "baslik": "Renill de cavall / Horse Neigh",
+  "kaydeden": "Salsero_classic",
+  "lisans": "CC0"
+ },
+ "fx_ari": {
+  "ad": "Arı",
+  "tur": "efekt",
+  "sure": 3.96,
+  "lufs": -18.0,
+  "kaynak": "https://freesound.org/people/reg7783/sounds/135646/",
+  "baslik": "flying_insect.wav",
+  "kaydeden": "reg7783",
+  "lisans": "CC0"
+ },
+ "fx_baykus": {
+  "ad": "Baykuş",
+  "tur": "efekt",
+  "sure": 3.96,
+  "lufs": -18.0,
+  "kaynak": "https://freesound.org/people/thegoosington/sounds/454842/",
+  "baslik": "HOOT.wav",
+  "kaydeden": "thegoosington",
+  "lisans": "CC0"
+ },
+ "fx_tavuk": {
+  "ad": "Tavuk",
+  "tur": "efekt",
+  "sure": 3.76,
+  "lufs": -18.0,
+  "kaynak": "https://freesound.org/people/JhennaSide/sounds/455905/",
+  "baslik": "chicken.wav",
+  "kaydeden": "JhennaSide",
+  "lisans": "CC0"
+ },
+ "fx_esek": {
+  "ad": "Eşek",
+  "tur": "efekt",
+  "sure": 4.96,
+  "lufs": -18.0,
+  "kaynak": "https://freesound.org/people/felix.blume/sounds/157763/",
+  "baslik": "A donkey is braying in his enclosure, in south of France.",
+  "kaydeden": "felix.blume",
+  "lisans": "CC0"
+ },
+ "fx_fil": {
+  "ad": "Fil",
+  "tur": "efekt",
+  "sure": 2.11,
+  "lufs": -18.0,
+  "kaynak": "https://freesound.org/people/okaywhatever444/sounds/885934/",
+  "baslik": "elephant_trumpeting",
+  "kaydeden": "okaywhatever444",
+  "lisans": "CC0"
+ },
+ "fx_kus": {
+  "ad": "Kuş",
+  "tur": "efekt",
+  "sure": 3.37,
+  "lufs": -18.0,
+  "kaynak": "https://freesound.org/people/qubodup/sounds/854987/",
+  "baslik": "Nightingale 23",
+  "kaydeden": "qubodup",
+  "lisans": "CC0"
+ },
+ "fx_at_nal": {
+  "ad": "At koşusu",
+  "tur": "efekt",
+  "sure": 4.96,
+  "lufs": -21.9,
+  "kaynak": "https://freesound.org/people/craigsmith/sounds/675421/",
+  "baslik": "S01-03_Foley horse gallops in with bridle jingle; dirt.wav",
+  "kaydeden": "craigsmith",
+  "lisans": "CC0"
+ },
+ "fx_roket": {
+  "ad": "Roket kalkışı",
+  "tur": "efekt",
+  "sure": 6.0,
+  "lufs": -18.5,
+  "kaynak": "https://freesound.org/people/humanoide9000/sounds/329029/",
+  "baslik": "meteor flyby + Rocket Launch (havai fişek, 700 Hz üstü) katmanı",
+  "kaydeden": "humanoide9000",
+  "lisans": "CC0",
+  "kaynak2": "https://freesound.org/people/qubodup/sounds/840511/",
+  "kaydeden2": "qubodup"
+ },
+ "fx_ucak": {
+  "ad": "Uçak geçişi",
+  "tur": "efekt",
+  "sure": 5.87,
+  "lufs": -18.8,
+  "kaynak": "https://freesound.org/people/Snipperbes/sounds/145365/",
+  "baslik": "Low Airplane Fly By",
+  "kaydeden": "Snipperbes",
+  "lisans": "CC0"
+ },
+ "fx_tren": {
+  "ad": "Tren düdüğü",
+  "tur": "efekt",
+  "sure": 3.04,
+  "lufs": -18.0,
+  "kaynak": "https://freesound.org/people/Bidone/sounds/71778/",
+  "baslik": "Steam Whistle.mp3",
+  "kaydeden": "Bidone",
+  "lisans": "CC0"
+ },
+ "fx_tren_gecis": {
+  "ad": "Tren geçişi",
+  "tur": "efekt",
+  "sure": 4.8,
+  "lufs": -18.0,
+  "kaynak": "https://freesound.org/people/FunWithSound/sounds/591937/",
+  "baslik": "Train Passing By 54 with Chugging, Steam Whistle.mp3",
+  "kaydeden": "FunWithSound",
+  "lisans": "CC0"
+ },
+ "fx_korna": {
+  "ad": "Araba kornası",
+  "tur": "efekt",
+  "sure": 0.53,
+  "lufs": -18.0,
+  "kaynak": "https://freesound.org/people/AmishRob/sounds/423990/",
+  "baslik": "Car horn beep beep two beeps honk honk",
+  "kaydeden": "AmishRob",
+  "lisans": "CC0"
+ },
+ "fx_bisiklet_zili": {
+  "ad": "Bisiklet zili",
+  "tur": "efekt",
+  "sure": 1.26,
+  "lufs": -18.0,
+  "kaynak": "https://freesound.org/people/nikiforov5000/sounds/330956/",
+  "baslik": "Bicycle_Bell.wav",
+  "kaydeden": "nikiforov5000",
+  "lisans": "CC0"
+ },
+ "fx_gemi": {
+  "ad": "Gemi düdüğü",
+  "tur": "efekt",
+  "sure": 4.19,
+  "lufs": -18.0,
+  "kaynak": "https://freesound.org/people/coalcon/sounds/636075/",
+  "baslik": "Ship Horn - Fog Horn - Cruise Ship Grand Princess",
+  "kaydeden": "coalcon",
+  "lisans": "CC0"
+ },
+ "fx_araba_gecis": {
+  "ad": "Araba geçişi",
+  "tur": "efekt",
+  "sure": 4.96,
+  "lufs": -18.0,
+  "kaynak": "https://freesound.org/people/NachtmahrTV/sounds/553259/",
+  "baslik": "passing car",
+  "kaydeden": "NachtmahrTV",
+  "lisans": "CC0"
+ },
+ "fx_kapi_vurma": {
+  "ad": "Kapı tıklatma",
+  "tur": "efekt",
+  "sure": 1.29,
+  "lufs": -26.0,
+  "kaynak": "https://freesound.org/people/HunteR4708/sounds/256513/",
+  "baslik": "Knock on the door",
+  "kaydeden": "HunteR4708",
+  "lisans": "CC0"
+ },
+ "fx_kapi_acilma": {
+  "ad": "Kapı açılması",
+  "tur": "efekt",
+  "sure": 2.44,
+  "lufs": -29.3,
+  "kaynak": "https://freesound.org/people/dossantosbarbosa/sounds/482293/",
+  "baslik": "Door open and close",
+  "kaydeden": "dossantosbarbosa",
+  "lisans": "CC0"
+ },
+ "fx_kapi_zili": {
+  "ad": "Kapı zili",
+  "tur": "efekt",
+  "sure": 2.51,
+  "lufs": -20.2,
+  "kaynak": "https://freesound.org/people/baujahr66/sounds/157251/",
+  "baslik": "dingdong2.wav",
+  "kaydeden": "baujahr66",
+  "lisans": "CC0"
+ },
+ "fx_saat": {
+  "ad": "Saat tık tak",
+  "tur": "efekt",
+  "sure": 4.96,
+  "lufs": -26.2,
+  "kaynak": "https://freesound.org/people/DiArchangeli/sounds/462929/",
+  "baslik": "Cuckoo Clock Ticking.aif",
+  "kaydeden": "DiArchangeli",
+  "lisans": "CC0"
+ },
+ "fx_su_dokme": {
+  "ad": "Su dökme",
+  "tur": "efekt",
+  "sure": 3.88,
+  "lufs": -18.2,
+  "kaynak": "https://freesound.org/people/Black_River_Phonogram/sounds/414077/",
+  "baslik": "Water To Glass",
+  "kaydeden": "Black_River_Phonogram",
+  "lisans": "CC0"
+ },
+ "fx_banyo": {
+  "ad": "Banyo suyu",
+  "tur": "efekt",
+  "sure": 3.96,
+  "lufs": -27.2,
+  "kaynak": "https://freesound.org/people/sgcardinal/sounds/395080/",
+  "baslik": "Getting Into a Bathtub.WAV",
+  "kaydeden": "sgcardinal",
+  "lisans": "CC0"
+ },
+ "fx_dis_fircalama": {
+  "ad": "Diş fırçalama",
+  "tur": "efekt",
+  "sure": 4.96,
+  "lufs": -22.4,
+  "kaynak": "https://freesound.org/people/miekyj/sounds/326454/",
+  "baslik": "Brushing Teeth OWI.wav",
+  "kaydeden": "miekyj",
+  "lisans": "CC0"
+ },
+ "fx_esneme": {
+  "ad": "Esneme",
+  "tur": "efekt",
+  "sure": 1.31,
+  "lufs": -18.0,
+  "kaynak": "https://freesound.org/people/rowlification/sounds/701090/",
+  "baslik": "Yawning",
+  "kaydeden": "rowlification",
+  "lisans": "CC0"
+ },
+ "fx_horlama": {
+  "ad": "Horlama",
+  "tur": "efekt",
+  "sure": 2.32,
+  "lufs": -19.5,
+  "kaynak": "https://freesound.org/people/stevielematt/sounds/760036/",
+  "baslik": "SNORE-03_44100",
+  "kaydeden": "stevielematt",
+  "lisans": "CC0"
+ },
+ "fx_kasik": {
+  "ad": "Kaşık, çay karıştırma",
+  "tur": "efekt",
+  "sure": 2.9,
+  "lufs": -27.4,
+  "kaynak": "https://freesound.org/people/sraburns1/sounds/634433/",
+  "baslik": "stirring up tea/coffee in a mug /revolver el te en un tazón.m4a",
+  "kaydeden": "sraburns1",
+  "lisans": "CC0"
+ },
+ "fx_dugme": {
+  "ad": "Işık düğmesi",
+  "tur": "efekt",
+  "sure": 0.92,
+  "lufs": -26.9,
+  "kaynak": "https://freesound.org/people/FillSoko/sounds/257958/",
+  "baslik": "Light Switch ON / OFF",
+  "kaydeden": "FillSoko",
+  "lisans": "CC0"
+ },
+ "fx_kemer": {
+  "ad": "Emniyet kemeri",
+  "tur": "efekt",
+  "sure": 1.43,
+  "lufs": -24.0,
+  "kaynak": "https://freesound.org/people/fatboy94/sounds/535807/",
+  "baslik": "Clicking Seatbelt.wav",
+  "kaydeden": "fatboy94",
+  "lisans": "CC0"
+ },
+ "fx_fermuar": {
+  "ad": "Fermuar",
+  "tur": "efekt",
+  "sure": 2.79,
+  "lufs": -21.9,
+  "kaynak": "https://freesound.org/people/Josh%20Herman/sounds/81115/",
+  "baslik": "ziper TLM_15.aiff",
+  "kaydeden": "Josh Herman",
+  "lisans": "CC0"
+ },
+ "fx_yemek": {
+  "ad": "Yemek yeme (hapır hupur)",
+  "tur": "efekt",
+  "sure": 2.12,
+  "lufs": -22.9,
+  "kaynak": "https://freesound.org/people/775noise/sounds/494568/",
+  "baslik": "Biting into an apple.wav",
+  "kaydeden": "775noise",
+  "lisans": "CC0"
+ },
+ "fx_ayak_cimen": {
+  "ad": "Çimende yürüme",
+  "tur": "efekt",
+  "sure": 4.96,
+  "lufs": -28.5,
+  "kaynak": "https://freesound.org/people/IENBA/sounds/658429/",
+  "baslik": "Animal Footsteps",
+  "kaydeden": "IENBA",
+  "lisans": "CC0"
+ },
+ "fx_ayak_yaprak": {
+  "ad": "Yapraklarda yürüme",
+  "tur": "efekt",
+  "sure": 4.95,
+  "lufs": -33.0,
+  "kaynak": "https://freesound.org/people/Magdaadga/sounds/420390/",
+  "baslik": "walking the leaves",
+  "kaydeden": "Magdaadga",
+  "lisans": "CC0"
+ },
+ "fx_top": {
+  "ad": "Top sekmesi",
+  "tur": "efekt",
+  "sure": 3.84,
+  "lufs": -23.0,
+  "kaynak": "https://freesound.org/people/SomeoneCool15/sounds/423778/",
+  "baslik": "Rubber ball bouncing.mp3",
+  "kaydeden": "SomeoneCool15",
+  "lisans": "CC0"
+ },
+ "fx_sicrama": {
+  "ad": "Suya düşme, şapır",
+  "tur": "efekt",
+  "sure": 1.8,
+  "lufs": -18.2,
+  "kaynak": "https://freesound.org/people/petenice/sounds/9508/",
+  "baslik": "SPLASH.wav",
+  "kaydeden": "petenice",
+  "lisans": "CC0"
+ },
+ "fx_yaprak": {
+  "ad": "Yaprak hışırtısı",
+  "tur": "efekt",
+  "sure": 3.81,
+  "lufs": -19.1,
+  "kaynak": "https://freesound.org/people/vibe_crc/sounds/59315/",
+  "baslik": "looking_in_bushes.wav",
+  "kaydeden": "vibe_crc",
+  "lisans": "CC0"
+ },
+ "fx_kazma": {
+  "ad": "Toprak kazma",
+  "tur": "efekt",
+  "sure": 1.29,
+  "lufs": -27.1,
+  "kaynak": "https://freesound.org/people/ernstBWP/sounds/568846/",
+  "baslik": "SHOVELING.WAV",
+  "kaydeden": "ernstBWP",
+  "lisans": "CC0"
+ },
+ "fx_pat": {
+  "ad": "Yumuşak iniş, pat",
+  "tur": "efekt",
+  "sure": 0.35,
+  "lufs": -19.6,
+  "kaynak": "https://freesound.org/people/apinasaundi/sounds/405705/",
+  "baslik": "found matress hit.wav",
+  "kaydeden": "apinasaundi",
+  "lisans": "CC0"
+ },
+ "fx_mirlama": {
+  "ad": "Kedi mırlaması",
+  "tur": "efekt",
+  "sure": 5.96,
+  "lufs": -23.3,
+  "kaynak": "https://freesound.org/people/Joao_Janz/sounds/473694/",
+  "baslik": "Cat Purring Close 2.wav",
+  "kaydeden": "Joao_Janz",
+  "lisans": "CC0"
+ },
+ "fx_kayma": {
+  "ad": "Kaydırak, kayma düdüğü",
+  "tur": "efekt",
+  "sure": 2.14,
+  "lufs": -18.0,
+  "kaynak": "https://freesound.org/people/sheepfilms/sounds/202753/",
+  "baslik": "Slide Whistle",
+  "kaydeden": "sheepfilms",
+  "lisans": "CC0"
+ },
+ "fx_boing": {
+  "ad": "Boing, zıplama",
+  "tur": "efekt",
+  "sure": 0.45,
+  "lufs": -18.0,
+  "kaynak": "https://freesound.org/people/stevielematt/sounds/538066/",
+  "baslik": "BOINGS_Jews Harp.wav",
+  "kaydeden": "stevielematt",
+  "lisans": "CC0"
+ },
+ "fx_pop": {
+  "ad": "Baloncuk patlaması",
+  "tur": "efekt",
+  "sure": 0.98,
+  "lufs": -20.8,
+  "kaynak": "https://freesound.org/people/onikage22/sounds/240566/",
+  "baslik": "blip-plock-pop",
+  "kaydeden": "onikage22",
+  "lisans": "CC0"
+ },
+ "fx_ruzgar": {
+  "ad": "Rüzgâr esintisi",
+  "tur": "efekt",
+  "sure": 4.96,
+  "lufs": -18.0,
+  "kaynak": "https://freesound.org/people/ZIP.Creates/sounds/726314/",
+  "baslik": "wind 3",
+  "kaydeden": "ZIP.Creates",
+  "lisans": "CC0"
+ },
+ "fx_vuus": {
+  "ad": "Vuuş (hızlı geçiş)",
+  "tur": "efekt",
+  "sure": 1.11,
+  "lufs": -20.9,
+  "kaynak": "https://freesound.org/people/DJT4NN3R/sounds/449988/",
+  "baslik": "whoosh_med_high",
+  "kaydeden": "DJT4NN3R",
+  "lisans": "CC0"
+ },
+ "fx_balon": {
+  "ad": "Balon şişirme",
+  "tur": "efekt",
+  "sure": 3.28,
+  "lufs": -18.0,
+  "kaynak": "https://freesound.org/people/Gniffelbaf/sounds/82147/",
+  "baslik": "Balloon-Inflate-18.wav",
+  "kaydeden": "Gniffelbaf",
+  "lisans": "CC0"
+ },
+ "fx_kar_adim": {
+  "ad": "Karda yürüme",
+  "tur": "efekt",
+  "sure": 4.95,
+  "lufs": -23.7,
+  "kaynak": "https://freesound.org/people/MarcMatthewsMusic/sounds/420547/",
+  "baslik": "Footsteps_Snow_03.wav",
+  "kaydeden": "MarcMatthewsMusic",
+  "lisans": "CC0"
+ },
+ "fx_sihir": {
+  "ad": "Sihirli değnek",
+  "tur": "efekt",
+  "sure": 3.77,
+  "lufs": -18.0,
+  "kaynak": "https://freesound.org/people/qubodup/sounds/211624/",
+  "baslik": "Magic Wand Glitter",
+  "kaydeden": "qubodup",
+  "lisans": "CC0"
+ },
+ "fx_parilti": {
+  "ad": "Parıltı",
+  "tur": "efekt",
+  "sure": 2.78,
+  "lufs": -18.0,
+  "kaynak": "https://freesound.org/people/newagesoup/sounds/351408/",
+  "baslik": "GLEAM-GLOW-SFX-CHIME.wav",
+  "kaydeden": "newagesoup",
+  "lisans": "CC0"
+ },
+ "fx_yildiz": {
+  "ad": "Kayan yıldız",
+  "tur": "efekt",
+  "sure": 3.76,
+  "lufs": -18.0,
+  "kaynak": "https://freesound.org/people/Cunningar0807/sounds/436128/",
+  "baslik": "Harp Glissando Up.aiff",
+  "kaydeden": "Cunningar0807",
+  "lisans": "CC0"
+ },
+ "fx_ruzgar_cani": {
+  "ad": "Rüzgâr çanı",
+  "tur": "efekt",
+  "sure": 4.8,
+  "lufs": -18.0,
+  "kaynak": "https://freesound.org/people/johnnyguitar01/sounds/418164/",
+  "baslik": "gentle chime tree.wav",
+  "kaydeden": "johnnyguitar01",
+  "lisans": "CC0"
+ },
+ "fx_dogru": {
+  "ad": "Doğru cevap",
+  "tur": "efekt",
+  "sure": 2.02,
+  "lufs": -18.0,
+  "kaynak": "https://freesound.org/people/FunWithSound/sounds/456965/",
+  "baslik": "Short Success Sound Glockenspiel Treasure Video Game.mp3",
+  "kaydeden": "FunWithSound",
+  "lisans": "CC0"
+ },
+ "fx_yanlis": {
+  "ad": "Yanlış cevap (yumuşak)",
+  "tur": "efekt",
+  "sure": 1.8,
+  "lufs": -18.0,
+  "kaynak": "https://freesound.org/people/YoshikaMiyafuji/sounds/834512/",
+  "baslik": "Fail Sound (Wa-Wa-Wah)",
+  "kaydeden": "YoshikaMiyafuji",
+  "lisans": "CC0"
+ },
+ "fx_tada": {
+  "ad": "Ta-da!",
+  "tur": "efekt",
+  "sure": 3.75,
+  "lufs": -18.0,
+  "kaynak": "https://freesound.org/people/jimhancock/sounds/376318/",
+  "baslik": "TaDa!.wav",
+  "kaydeden": "jimhancock",
+  "lisans": "CC0"
+ },
+ "fx_kutlama": {
+  "ad": "Çocuk sevinci, yaşasın",
+  "tur": "efekt",
+  "sure": 0.84,
+  "lufs": -18.0,
+  "kaynak": "https://freesound.org/people/MrFossy/sounds/521900/",
+  "baslik": "Voice_Child_WowCelebration.wav",
+  "kaydeden": "MrFossy",
+  "lisans": "CC0"
+ },
+ "fx_alkis": {
+  "ad": "Alkış",
+  "tur": "efekt",
+  "sure": 4.96,
+  "lufs": -25.7,
+  "kaynak": "https://freesound.org/people/gladkiy/sounds/347033/",
+  "baslik": "01 small group clapping - theatre XY mics.wav",
+  "kaydeden": "gladkiy",
+  "lisans": "CC0"
+ },
+ "fx_dudukler": {
+  "ad": "Parti düdüğü",
+  "tur": "efekt",
+  "sure": 1.82,
+  "lufs": -18.0,
+  "kaynak": "https://freesound.org/people/TiesWijnen/sounds/460496/",
+  "baslik": "Party horn",
+  "kaydeden": "TiesWijnen",
+  "lisans": "CC0"
+ },
+ "fx_ding": {
+  "ad": "Zil, ding",
+  "tur": "efekt",
+  "sure": 1.78,
+  "lufs": -18.0,
+  "kaynak": "https://freesound.org/people/tonmayster/sounds/685111/",
+  "baslik": "desk bell center.mp3",
+  "kaydeden": "tonmayster",
+  "lisans": "CC0"
+ },
+ "fx_ksilofon": {
+  "ad": "Ksilofon",
+  "tur": "efekt",
+  "sure": 2.95,
+  "lufs": -18.0,
+  "kaynak": "https://freesound.org/people/jcookvoice/sounds/609387/",
+  "baslik": "fun with fisher price xlophone.wav",
+  "kaydeden": "jcookvoice",
+  "lisans": "CC0"
+ },
+ "fx_muzik_kutusu": {
+  "ad": "Müzik kutusu",
+  "tur": "efekt",
+  "sure": 8.8,
+  "lufs": -20.2,
+  "kaynak": "https://freesound.org/people/Rolly-SFX/sounds/485516/",
+  "baslik": "Swan Lake, Tiny Keychain Music Box (Loopable).flac",
+  "kaydeden": "Rolly-SFX",
+  "lisans": "CC0"
+ }
+}

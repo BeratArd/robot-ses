@@ -1,0 +1,29 @@
+id: uzay
+baslik: 🚀 Uzaya yolculuk
+
+[ortam: amb_kus_sabah %70]
+pk_m1_01: {fx_ksilofon >} Poka poka puuu! Yusuf, bugün seninle uzaya gideceğiz! Ama önce roketimize binmemiz lazım. Sence roketimiz hangi renk olsun?
+? 4
+pk_m1_02: Ooo, ne güzel bir renk! Hadi roketimize binelim. Kemerini bağla! {fx_kemer -0.05} Çıt! Bağladın mı?
+? 3
+[ortam: yok]
+pk_m1_03: Şimdi benimle geri sayalım: Beş! Dört! Üç! İki! Bir! {fx_roket -0.2} Kalkııış! Vıııınnn! Kollarını aç, uçuyoruz!
+~ 1.5
+[ortam: amb_uzay]
+pk_m1_04: Bak Yusuf, evimiz aşağıda minicik kaldı. Bulutların arasından geçiyoruz. {fx_vuus %80} Puf puf puf! Şimdi de yıldızlar göründü, {fx_parilti} pırıl pırıl! Sen de yıldızlara el salla!
+~ 3
+pk_m1_05: Aaa, bak! Kocaman, yuvarlak, sapsarı bir şey var. {fx_yildiz} Bu Ay! Ay'a inelim mi?
+? 4
+pk_m1_06: Yavaş yavaş… {fx_pat} Pat! İndik! Ay'da her şey çok hafif. Zıplayınca havada uçuyorsun! Hadi sen de zıpla! {fx_boing} Hop! {fx_boing} Hop! {fx_boing} Hop!
+~ 3
+pk_m1_07: Aaa, bir taşın arkasından minicik yeşil bir arkadaş çıktı. {fx_sihir} Adı Bıdık. Bıdık biraz utangaç. Hadi ona merhaba diyelim: Merhaba Bıdık!
+? 4
+pk_m1_08: Bıdık çok sevindi ve dedi ki: Benim hiç arkadaşım yoktu. Benimle oynar mısınız? Ne dersin Yusuf, oynayalım mı?
+? 4
+pk_m1_09: {fx_kutlama %70} Yaşasın! Bıdık'la Ay'da saklambaç oynadık, kraterlerden {fx_kayma} kaydık, yıldız {fx_parilti %80} topladık. Ama hava kararıyor, eve dönme vakti. Bıdık'a hoşça kal diyelim: Hoşça kal Bıdık, yine geleceğiz!
+? 3
+[ortam: yok]
+pk_m1_10: Roketimize bindik. {fx_kemer -0.05} Çıt! Hadi geri sayalım: Beş! Dört! Üç! İki! Bir! {fx_roket -0.2} Vıııınnn!
+~ 1
+[ortam: amb_kus_sabah %70]
+pk_m1_11: Ve… {fx_pat} Pat! Evimize indik. Ne güzel bir yolculuktu Yusuf! Uzaya gittik, Ay'a indik, yeni bir arkadaş bulduk. Seninle macera yaşamak çok güzel. Poka poka puuu! {fx_tada}

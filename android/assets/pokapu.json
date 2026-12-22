@@ -1,5 +1,5 @@
 {
- "version": 7,
+ "version": 8,
  "sections": [
   {
    "h": "Tanışma",
@@ -19,7 +19,7 @@
    "items": [
     {
      "n": "☀️ Günaydın",
-     "f": "pk_gunaydin",
+     "f": "hk_gunluk_08",
      "t": "Günaydın Yusuf! Benim hâlâ uykum var… Biraz daha uyuyalım mı?",
      "ask": "Yusuf ne dedi?",
      "then": [
@@ -162,37 +162,37 @@
    "items": [
     {
      "n": "🪥 Diş fırçalama",
-     "f": "pk_dis",
+     "f": "hk_gunluk_01",
      "t": "Hadi dişlerimizi fırçalayalım! Fırçala, fırçala, pırıl pırıl!"
     },
     {
      "n": "🧼 El yıkama",
-     "f": "pk_el",
+     "f": "hk_gunluk_02",
      "t": "Hadi ellerimizi yıkayalım! Şıpır şıpır!"
     },
     {
      "n": "🍽️ Yemek vakti",
-     "f": "pk_yemek",
+     "f": "hk_gunluk_03",
      "t": "Yemek vakti! Hadi sofraya!"
     },
     {
      "n": "🧸 Oyuncak toplama",
-     "f": "pk_oyuncak",
+     "f": "hk_gunluk_04",
      "t": "Oyuncakları toplayalım mı? Kim daha hızlı toplayacak?"
     },
     {
      "n": "👕 Giyinme",
-     "f": "pk_giyin",
+     "f": "hk_gunluk_05",
      "t": "Hadi giyinelim! Önce çoraplar!"
     },
     {
      "n": "🛏️ Uyku vakti",
-     "f": "pk_uyku",
+     "f": "hk_gunluk_06",
      "t": "Uyku vakti geldi. Ben de uyuyorum."
     },
     {
      "n": "🥱 Uykum geldi",
-     "f": "pk_uykum",
+     "f": "hk_gunluk_07",
      "t": "Uykum geldi… Haaaa…"
     }
    ]
@@ -252,7 +252,7 @@
       "pk_sayi20",
       1.8,
       "pk_sayi_bitis",
-      "sfx_kutlama"
+      "fx_alkis"
      ]
     }
    ]
@@ -384,12 +384,12 @@
    "items": [
     {
      "n": "🎬 Oyunu başlat",
-     "f": "pk_oyun_basla",
+     "f": "hk_oyun_14",
      "t": "Hayvan tahmin oyunu başlıyor! Ben bir hayvan sesi yapacağım, sen de hangi hayvan olduğunu bileceksin. Hazır mısın? Poka poka puuu!"
     },
     {
      "n": "🏁 Oyun bitti",
-     "f": "pk_oyun_bitis",
+     "f": "hk_oyun_15",
      "t": "Oyun bitti! Bütün hayvanları tanıdın! Sen bir hayvan uzmanısın Yusuf! Puku puku puku!"
     }
    ]
@@ -410,13 +410,13 @@
      "then": [
       {
        "n": "✅ Bildi",
-       "f": "pk_h_kedi_bildi",
+       "f": "hk_oyun_01",
        "t": "Evet! Ben bir kediyim! Miyav! Aferin Yusuf, bildin!",
        "c": "#B9F3C9"
       },
       {
        "n": "❌ Yanlış dedi",
-       "f": "pk_oyun_yanlis",
+       "f": "hk_oyun_13",
        "t": "Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!",
        "c": "#FFD1D1"
       },
@@ -434,7 +434,7 @@
       },
       {
        "n": "🔊 Gerçek ses",
-       "f": "sfx_gercek_kedi",
+       "f": "fx_kedi",
        "t": "(gerçek kedi sesi)",
        "c": "#DCDCFF"
       }
@@ -448,13 +448,13 @@
      "then": [
       {
        "n": "✅ Bildi",
-       "f": "pk_h_kopek_bildi",
+       "f": "hk_oyun_02",
        "t": "Evet! Ben bir köpeğim! Hav hav! Aferin Yusuf, bildin!",
        "c": "#B9F3C9"
       },
       {
        "n": "❌ Yanlış dedi",
-       "f": "pk_oyun_yanlis",
+       "f": "hk_oyun_13",
        "t": "Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!",
        "c": "#FFD1D1"
       },
@@ -472,7 +472,7 @@
       },
       {
        "n": "🔊 Gerçek ses",
-       "f": "sfx_gercek_kopek",
+       "f": "fx_kopek",
        "t": "(gerçek köpek sesi)",
        "c": "#DCDCFF"
       }
@@ -486,13 +486,13 @@
      "then": [
       {
        "n": "✅ Bildi",
-       "f": "pk_h_inek_bildi",
+       "f": "hk_oyun_03",
        "t": "Evet! Ben bir ineğim! Mööö! Aferin Yusuf, bildin!",
        "c": "#B9F3C9"
       },
       {
        "n": "❌ Yanlış dedi",
-       "f": "pk_oyun_yanlis",
+       "f": "hk_oyun_13",
        "t": "Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!",
        "c": "#FFD1D1"
       },
@@ -510,7 +510,7 @@
       },
       {
        "n": "🔊 Gerçek ses",
-       "f": "sfx_gercek_inek",
+       "f": "fx_inek",
        "t": "(gerçek inek sesi)",
        "c": "#DCDCFF"
       }
@@ -524,13 +524,13 @@
      "then": [
       {
        "n": "✅ Bildi",
-       "f": "pk_h_ordek_bildi",
+       "f": "hk_oyun_04",
        "t": "Evet! Ben bir ördeğim! Vak vak! Aferin Yusuf, bildin!",
        "c": "#B9F3C9"
       },
       {
        "n": "❌ Yanlış dedi",
-       "f": "pk_oyun_yanlis",
+       "f": "hk_oyun_13",
        "t": "Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!",
        "c": "#FFD1D1"
       },
@@ -545,6 +545,12 @@
        "f": "pk_h_ordek_cevap",
        "t": "Ben bir ördeğim! Hadi beraber yapalım: Vak vak!",
        "c": "#CFE8FF"
+      },
+      {
+       "n": "🔊 Gerçek ses",
+       "f": "fx_ordek",
+       "t": "(gerçek ördek sesi)",
+       "c": "#DCDCFF"
       }
      ]
     },
@@ -556,13 +562,13 @@
      "then": [
       {
        "n": "✅ Bildi",
-       "f": "pk_h_koyun_bildi",
+       "f": "hk_oyun_05",
        "t": "Evet! Ben bir koyunum! Meee! Aferin Yusuf, bildin!",
        "c": "#B9F3C9"
       },
       {
        "n": "❌ Yanlış dedi",
-       "f": "pk_oyun_yanlis",
+       "f": "hk_oyun_13",
        "t": "Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!",
        "c": "#FFD1D1"
       },
@@ -577,6 +583,12 @@
        "f": "pk_h_koyun_cevap",
        "t": "Ben bir koyunum! Hadi beraber yapalım: Meee!",
        "c": "#CFE8FF"
+      },
+      {
+       "n": "🔊 Gerçek ses",
+       "f": "fx_koyun",
+       "t": "(gerçek koyun sesi)",
+       "c": "#DCDCFF"
       }
      ]
     },
@@ -588,13 +600,13 @@
      "then": [
       {
        "n": "✅ Bildi",
-       "f": "pk_h_horoz_bildi",
+       "f": "hk_oyun_06",
        "t": "Evet! Ben bir horozum! Ü-ürü-üüü! Aferin Yusuf, bildin!",
        "c": "#B9F3C9"
       },
       {
        "n": "❌ Yanlış dedi",
-       "f": "pk_oyun_yanlis",
+       "f": "hk_oyun_13",
        "t": "Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!",
        "c": "#FFD1D1"
       },
@@ -612,7 +624,7 @@
       },
       {
        "n": "🔊 Gerçek ses",
-       "f": "sfx_gercek_horoz",
+       "f": "fx_horoz",
        "t": "(gerçek horoz sesi)",
        "c": "#DCDCFF"
       }
@@ -626,13 +638,13 @@
      "then": [
       {
        "n": "✅ Bildi",
-       "f": "pk_h_kurbaga_bildi",
+       "f": "hk_oyun_07",
        "t": "Evet! Ben bir kurbağayım! Vırak vırak! Aferin Yusuf, bildin!",
        "c": "#B9F3C9"
       },
       {
        "n": "❌ Yanlış dedi",
-       "f": "pk_oyun_yanlis",
+       "f": "hk_oyun_13",
        "t": "Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!",
        "c": "#FFD1D1"
       },
@@ -647,6 +659,12 @@
        "f": "pk_h_kurbaga_cevap",
        "t": "Ben bir kurbağayım! Hadi beraber yapalım: Vırak vırak!",
        "c": "#CFE8FF"
+      },
+      {
+       "n": "🔊 Gerçek ses",
+       "f": "fx_kurbaga",
+       "t": "(gerçek kurbağa sesi)",
+       "c": "#DCDCFF"
       }
      ]
     },
@@ -658,13 +676,13 @@
      "then": [
       {
        "n": "✅ Bildi",
-       "f": "pk_h_aslan_bildi",
+       "f": "hk_oyun_08",
        "t": "Evet! Ben bir aslanım! Rooaar! Aferin Yusuf, bildin!",
        "c": "#B9F3C9"
       },
       {
        "n": "❌ Yanlış dedi",
-       "f": "pk_oyun_yanlis",
+       "f": "hk_oyun_13",
        "t": "Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!",
        "c": "#FFD1D1"
       },
@@ -679,6 +697,12 @@
        "f": "pk_h_aslan_cevap",
        "t": "Ben bir aslanım! Hadi beraber yapalım: Rooaar!",
        "c": "#CFE8FF"
+      },
+      {
+       "n": "🔊 Gerçek ses",
+       "f": "fx_aslan",
+       "t": "(gerçek aslan sesi)",
+       "c": "#DCDCFF"
       }
      ]
     },
@@ -690,13 +714,13 @@
      "then": [
       {
        "n": "✅ Bildi",
-       "f": "pk_h_civciv_bildi",
+       "f": "hk_oyun_09",
        "t": "Evet! Ben bir civcivim! Cik cik! Aferin Yusuf, bildin!",
        "c": "#B9F3C9"
       },
       {
        "n": "❌ Yanlış dedi",
-       "f": "pk_oyun_yanlis",
+       "f": "hk_oyun_13",
        "t": "Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!",
        "c": "#FFD1D1"
       },
@@ -711,6 +735,12 @@
        "f": "pk_h_civciv_cevap",
        "t": "Ben bir civcivim! Hadi beraber yapalım: Cik cik!",
        "c": "#CFE8FF"
+      },
+      {
+       "n": "🔊 Gerçek ses",
+       "f": "fx_civciv",
+       "t": "(gerçek civciv sesi)",
+       "c": "#DCDCFF"
       }
      ]
     },
@@ -722,13 +752,13 @@
      "then": [
       {
        "n": "✅ Bildi",
-       "f": "pk_h_at_bildi",
+       "f": "hk_oyun_10",
        "t": "Evet! Ben bir atım! İhihihiii! Aferin Yusuf, bildin!",
        "c": "#B9F3C9"
       },
       {
        "n": "❌ Yanlış dedi",
-       "f": "pk_oyun_yanlis",
+       "f": "hk_oyun_13",
        "t": "Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!",
        "c": "#FFD1D1"
       },
@@ -743,6 +773,12 @@
        "f": "pk_h_at_cevap",
        "t": "Ben bir atım! Hadi beraber yapalım: İhihihiii!",
        "c": "#CFE8FF"
+      },
+      {
+       "n": "🔊 Gerçek ses",
+       "f": "fx_at",
+       "t": "(gerçek at sesi)",
+       "c": "#DCDCFF"
       }
      ]
     },
@@ -754,13 +790,13 @@
      "then": [
       {
        "n": "✅ Bildi",
-       "f": "pk_h_ari_bildi",
+       "f": "hk_oyun_11",
        "t": "Evet! Ben bir arıyım! Vızzz! Aferin Yusuf, bildin!",
        "c": "#B9F3C9"
       },
       {
        "n": "❌ Yanlış dedi",
-       "f": "pk_oyun_yanlis",
+       "f": "hk_oyun_13",
        "t": "Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!",
        "c": "#FFD1D1"
       },
@@ -775,6 +811,12 @@
        "f": "pk_h_ari_cevap",
        "t": "Ben bir arıyım! Hadi beraber yapalım: Vızzz!",
        "c": "#CFE8FF"
+      },
+      {
+       "n": "🔊 Gerçek ses",
+       "f": "fx_ari",
+       "t": "(gerçek arı sesi)",
+       "c": "#DCDCFF"
       }
      ]
     },
@@ -786,13 +828,13 @@
      "then": [
       {
        "n": "✅ Bildi",
-       "f": "pk_h_baykus_bildi",
+       "f": "hk_oyun_12",
        "t": "Evet! Ben bir baykuşum! Hu huuu! Aferin Yusuf, bildin!",
        "c": "#B9F3C9"
       },
       {
        "n": "❌ Yanlış dedi",
-       "f": "pk_oyun_yanlis",
+       "f": "hk_oyun_13",
        "t": "Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!",
        "c": "#FFD1D1"
       },
@@ -807,6 +849,12 @@
        "f": "pk_h_baykus_cevap",
        "t": "Ben bir baykuşum! Hadi beraber yapalım: Hu huuu!",
        "c": "#CFE8FF"
+      },
+      {
+       "n": "🔊 Gerçek ses",
+       "f": "fx_baykus",
+       "t": "(gerçek baykuş sesi)",
+       "c": "#DCDCFF"
       }
      ]
     }
@@ -824,7 +872,7 @@
     },
     {
      "n": "🎉 Pokapu bildi",
-     "f": "pk_oyun_pbildi",
+     "f": "hk_oyun_16",
      "t": "Yaşasın, bildim! Poka poka puuu!"
     }
    ]
@@ -904,7 +952,7 @@
    "cols": 1,
    "items": [
     {
-     "n": "🎲 Oyun saati · 5 dk",
+     "n": "🎲 Oyun saati · 6 dk",
      "f": "pk_hosgeldin",
      "t": "",
      "auto": [
@@ -918,15 +966,14 @@
       {
        "p": 1
       },
-      "sfx_basla",
-      "pk_oyun_basla",
+      "hk_oyun_14",
       {
        "p": 0.4
       },
       "pk_h_kedi_soru",
       3,
       "pk_h_kedi_cevap",
-      "sfx_gercek_kedi",
+      "fx_kedi",
       2,
       {
        "p": 0.3
@@ -934,7 +981,7 @@
       "pk_h_kopek_soru",
       3,
       "pk_h_kopek_cevap",
-      "sfx_gercek_kopek",
+      "fx_kopek",
       2,
       {
        "p": 0.3
@@ -942,7 +989,7 @@
       "pk_h_inek_soru",
       3,
       "pk_h_inek_cevap",
-      "sfx_gercek_inek",
+      "fx_inek",
       2,
       {
        "p": 0.3
@@ -950,6 +997,7 @@
       "pk_h_ordek_soru",
       3,
       "pk_h_ordek_cevap",
+      "fx_ordek",
       2,
       {
        "p": 0.3
@@ -957,6 +1005,7 @@
       "pk_h_koyun_soru",
       3,
       "pk_h_koyun_cevap",
+      "fx_koyun",
       2,
       {
        "p": 0.3
@@ -964,7 +1013,7 @@
       "pk_h_horoz_soru",
       3,
       "pk_h_horoz_cevap",
-      "sfx_gercek_horoz",
+      "fx_horoz",
       2,
       {
        "p": 0.3
@@ -972,6 +1021,7 @@
       "pk_h_kurbaga_soru",
       3,
       "pk_h_kurbaga_cevap",
+      "fx_kurbaga",
       2,
       {
        "p": 0.3
@@ -979,6 +1029,7 @@
       "pk_h_aslan_soru",
       3,
       "pk_h_aslan_cevap",
+      "fx_aslan",
       2,
       {
        "p": 0.3
@@ -986,6 +1037,7 @@
       "pk_h_civciv_soru",
       3,
       "pk_h_civciv_cevap",
+      "fx_civciv",
       2,
       {
        "p": 0.3
@@ -993,6 +1045,7 @@
       "pk_h_at_soru",
       3,
       "pk_h_at_cevap",
+      "fx_at",
       2,
       {
        "p": 0.3
@@ -1000,6 +1053,7 @@
       "pk_h_ari_soru",
       3,
       "pk_h_ari_cevap",
+      "fx_ari",
       2,
       {
        "p": 0.3
@@ -1007,12 +1061,12 @@
       "pk_h_baykus_soru",
       3,
       "pk_h_baykus_cevap",
+      "fx_baykus",
       2,
       {
        "p": 0.3
       },
-      "pk_oyun_bitis",
-      "sfx_kutlama",
+      "hk_oyun_15",
       {
        "p": 1
       },
@@ -1061,7 +1115,7 @@
       "pk_sayi20",
       1.8,
       "pk_sayi_bitis",
-      "sfx_kutlama",
+      "fx_alkis",
       {
        "p": 1
       },
@@ -1121,19 +1175,18 @@
      ]
     },
     {
-     "n": "🦁 Hayvan oyunu · 3 dk",
-     "f": "pk_oyun_basla",
+     "n": "🦁 Hayvan oyunu · 4 dk",
+     "f": "hk_oyun_14",
      "t": "",
      "auto": [
-      "sfx_basla",
-      "pk_oyun_basla",
+      "hk_oyun_14",
       {
        "p": 0.4
       },
       "pk_h_kedi_soru",
       3,
       "pk_h_kedi_cevap",
-      "sfx_gercek_kedi",
+      "fx_kedi",
       2,
       {
        "p": 0.3
@@ -1141,7 +1194,7 @@
       "pk_h_kopek_soru",
       3,
       "pk_h_kopek_cevap",
-      "sfx_gercek_kopek",
+      "fx_kopek",
       2,
       {
        "p": 0.3
@@ -1149,7 +1202,7 @@
       "pk_h_inek_soru",
       3,
       "pk_h_inek_cevap",
-      "sfx_gercek_inek",
+      "fx_inek",
       2,
       {
        "p": 0.3
@@ -1157,6 +1210,7 @@
       "pk_h_ordek_soru",
       3,
       "pk_h_ordek_cevap",
+      "fx_ordek",
       2,
       {
        "p": 0.3
@@ -1164,6 +1218,7 @@
       "pk_h_koyun_soru",
       3,
       "pk_h_koyun_cevap",
+      "fx_koyun",
       2,
       {
        "p": 0.3
@@ -1171,7 +1226,7 @@
       "pk_h_horoz_soru",
       3,
       "pk_h_horoz_cevap",
-      "sfx_gercek_horoz",
+      "fx_horoz",
       2,
       {
        "p": 0.3
@@ -1179,6 +1234,7 @@
       "pk_h_kurbaga_soru",
       3,
       "pk_h_kurbaga_cevap",
+      "fx_kurbaga",
       2,
       {
        "p": 0.3
@@ -1186,6 +1242,7 @@
       "pk_h_aslan_soru",
       3,
       "pk_h_aslan_cevap",
+      "fx_aslan",
       2,
       {
        "p": 0.3
@@ -1193,6 +1250,7 @@
       "pk_h_civciv_soru",
       3,
       "pk_h_civciv_cevap",
+      "fx_civciv",
       2,
       {
        "p": 0.3
@@ -1200,6 +1258,7 @@
       "pk_h_at_soru",
       3,
       "pk_h_at_cevap",
+      "fx_at",
       2,
       {
        "p": 0.3
@@ -1207,6 +1266,7 @@
       "pk_h_ari_soru",
       3,
       "pk_h_ari_cevap",
+      "fx_ari",
       2,
       {
        "p": 0.3
@@ -1214,12 +1274,12 @@
       "pk_h_baykus_soru",
       3,
       "pk_h_baykus_cevap",
+      "fx_baykus",
       2,
       {
        "p": 0.3
       },
-      "pk_oyun_bitis",
-      "sfx_kutlama"
+      "hk_oyun_15"
      ]
     },
     {
@@ -1272,7 +1332,7 @@
       "pk_sayi20",
       1.8,
       "pk_sayi_bitis",
-      "sfx_kutlama"
+      "fx_alkis"
      ]
     }
    ]
@@ -1285,118 +1345,70 @@
    "items": [
     {
      "n": "🚀 Uzaya yolculuk · 3 dk",
-     "f": "pk_m1_01",
-     "t": "Poka poka puuu! Yusuf, bugün seninle uzaya gideceğiz! Ama önce roketimize binmemiz lazım. Sence roketimiz hangi renk olsun?",
+     "f": "hk_uzay_01",
+     "t": "",
      "auto": [
-      "pk_m1_01",
-      4,
-      "pk_m1_02",
-      "sfx_klik",
-      3,
-      "pk_m1_03",
-      "sfx_roket",
-      "pk_m1_04",
-      "sfx_parilti",
+      "hk_uzay_01",
+      4.0,
+      "hk_uzay_02",
+      3.0,
+      "hk_uzay_03",
       {
-       "p": 2
+       "p": 1.5
       },
-      "pk_m1_05",
-      4,
-      "pk_m1_06",
-      "sfx_zipla",
-      "sfx_sihir",
-      "pk_m1_07",
-      4,
-      "pk_m1_08",
-      4,
-      "pk_m1_09",
-      3,
-      "pk_m1_10",
-      "sfx_roket",
-      "pk_m1_11",
-      "sfx_kutlama"
+      "hk_uzay_04",
+      "hk_uzay_05",
+      4.0,
+      "hk_uzay_06",
+      "hk_uzay_07",
+      4.0,
+      "hk_uzay_08",
+      4.0,
+      "hk_uzay_09",
+      3.0,
+      "hk_uzay_10",
+      {
+       "p": 1.0
+      },
+      "hk_uzay_11"
      ]
     },
     {
      "n": "🐰 Kayıp yavru tavşan · 2 dk",
-     "f": "pk_m2_01",
-     "t": "Poka poka puuu! Yusuf, bugün ormanda yürüyüşe çıkıyoruz. Hadi yürüyelim: Tıp, tıp, tıp…",
+     "f": "hk_tavsan_01",
+     "t": "",
      "auto": [
-      "pk_m2_01",
-      {
-       "p": 0.6
-      },
-      "sfx_kuslar",
-      "pk_m2_02",
-      "sfx_ruzgar",
-      "pk_m2_03",
-      4,
-      "pk_m2_04",
-      4,
-      "pk_m2_05",
-      "sfx_zipla",
-      "pk_m2_06",
-      3,
-      "pk_m2_07",
-      {
-       "p": 0.4
-      },
-      "pk_m2_08",
-      {
-       "p": 4
-      },
-      "pk_m2_09",
-      "sfx_parilti",
-      "pk_m2_10",
-      "sfx_alkis"
+      "hk_tavsan_01",
+      "hk_tavsan_02",
+      "hk_tavsan_03",
+      4.0,
+      "hk_tavsan_04",
+      4.0,
+      "hk_tavsan_05",
+      "hk_tavsan_06",
+      3.0,
+      "hk_tavsan_07",
+      "hk_tavsan_08",
+      "hk_tavsan_09",
+      "hk_tavsan_10"
      ]
     },
     {
      "n": "🌙 Uykucu yıldız Işıltı · 2 dk",
-     "f": "pk_m3_01",
-     "t": "Yusuf, şimdi sana sakin bir masal anlatacağım. Rahatça uzan. İstersen gözlerini kapatabilirsin.",
+     "f": "hk_isilti_01",
+     "t": "",
      "auto": [
-      "sfx_muzikkutusu",
-      "pk_m3_01",
-      {
-       "p": 1
-      },
-      "pk_m3_02",
-      {
-       "p": 0.8
-      },
-      "pk_m3_03",
-      {
-       "p": 0.8
-      },
-      "pk_m3_04",
-      {
-       "p": 0.8
-      },
-      "pk_m3_05",
-      "sfx_cirkir",
-      "pk_m3_06",
-      {
-       "p": 3
-      },
-      "pk_m3_07",
-      {
-       "p": 3
-      },
-      "pk_m3_08",
-      {
-       "p": 3
-      },
-      "pk_m3_09",
-      {
-       "p": 2.5
-      },
-      "pk_m3_10",
-      {
-       "p": 1.2
-      },
-      "pk_m3_11",
-      "sfx_muzikkutusu"
+      "hk_isilti_01",
+      "hk_isilti_02",
+      "hk_isilti_03",
+      "hk_isilti_04",
+      "hk_isilti_05",
+      "hk_isilti_06",
+      "hk_isilti_07",
+      "hk_isilti_08",
+      "hk_isilti_09",
+      "hk_isilti_10",
+      "hk_isilti_11"
      ]
     }
    ]
@@ -1627,15 +1639,14 @@
    "id": "hayvan",
    "n": "🦁 Hayvan oyunu",
    "auto": [
-    "sfx_basla",
-    "pk_oyun_basla",
+    "hk_oyun_14",
     {
      "p": 0.4
     },
     "pk_h_kedi_soru",
     3,
     "pk_h_kedi_cevap",
-    "sfx_gercek_kedi",
+    "fx_kedi",
     2,
     {
      "p": 0.3
@@ -1643,7 +1654,7 @@
     "pk_h_kopek_soru",
     3,
     "pk_h_kopek_cevap",
-    "sfx_gercek_kopek",
+    "fx_kopek",
     2,
     {
      "p": 0.3
@@ -1651,7 +1662,7 @@
     "pk_h_inek_soru",
     3,
     "pk_h_inek_cevap",
-    "sfx_gercek_inek",
+    "fx_inek",
     2,
     {
      "p": 0.3
@@ -1659,6 +1670,7 @@
     "pk_h_ordek_soru",
     3,
     "pk_h_ordek_cevap",
+    "fx_ordek",
     2,
     {
      "p": 0.3
@@ -1666,6 +1678,7 @@
     "pk_h_koyun_soru",
     3,
     "pk_h_koyun_cevap",
+    "fx_koyun",
     2,
     {
      "p": 0.3
@@ -1673,7 +1686,7 @@
     "pk_h_horoz_soru",
     3,
     "pk_h_horoz_cevap",
-    "sfx_gercek_horoz",
+    "fx_horoz",
     2,
     {
      "p": 0.3
@@ -1681,6 +1694,7 @@
     "pk_h_kurbaga_soru",
     3,
     "pk_h_kurbaga_cevap",
+    "fx_kurbaga",
     2,
     {
      "p": 0.3
@@ -1688,6 +1702,7 @@
     "pk_h_aslan_soru",
     3,
     "pk_h_aslan_cevap",
+    "fx_aslan",
     2,
     {
      "p": 0.3
@@ -1695,6 +1710,7 @@
     "pk_h_civciv_soru",
     3,
     "pk_h_civciv_cevap",
+    "fx_civciv",
     2,
     {
      "p": 0.3
@@ -1702,6 +1718,7 @@
     "pk_h_at_soru",
     3,
     "pk_h_at_cevap",
+    "fx_at",
     2,
     {
      "p": 0.3
@@ -1709,6 +1726,7 @@
     "pk_h_ari_soru",
     3,
     "pk_h_ari_cevap",
+    "fx_ari",
     2,
     {
      "p": 0.3
@@ -1716,12 +1734,12 @@
     "pk_h_baykus_soru",
     3,
     "pk_h_baykus_cevap",
+    "fx_baykus",
     2,
     {
      "p": 0.3
     },
-    "pk_oyun_bitis",
-    "sfx_kutlama"
+    "hk_oyun_15"
    ]
   },
   {
@@ -1773,120 +1791,72 @@
     "pk_sayi20",
     1.8,
     "pk_sayi_bitis",
-    "sfx_kutlama"
+    "fx_alkis"
    ]
   },
   {
    "id": "uzay",
    "n": "🚀 Uzaya yolculuk",
    "auto": [
-    "pk_m1_01",
-    4,
-    "pk_m1_02",
-    "sfx_klik",
-    3,
-    "pk_m1_03",
-    "sfx_roket",
-    "pk_m1_04",
-    "sfx_parilti",
+    "hk_uzay_01",
+    4.0,
+    "hk_uzay_02",
+    3.0,
+    "hk_uzay_03",
     {
-     "p": 2
+     "p": 1.5
     },
-    "pk_m1_05",
-    4,
-    "pk_m1_06",
-    "sfx_zipla",
-    "sfx_sihir",
-    "pk_m1_07",
-    4,
-    "pk_m1_08",
-    4,
-    "pk_m1_09",
-    3,
-    "pk_m1_10",
-    "sfx_roket",
-    "pk_m1_11",
-    "sfx_kutlama"
+    "hk_uzay_04",
+    "hk_uzay_05",
+    4.0,
+    "hk_uzay_06",
+    "hk_uzay_07",
+    4.0,
+    "hk_uzay_08",
+    4.0,
+    "hk_uzay_09",
+    3.0,
+    "hk_uzay_10",
+    {
+     "p": 1.0
+    },
+    "hk_uzay_11"
    ]
   },
   {
    "id": "tavsan",
    "n": "🐰 Kayıp yavru tavşan",
    "auto": [
-    "pk_m2_01",
-    {
-     "p": 0.6
-    },
-    "sfx_kuslar",
-    "pk_m2_02",
-    "sfx_ruzgar",
-    "pk_m2_03",
-    4,
-    "pk_m2_04",
-    4,
-    "pk_m2_05",
-    "sfx_zipla",
-    "pk_m2_06",
-    3,
-    "pk_m2_07",
-    {
-     "p": 0.4
-    },
-    "pk_m2_08",
-    {
-     "p": 4
-    },
-    "pk_m2_09",
-    "sfx_parilti",
-    "pk_m2_10",
-    "sfx_alkis"
+    "hk_tavsan_01",
+    "hk_tavsan_02",
+    "hk_tavsan_03",
+    4.0,
+    "hk_tavsan_04",
+    4.0,
+    "hk_tavsan_05",
+    "hk_tavsan_06",
+    3.0,
+    "hk_tavsan_07",
+    "hk_tavsan_08",
+    "hk_tavsan_09",
+    "hk_tavsan_10"
    ]
   },
   {
    "id": "isilti",
    "n": "🌙 Uykucu yıldız Işıltı",
    "auto": [
-    "sfx_muzikkutusu",
-    "pk_m3_01",
-    {
-     "p": 1
-    },
-    "pk_m3_02",
-    {
-     "p": 0.8
-    },
-    "pk_m3_03",
-    {
-     "p": 0.8
-    },
-    "pk_m3_04",
-    {
-     "p": 0.8
-    },
-    "pk_m3_05",
-    "sfx_cirkir",
-    "pk_m3_06",
-    {
-     "p": 3
-    },
-    "pk_m3_07",
-    {
-     "p": 3
-    },
-    "pk_m3_08",
-    {
-     "p": 3
-    },
-    "pk_m3_09",
-    {
-     "p": 2.5
-    },
-    "pk_m3_10",
-    {
-     "p": 1.2
-    },
-    "pk_m3_11",
-    "sfx_muzikkutusu"
+    "hk_isilti_01",
+    "hk_isilti_02",
+    "hk_isilti_03",
+    "hk_isilti_04",
+    "hk_isilti_05",
+    "hk_isilti_06",
+    "hk_isilti_07",
+    "hk_isilti_08",
+    "hk_isilti_09",
+    "hk_isilti_10",
+    "hk_isilti_11"
    ]
   },
   {
@@ -1914,75 +1884,128 @@
  ],
  "flowTab": 5,
  "dur": {
+  "fx_alkis": 4.0,
+  "fx_ari": 3.96,
+  "fx_aslan": 3.28,
+  "fx_at": 1.9,
+  "fx_baykus": 3.96,
+  "fx_civciv": 1.69,
+  "fx_horoz": 1.67,
+  "fx_inek": 4.96,
+  "fx_kedi": 0.88,
+  "fx_kopek": 1.61,
+  "fx_koyun": 2.69,
+  "fx_kurbaga": 1.36,
+  "fx_ordek": 0.55,
+  "hk_gunluk_01": 6.53,
+  "hk_gunluk_02": 4.43,
+  "hk_gunluk_03": 4.22,
+  "hk_gunluk_04": 6.76,
+  "hk_gunluk_05": 4.0,
+  "hk_gunluk_06": 6.15,
+  "hk_gunluk_07": 5.2,
+  "hk_gunluk_08": 9.09,
+  "hk_isilti_01": 10.45,
+  "hk_isilti_02": 17.88,
+  "hk_isilti_03": 17.17,
+  "hk_isilti_04": 11.59,
+  "hk_isilti_05": 12.71,
+  "hk_isilti_06": 9.6,
+  "hk_isilti_07": 6.75,
+  "hk_isilti_08": 5.43,
+  "hk_isilti_09": 5.17,
+  "hk_isilti_10": 13.61,
+  "hk_isilti_11": 11.24,
+  "hk_oyun_01": 7.26,
+  "hk_oyun_02": 7.16,
+  "hk_oyun_03": 7.33,
+  "hk_oyun_04": 7.36,
+  "hk_oyun_05": 7.37,
+  "hk_oyun_06": 7.75,
+  "hk_oyun_07": 7.46,
+  "hk_oyun_08": 8.32,
+  "hk_oyun_09": 7.43,
+  "hk_oyun_10": 7.47,
+  "hk_oyun_11": 7.47,
+  "hk_oyun_12": 8.17,
+  "hk_oyun_13": 6.53,
+  "hk_oyun_14": 13.08,
+  "hk_oyun_15": 11.28,
+  "hk_oyun_16": 3.64,
+  "hk_tavsan_01": 13.26,
+  "hk_tavsan_02": 14.2,
+  "hk_tavsan_03": 8.28,
+  "hk_tavsan_04": 14.22,
+  "hk_tavsan_05": 13.8,
+  "hk_tavsan_06": 16.23,
+  "hk_tavsan_07": 10.48,
+  "hk_tavsan_08": 17.18,
+  "hk_tavsan_09": 10.55,
+  "hk_tavsan_10": 14.4,
+  "hk_uzay_01": 14.86,
+  "hk_uzay_02": 8.76,
+  "hk_uzay_03": 12.41,
+  "hk_uzay_04": 17.1,
+  "hk_uzay_05": 9.67,
+  "hk_uzay_06": 14.56,
+  "hk_uzay_07": 11.88,
+  "hk_uzay_08": 10.87,
+  "hk_uzay_09": 15.99,
+  "hk_uzay_10": 14.23,
+  "hk_uzay_11": 19.76,
   "pk_belki": 0.97,
   "pk_bilmiyorum": 1.13,
   "pk_bitis1": 5.11,
   "pk_bitis2": 1.98,
-  "pk_dis": 4.88,
   "pk_dusun": 3.47,
-  "pk_el": 3.1,
   "pk_evet": 0.87,
-  "pk_giyin": 2.5,
   "pk_gorusuruz": 3.05,
-  "pk_gunaydin": 5.31,
   "pk_gunaydin_evet": 4.73,
   "pk_gunaydin_hayir": 8.46,
-  "pk_h_ari_bildi": 6.32,
   "pk_h_ari_cevap": 3.96,
   "pk_h_ari_ipucu": 8.06,
   "pk_h_ari_soru": 3.76,
   "pk_h_ari_tahmin": 4.14,
-  "pk_h_aslan_bildi": 7.17,
   "pk_h_aslan_cevap": 5.25,
   "pk_h_aslan_ipucu": 8.98,
   "pk_h_aslan_soru": 6.24,
   "pk_h_aslan_tahmin": 4.59,
-  "pk_h_at_bildi": 6.32,
   "pk_h_at_cevap": 4.16,
   "pk_h_at_ipucu": 8.03,
   "pk_h_at_soru": 4.79,
   "pk_h_at_tahmin": 4.34,
-  "pk_h_baykus_bildi": 7.02,
   "pk_h_baykus_cevap": 4.61,
   "pk_h_baykus_ipucu": 9.02,
   "pk_h_baykus_soru": 5.07,
   "pk_h_baykus_tahmin": 4.67,
-  "pk_h_civciv_bildi": 6.29,
   "pk_h_civciv_cevap": 3.96,
   "pk_h_civciv_ipucu": 7.85,
   "pk_h_civciv_soru": 4.35,
   "pk_h_civciv_tahmin": 4.68,
-  "pk_h_horoz_bildi": 6.6,
   "pk_h_horoz_cevap": 4.41,
   "pk_h_horoz_ipucu": 10.09,
   "pk_h_horoz_soru": 5.18,
   "pk_h_horoz_tahmin": 4.38,
-  "pk_h_inek_bildi": 6.18,
   "pk_h_inek_cevap": 3.86,
   "pk_h_inek_ipucu": 8.23,
   "pk_h_inek_soru": 3.95,
   "pk_h_inek_tahmin": 4.3,
-  "pk_h_kedi_bildi": 6.11,
   "pk_h_kedi_cevap": 3.77,
   "pk_h_kedi_ipucu": 9.5,
   "pk_h_kedi_soru": 4.66,
   "pk_h_kedi_tahmin": 4.29,
-  "pk_h_kopek_bildi": 6.01,
   "pk_h_kopek_cevap": 3.87,
   "pk_h_kopek_ipucu": 7.32,
   "pk_h_kopek_soru": 4.12,
   "pk_h_kopek_tahmin": 4.46,
-  "pk_h_koyun_bildi": 6.22,
   "pk_h_koyun_cevap": 3.95,
   "pk_h_koyun_ipucu": 7.5,
   "pk_h_koyun_soru": 3.85,
   "pk_h_koyun_tahmin": 4.4,
-  "pk_h_kurbaga_bildi": 6.31,
   "pk_h_kurbaga_cevap": 4.45,
   "pk_h_kurbaga_ipucu": 8.15,
   "pk_h_kurbaga_soru": 4.64,
   "pk_h_kurbaga_tahmin": 4.58,
-  "pk_h_ordek_bildi": 6.21,
   "pk_h_ordek_cevap": 4.0,
   "pk_h_ordek_ipucu": 7.14,
   "pk_h_ordek_soru": 3.71,
@@ -1991,38 +2014,6 @@
   "pk_hosgeldin": 4.81,
   "pk_iyigeceler": 2.57,
   "pk_lutfen": 0.96,
-  "pk_m1_01": 9.94,
-  "pk_m1_02": 6.61,
-  "pk_m1_03": 11.34,
-  "pk_m1_04": 13.15,
-  "pk_m1_05": 6.99,
-  "pk_m1_06": 10.61,
-  "pk_m1_07": 10.53,
-  "pk_m1_08": 8.72,
-  "pk_m1_09": 13.84,
-  "pk_m1_10": 9.91,
-  "pk_m1_11": 13.7,
-  "pk_m2_01": 7.54,
-  "pk_m2_02": 11.05,
-  "pk_m2_03": 6.93,
-  "pk_m2_04": 12.07,
-  "pk_m2_05": 9.85,
-  "pk_m2_06": 14.27,
-  "pk_m2_07": 7.67,
-  "pk_m2_08": 13.03,
-  "pk_m2_09": 9.41,
-  "pk_m2_10": 7.94,
-  "pk_m3_01": 7.36,
-  "pk_m3_02": 16.73,
-  "pk_m3_03": 10.91,
-  "pk_m3_04": 8.03,
-  "pk_m3_05": 11.06,
-  "pk_m3_06": 5.65,
-  "pk_m3_07": 3.6,
-  "pk_m3_08": 2.28,
-  "pk_m3_09": 2.52,
-  "pk_m3_10": 12.26,
-  "pk_m3_11": 9.39,
   "pk_nasilsin": 2.89,
   "pk_okul01": 4.7,
   "pk_okul02": 1.17,
@@ -2035,12 +2026,7 @@
   "pk_okul09": 2.21,
   "pk_okul10": 2.02,
   "pk_okul11": 2.01,
-  "pk_oyun_basla": 10.16,
-  "pk_oyun_bitis": 7.23,
-  "pk_oyun_pbildi": 3.49,
   "pk_oyun_sira": 3.9,
-  "pk_oyun_yanlis": 5.33,
-  "pk_oyuncak": 3.51,
   "pk_ozur": 1.09,
   "pk_rica": 1.14,
   "pk_sayi01": 0.61,
@@ -2076,160 +2062,235 @@
   "pk_tepki6": 1.73,
   "pk_tepki7": 1.52,
   "pk_tesekkur": 1.22,
-  "pk_uyku": 2.76,
-  "pk_uykum": 2.38,
   "pk_uzgun1": 5.4,
   "pk_uzgun2": 6.34,
   "pk_uzgun3": 4.23,
-  "pk_uzgun4": 2.78,
-  "pk_yemek": 2.35,
-  "sfx_alkis": 3.0,
-  "sfx_basla": 1.3,
-  "sfx_cirkir": 4.0,
-  "sfx_dogru": 0.8,
-  "sfx_gercek_horoz": 1.96,
-  "sfx_gercek_inek": 2.6,
-  "sfx_gercek_kedi": 1.39,
-  "sfx_gercek_kopek": 1.57,
-  "sfx_klik": 0.4,
-  "sfx_kuslar": 3.0,
-  "sfx_kutlama": 2.2,
-  "sfx_muzikkutusu": 6.72,
-  "sfx_parilti": 1.9,
-  "sfx_roket": 3.6,
-  "sfx_ruzgar": 3.5,
-  "sfx_sihir": 1.8,
-  "sfx_yanlis": 0.55,
-  "sfx_zipla": 3.2
+  "pk_uzgun4": 2.78
  },
  "texts": [
   {
-   "f": "pk_m1_01",
+   "f": "hk_uzay_01",
    "t": "Poka poka puuu! Yusuf, bugün seninle uzaya gideceğiz! Ama önce roketimize binmemiz lazım. Sence roketimiz hangi renk olsun?"
   },
   {
-   "f": "pk_m1_02",
+   "f": "hk_uzay_02",
    "t": "Ooo, ne güzel bir renk! Hadi roketimize binelim. Kemerini bağla! Çıt! Bağladın mı?"
   },
   {
-   "f": "pk_m1_03",
+   "f": "hk_uzay_03",
    "t": "Şimdi benimle geri sayalım: Beş! Dört! Üç! İki! Bir! Kalkııış! Vıııınnn! Kollarını aç, uçuyoruz!"
   },
   {
-   "f": "pk_m1_04",
+   "f": "hk_uzay_04",
    "t": "Bak Yusuf, evimiz aşağıda minicik kaldı. Bulutların arasından geçiyoruz. Puf puf puf! Şimdi de yıldızlar göründü, pırıl pırıl! Sen de yıldızlara el salla!"
   },
   {
-   "f": "pk_m1_05",
+   "f": "hk_uzay_05",
    "t": "Aaa, bak! Kocaman, yuvarlak, sapsarı bir şey var. Bu Ay! Ay'a inelim mi?"
   },
   {
-   "f": "pk_m1_06",
+   "f": "hk_uzay_06",
    "t": "Yavaş yavaş… Pat! İndik! Ay'da her şey çok hafif. Zıplayınca havada uçuyorsun! Hadi sen de zıpla! Hop! Hop! Hop!"
   },
   {
-   "f": "pk_m1_07",
+   "f": "hk_uzay_07",
    "t": "Aaa, bir taşın arkasından minicik yeşil bir arkadaş çıktı. Adı Bıdık. Bıdık biraz utangaç. Hadi ona merhaba diyelim: Merhaba Bıdık!"
   },
   {
-   "f": "pk_m1_08",
+   "f": "hk_uzay_08",
    "t": "Bıdık çok sevindi ve dedi ki: Benim hiç arkadaşım yoktu. Benimle oynar mısınız? Ne dersin Yusuf, oynayalım mı?"
   },
   {
-   "f": "pk_m1_09",
+   "f": "hk_uzay_09",
    "t": "Yaşasın! Bıdık'la Ay'da saklambaç oynadık, kraterlerden kaydık, yıldız topladık. Ama hava kararıyor, eve dönme vakti. Bıdık'a hoşça kal diyelim: Hoşça kal Bıdık, yine geleceğiz!"
   },
   {
-   "f": "pk_m1_10",
+   "f": "hk_uzay_10",
    "t": "Roketimize bindik. Çıt! Hadi geri sayalım: Beş! Dört! Üç! İki! Bir! Vıııınnn!"
   },
   {
-   "f": "pk_m1_11",
+   "f": "hk_uzay_11",
    "t": "Ve… Pat! Evimize indik. Ne güzel bir yolculuktu Yusuf! Uzaya gittik, Ay'a indik, yeni bir arkadaş bulduk. Seninle macera yaşamak çok güzel. Poka poka puuu!"
   },
   {
-   "f": "pk_m2_01",
+   "f": "hk_tavsan_01",
    "t": "Poka poka puuu! Yusuf, bugün ormanda yürüyüşe çıkıyoruz. Hadi yürüyelim: Tıp, tıp, tıp…"
   },
   {
-   "f": "pk_m2_02",
+   "f": "hk_tavsan_02",
    "t": "Kuşlar şarkı söylüyor: Cik cik cik! Rüzgâr esiyor: Fışşş… Ağaçlar kocaman! Sen de kollarını kaldır, ağaç gibi uzun ol!"
   },
   {
-   "f": "pk_m2_03",
+   "f": "hk_tavsan_03",
    "t": "Aaa, dinle! Bir ses geliyor… Hıçk… hıçk… Biri ağlıyor galiba. Gidip bakalım mı?"
   },
   {
-   "f": "pk_m2_04",
+   "f": "hk_tavsan_04",
    "t": "Bir çalının arkasında minicik, bembeyaz bir yavru tavşan var. Adı Pıtırcık. Annesini kaybetmiş. Hadi ona, üzülme, biz sana yardım edeceğiz, diyelim."
   },
   {
-   "f": "pk_m2_05",
+   "f": "hk_tavsan_05",
    "t": "Annesini bulmak için yola çıktık. Önce bir dereye geldik, şırıl şırıl akıyor. Taşların üstünden atlayarak geçelim: Hop! Hop! Hop!"
   },
   {
-   "f": "pk_m2_06",
+   "f": "hk_tavsan_06",
    "t": "Derenin kenarında bir ördek var. Vak vak! Ördek hanım, tavşan anneyi gördün mü? Ördek dedi ki: Vak vak! Büyük ağaca doğru gitti! Ördeğe teşekkür edelim: Teşekkürler ördek hanım!"
   },
   {
-   "f": "pk_m2_07",
+   "f": "hk_tavsan_07",
    "t": "Yolda fındık yiyen bir sincap gördük. Kıtır kıtır! Sincap kuyruğunu salladı, bize yolu gösterdi."
   },
   {
-   "f": "pk_m2_08",
+   "f": "hk_tavsan_08",
    "t": "İşte büyük ağaç! Altında kocaman, bembeyaz bir tavşan var. Pıtırcık bağırdı: Anneciğim! Sarıldılar, sarıldılar! Sen de kocaman sarılmak ister misin?"
   },
   {
-   "f": "pk_m2_09",
+   "f": "hk_tavsan_09",
    "t": "Tavşan anne dedi ki: Yavrumu bulduğunuz için çok teşekkür ederim! Ve bize kocaman, turuncu bir havuç verdi. Puku puku puku!"
   },
   {
-   "f": "pk_m2_10",
+   "f": "hk_tavsan_10",
    "t": "Yusuf, bugün çok iyi bir şey yaptın, birine yardım ettin. Seninle gurur duyuyorum! Poka poka puuu!"
   },
   {
-   "f": "pk_m3_01",
+   "f": "hk_isilti_01",
    "t": "Yusuf, şimdi sana sakin bir masal anlatacağım. Rahatça uzan. İstersen gözlerini kapatabilirsin."
   },
   {
-   "f": "pk_m3_02",
+   "f": "hk_isilti_02",
    "t": "Gökyüzünde minicik bir yıldız varmış. Adı Işıltı'ymış. Işıltı her gece pırıl pırıl parlarmış. Bir gece Işıltı esnemiş: Haaa… Uykum geldi, demiş. Ama uyumadan önce bütün hayvanlara iyi geceler demek istemiş."
   },
   {
-   "f": "pk_m3_03",
+   "f": "hk_isilti_03",
    "t": "Önce çiftliğe bakmış. İnek ahırda uyuyormuş. Işıltı fısıldamış: İyi geceler inek. İnek de yavaşça demiş: Mööö… İyi geceler."
   },
   {
-   "f": "pk_m3_04",
+   "f": "hk_isilti_04",
    "t": "Sonra kediyi görmüş. Kedi yumuşacık minderinde kıvrılmış. Mırr… mırr… İyi geceler kedicik."
   },
   {
-   "f": "pk_m3_05",
+   "f": "hk_isilti_05",
    "t": "Kuşlar yuvalarında birbirine sokulmuş. Cik… cik… İyi geceler kuşlar. Göldeki balıklar da yavaş yavaş yüzüyormuş. İyi geceler balıklar."
   },
   {
-   "f": "pk_m3_06",
+   "f": "hk_isilti_06",
    "t": "Şimdi biz de Işıltı gibi derin bir nefes alalım. Burnundan yavaşça al…"
   },
   {
-   "f": "pk_m3_07",
+   "f": "hk_isilti_07",
    "t": "Ve ağzından yavaşça ver… Fuuu…"
   },
   {
-   "f": "pk_m3_08",
+   "f": "hk_isilti_08",
    "t": "Bir kere daha. Burnundan al…"
   },
   {
-   "f": "pk_m3_09",
+   "f": "hk_isilti_09",
    "t": "Ağzından ver… Fuuu…"
   },
   {
-   "f": "pk_m3_10",
+   "f": "hk_isilti_10",
    "t": "Sonra Işıltı, Yusuf'un penceresine bakmış. Yusuf yatağında, yorganının altında, mışıl mışıl. Işıltı fısıldamış: İyi geceler Yusuf. Tatlı rüyalar."
   },
   {
-   "f": "pk_m3_11",
+   "f": "hk_isilti_11",
    "t": "Işıltı da yumuşacık bir bulutun üstüne kıvrılıp uyumuş. Gökyüzü sessizmiş. Her yer huzurluymuş. İyi geceler Yusuf."
+  },
+  {
+   "f": "hk_oyun_01",
+   "t": "Evet! Ben bir kediyim! Miyav! Aferin Yusuf, bildin!"
+  },
+  {
+   "f": "hk_oyun_02",
+   "t": "Evet! Ben bir köpeğim! Hav hav! Aferin Yusuf, bildin!"
+  },
+  {
+   "f": "hk_oyun_03",
+   "t": "Evet! Ben bir ineğim! Mööö! Aferin Yusuf, bildin!"
+  },
+  {
+   "f": "hk_oyun_04",
+   "t": "Evet! Ben bir ördeğim! Vak vak! Aferin Yusuf, bildin!"
+  },
+  {
+   "f": "hk_oyun_05",
+   "t": "Evet! Ben bir koyunum! Meee! Aferin Yusuf, bildin!"
+  },
+  {
+   "f": "hk_oyun_06",
+   "t": "Evet! Ben bir horozum! Ü-ürü-üüü! Aferin Yusuf, bildin!"
+  },
+  {
+   "f": "hk_oyun_07",
+   "t": "Evet! Ben bir kurbağayım! Vırak vırak! Aferin Yusuf, bildin!"
+  },
+  {
+   "f": "hk_oyun_08",
+   "t": "Evet! Ben bir aslanım! Rooaar! Aferin Yusuf, bildin!"
+  },
+  {
+   "f": "hk_oyun_09",
+   "t": "Evet! Ben bir civcivim! Cik cik! Aferin Yusuf, bildin!"
+  },
+  {
+   "f": "hk_oyun_10",
+   "t": "Evet! Ben bir atım! İhihihiii! Aferin Yusuf, bildin!"
+  },
+  {
+   "f": "hk_oyun_11",
+   "t": "Evet! Ben bir arıyım! Vızzz! Aferin Yusuf, bildin!"
+  },
+  {
+   "f": "hk_oyun_12",
+   "t": "Evet! Ben bir baykuşum! Hu huuu! Aferin Yusuf, bildin!"
+  },
+  {
+   "f": "hk_oyun_13",
+   "t": "Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!"
+  },
+  {
+   "f": "hk_oyun_14",
+   "t": "Hayvan tahmin oyunu başlıyor! Ben bir hayvan sesi yapacağım, sen de hangi hayvan olduğunu bileceksin. Hazır mısın? Poka poka puuu!"
+  },
+  {
+   "f": "hk_oyun_15",
+   "t": "Oyun bitti! Bütün hayvanları tanıdın! Sen bir hayvan uzmanısın Yusuf! Puku puku puku!"
+  },
+  {
+   "f": "hk_oyun_16",
+   "t": "Yaşasın, bildim! Poka poka puuu!"
+  },
+  {
+   "f": "hk_gunluk_01",
+   "t": "Hadi dişlerimizi fırçalayalım! Fırçala, fırçala, pırıl pırıl!"
+  },
+  {
+   "f": "hk_gunluk_02",
+   "t": "Hadi ellerimizi yıkayalım! Şıpır şıpır!"
+  },
+  {
+   "f": "hk_gunluk_03",
+   "t": "Yemek vakti! Hadi sofraya!"
+  },
+  {
+   "f": "hk_gunluk_04",
+   "t": "Oyuncakları toplayalım mı? Kim daha hızlı toplayacak?"
+  },
+  {
+   "f": "hk_gunluk_05",
+   "t": "Hadi giyinelim! Önce çoraplar!"
+  },
+  {
+   "f": "hk_gunluk_06",
+   "t": "Uyku vakti geldi. Ben de uyuyorum."
+  },
+  {
+   "f": "hk_gunluk_07",
+   "t": "Uykum geldi… Haaaa…"
+  },
+  {
+   "f": "hk_gunluk_08",
+   "t": "Günaydın Yusuf! Benim hâlâ uykum var… Biraz daha uyuyalım mı?"
   }
  ]
 }
