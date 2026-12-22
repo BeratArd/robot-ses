@@ -2,6 +2,6 @@
  "versionCode": 14,
  "versionName": "3.7",
  "apk": "https://raw.githubusercontent.com/BeratArd/robot-ses/main/apk/RobotSes.apk",
- "sha256": "8b37617f38a5855ea5ca24c8cf32046f5a7005558ee1f4e33efae6d0d90755b4",
- "notes": "Yeni: 🔊 Pokapu'nun kendi ses ayarı, ⏪ ⏩ ileri geri sarma. Bütün bölümler kaydırmadan görünür. Üzgün, Duygular'ın altında. Görünmeyen düğmeler (Sarılma, Yorgun, Bir yerim acıyor…) düzeltildi."
+ "sha256": "6e34f729c833731a4ef2b51eaf9d80db4bbcdd3d45a12edcd3b23768aa2281a5",
+ "notes": "Yeni: 🔊 Pokapu'nun kendi ses ayarı, ⏪ ⏩ ileri geri sarma. Pokapu sık kullandığı cümleleri her seferinde başka türlü söyler (52 yeni ses). Bütün bölümler kaydırmadan görünür. Üzgün, Duygular'ın altında. Görünmeyen düğmeler (Sarılma, Yorgun, Bir yerim acıyor…) düzeltildi."
 }

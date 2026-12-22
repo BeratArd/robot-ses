@@ -97,6 +97,11 @@ public final class PokapuPlayer {
         return positionFrame() * 1000L / current.sr;
     }
 
+    private volatile int endedId = -1;
+
+    /** Ses sonuna kadar çaldı mı (onEnd henüz ulaşmamış olabilir). */
+    public boolean ended(int id) { return endedId == id; }
+
     /** Çalan sesin uzunluğu (ms); çalmıyorsa -1. */
     public synchronized long durationMs() {
         return track == null || current == null ? -1 : current.s.length * 1000L / current.sr;
@@ -299,6 +304,7 @@ public final class PokapuPlayer {
             try { t.play(); } catch (Exception e) { break; }
         }
         synchronized (this) {
+            if (my == seq) endedId = my;
             try { t.stop(); } catch (Exception ignored) {}
             t.release();
             if (track == t) { track = null; current = null; seekFrame = -1; }

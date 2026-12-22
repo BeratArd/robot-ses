@@ -167,6 +167,16 @@ public final class Updater {
                 }
             }
         }
+        JSONObject alt = o.optJSONObject("alt");
+        if (alt != null && alt.names() != null) {
+            JSONArray names = alt.names();
+            if (names.length() > 300) throw new Exception("içerik çok büyük");
+            for (int i = 0; i < names.length(); i++) {
+                JSONArray v = alt.getJSONArray(names.getString(i));
+                if (v.length() == 0 || v.length() > 8) throw new Exception("çok fazla söyleyiş");
+                for (int k = 0; k < v.length(); k++) if (!v.getString(k).matches(NAME_RE)) throw new Exception("geçersiz ses adı");
+            }
+        }
         JSONObject uy = o.optJSONObject("uyku");
         if (uy != null) {
             JSONArray ss = uy.getJSONArray("sesler");

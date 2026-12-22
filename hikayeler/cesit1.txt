@@ -1,0 +1,32 @@
+id: cesit1
+baslik: (tepkilerin başka söyleyişleri)
+
+# "# = AD" satırı, altındaki cümlelerin hangi sesin başka söyleyişi olduğunu gösterir (tools/cesit.py).
+# = pk_tepki1
+> Aaa! Peki sonra ne oldu Yusuf?
+> Çok merak ettim! Sonra, sonra?
+> Vay vay vay! Eee, devamı nasıl?
+# = pk_tepki2
+> Aaa, öyle mi? Hiç bilmiyordum!
+> Vay canına! Çok şaşırdım!
+> Ne kadar ilginç, Yusuf!
+# = pk_tepki3
+> Puku puku puku! Beni çok güldürdün Yusuf!
+> Hihihi! Puku puku puku! Ne komik!
+> Puku puku puku! Gülmekten yerimde duramıyorum!
+# = pk_tepki4
+> Yaşasın! Süpersin Yusuf!
+> Vay canına, bu harika!
+> Poka poka puuu! Buna bayıldım!
+# = pk_tepki5
+> Ne güzel anlatıyorsun! Devam et Yusuf!
+> Çok merak ettim. Biraz daha anlatır mısın?
+> Başka neler oldu? Hadi anlat!
+# = pk_tepki6
+> Hımm, öyle mi?
+> Anladım Yusuf.
+> Seni dinliyorum Yusuf.
+# = pk_tepki7
+> Bravo Yusuf! Çok güzel!
+> Aferin! Seninle gurur duyuyorum!
+> İşte bu! Süper oldun Yusuf!

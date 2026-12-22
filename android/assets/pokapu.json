@@ -3179,6 +3179,58 @@
   "fx_su_dokme": 3.88,
   "fx_tren_gecis": 4.8,
   "fx_ucak": 5.87,
+  "hk_cesit1_01": 2.55,
+  "hk_cesit1_02": 2.82,
+  "hk_cesit1_03": 3.49,
+  "hk_cesit1_04": 2.92,
+  "hk_cesit1_05": 2.86,
+  "hk_cesit1_06": 2.1,
+  "hk_cesit1_07": 3.75,
+  "hk_cesit1_08": 3.57,
+  "hk_cesit1_09": 4.25,
+  "hk_cesit1_10": 2.64,
+  "hk_cesit1_11": 2.64,
+  "hk_cesit1_12": 3.31,
+  "hk_cesit1_13": 2.91,
+  "hk_cesit1_14": 3.25,
+  "hk_cesit1_15": 2.49,
+  "hk_cesit1_16": 1.77,
+  "hk_cesit1_17": 1.2,
+  "hk_cesit1_18": 1.56,
+  "hk_cesit1_19": 2.47,
+  "hk_cesit1_20": 2.96,
+  "hk_cesit1_21": 2.66,
+  "hk_cesit2_01": 3.22,
+  "hk_cesit2_02": 2.95,
+  "hk_cesit2_03": 3.38,
+  "hk_cesit2_04": 3.27,
+  "hk_cesit2_05": 3.14,
+  "hk_cesit2_06": 3.76,
+  "hk_cesit2_07": 6.57,
+  "hk_cesit2_08": 7.73,
+  "hk_cesit2_09": 4.41,
+  "hk_cesit2_10": 5.54,
+  "hk_cesit2_11": 4.71,
+  "hk_cesit2_12": 4.29,
+  "hk_cesit2_13": 7.5,
+  "hk_cesit2_14": 7.72,
+  "hk_cesit2_15": 4.36,
+  "hk_cesit2_16": 6.58,
+  "hk_cesit2_17": 6.15,
+  "hk_cesit2_18": 6.15,
+  "hk_cesit3_01": 11.31,
+  "hk_cesit3_02": 10.52,
+  "hk_cesit3_03": 6.5,
+  "hk_cesit3_04": 6.7,
+  "hk_cesit3_05": 3.8,
+  "hk_cesit3_06": 4.43,
+  "hk_cesit3_07": 3.65,
+  "hk_cesit3_08": 3.28,
+  "hk_cesit3_09": 6.76,
+  "hk_cesit3_10": 5.67,
+  "hk_cesit3_11": 3.44,
+  "hk_cesit3_12": 2.8,
+  "hk_cesit3_13": 4.22,
   "hk_ciftlik_01": 12.64,
   "hk_ciftlik_02": 9.96,
   "hk_ciftlik_03": 15.3,
@@ -4069,6 +4121,214 @@
   {
    "f": "hk_selam_19",
    "t": "Hadi güne başlayalım Yusuf! Bugün çok güzel bir gün olacak! Poka poka puuu!"
+  },
+  {
+   "f": "hk_cesit1_01",
+   "t": "Aaa! Peki sonra ne oldu Yusuf?"
+  },
+  {
+   "f": "hk_cesit1_02",
+   "t": "Çok merak ettim! Sonra, sonra?"
+  },
+  {
+   "f": "hk_cesit1_03",
+   "t": "Vay vay vay! Eee, devamı nasıl?"
+  },
+  {
+   "f": "hk_cesit1_04",
+   "t": "Aaa, öyle mi? Hiç bilmiyordum!"
+  },
+  {
+   "f": "hk_cesit1_05",
+   "t": "Vay canına! Çok şaşırdım!"
+  },
+  {
+   "f": "hk_cesit1_06",
+   "t": "Ne kadar ilginç, Yusuf!"
+  },
+  {
+   "f": "hk_cesit1_07",
+   "t": "Puku puku puku! Beni çok güldürdün Yusuf!"
+  },
+  {
+   "f": "hk_cesit1_08",
+   "t": "Hihihi! Puku puku puku! Ne komik!"
+  },
+  {
+   "f": "hk_cesit1_09",
+   "t": "Puku puku puku! Gülmekten yerimde duramıyorum!"
+  },
+  {
+   "f": "hk_cesit1_10",
+   "t": "Yaşasın! Süpersin Yusuf!"
+  },
+  {
+   "f": "hk_cesit1_11",
+   "t": "Vay canına, bu harika!"
+  },
+  {
+   "f": "hk_cesit1_12",
+   "t": "Poka poka puuu! Buna bayıldım!"
+  },
+  {
+   "f": "hk_cesit1_13",
+   "t": "Ne güzel anlatıyorsun! Devam et Yusuf!"
+  },
+  {
+   "f": "hk_cesit1_14",
+   "t": "Çok merak ettim. Biraz daha anlatır mısın?"
+  },
+  {
+   "f": "hk_cesit1_15",
+   "t": "Başka neler oldu? Hadi anlat!"
+  },
+  {
+   "f": "hk_cesit1_16",
+   "t": "Hımm, öyle mi?"
+  },
+  {
+   "f": "hk_cesit1_17",
+   "t": "Anladım Yusuf."
+  },
+  {
+   "f": "hk_cesit1_18",
+   "t": "Seni dinliyorum Yusuf."
+  },
+  {
+   "f": "hk_cesit1_19",
+   "t": "Bravo Yusuf! Çok güzel!"
+  },
+  {
+   "f": "hk_cesit1_20",
+   "t": "Aferin! Seninle gurur duyuyorum!"
+  },
+  {
+   "f": "hk_cesit1_21",
+   "t": "İşte bu! Süper oldun Yusuf!"
+  },
+  {
+   "f": "hk_cesit2_01",
+   "t": "Hoşça kal Yusuf! Yine oynayalım, olur mu?"
+  },
+  {
+   "f": "hk_cesit2_02",
+   "t": "Bay bay Yusuf! Seni özleyeceğim!"
+  },
+  {
+   "f": "hk_cesit2_03",
+   "t": "Görüşmek üzere Yusuf! Poka poka puuu!"
+  },
+  {
+   "f": "hk_cesit2_04",
+   "t": "İyi uykular Yusuf! Güzel rüyalar gör!"
+  },
+  {
+   "f": "hk_cesit2_05",
+   "t": "İyi geceler Yusuf! Yarın yine oynarız!"
+  },
+  {
+   "f": "hk_cesit2_06",
+   "t": "Tatlı tatlı uyu Yusuf. Seni çok seviyorum!"
+  },
+  {
+   "f": "hk_cesit2_07",
+   "t": "Dişlerimizi fırçalama zamanı! Yukarı, aşağı, yukarı, aşağı! Tertemiz oldu!"
+  },
+  {
+   "f": "hk_cesit2_08",
+   "t": "Haydi Yusuf, diş fırçan nerede? Fırça fırça fırça! Dişlerin parlıyor!"
+  },
+  {
+   "f": "hk_cesit2_09",
+   "t": "Eller sabunlansın! Köpük köpük, mis gibi!"
+  },
+  {
+   "f": "hk_cesit2_10",
+   "t": "Hadi ellerimizi yıkayalım Yusuf! Önce su, sonra sabun, tertemiz!"
+  },
+  {
+   "f": "hk_cesit2_11",
+   "t": "Yemek hazır! Bakalım bugün ne var?"
+  },
+  {
+   "f": "hk_cesit2_12",
+   "t": "Benim karnım acıktı, ya senin? Hadi sofraya Yusuf!"
+  },
+  {
+   "f": "hk_cesit2_13",
+   "t": "Oyuncaklar evlerine gitmek istiyor! Hadi onları yerine koyalım!"
+  },
+  {
+   "f": "hk_cesit2_14",
+   "t": "Toplama zamanı! Bir sen, bir ben! Hadi başlayalım Yusuf!"
+  },
+  {
+   "f": "hk_cesit2_15",
+   "t": "Giyinme zamanı! Bugün hangi rengi giyeceksin?"
+  },
+  {
+   "f": "hk_cesit2_16",
+   "t": "Hadi giyinelim Yusuf! Bir kol, bir kol daha! Hazırsın!"
+  },
+  {
+   "f": "hk_cesit2_17",
+   "t": "Gözlerimiz yoruldu, artık uyku vakti. Hadi yatağa Yusuf."
+  },
+  {
+   "f": "hk_cesit2_18",
+   "t": "Yıldızlar çıktı Yusuf. Hadi, birlikte uyuyalım."
+  },
+  {
+   "f": "hk_cesit3_01",
+   "t": "Günaydın Yusuf! Bak, yeni bir gün başladı! Hadi kollarımızı kocaman açalım! Oh, uyandık! Poka poka puuu!"
+  },
+  {
+   "f": "hk_cesit3_02",
+   "t": "Günaydııın Yusuf! Güneş bize gülümsüyor! Hadi parmak uçlarında yüksel, gökyüzüne uzan! Aferin sana!"
+  },
+  {
+   "f": "hk_cesit3_03",
+   "t": "Ben rüyamda bir tavşanla zıplıyordum! Hop, hop, hop! Sen rüyanda ne gördün Yusuf?"
+  },
+  {
+   "f": "hk_cesit3_04",
+   "t": "Ben rüyamda kocaman bir gökkuşağı gördüm! Çok güzeldi! Peki sen ne gördün Yusuf?"
+  },
+  {
+   "f": "hk_cesit3_05",
+   "t": "Karnın acıktı mı Yusuf? Kahvaltıda ne yemek istersin?"
+  },
+  {
+   "f": "hk_cesit3_06",
+   "t": "Mmm, kahvaltı vakti! Bugün soframızda neler var?"
+  },
+  {
+   "f": "hk_cesit3_07",
+   "t": "İyi akşamlar Yusuf! Bugün en çok neyi sevdin?"
+  },
+  {
+   "f": "hk_cesit3_08",
+   "t": "Akşam oldu Yusuf! Bugün kiminle oynadın?"
+  },
+  {
+   "f": "hk_cesit3_09",
+   "t": "Söyle bakalım Yusuf, bugün nasılsın? İyi misin, üzgün müsün, yoksa yorgun musun?"
+  },
+  {
+   "f": "hk_cesit3_10",
+   "t": "Yusuf, bugün keyfin nasıl? Neşeli misin, üzgün müsün, uykun mu var?"
+  },
+  {
+   "f": "hk_cesit3_11",
+   "t": "Başka bir şey olabilir mi? Hadi bir daha düşünelim!"
+  },
+  {
+   "f": "hk_cesit3_12",
+   "t": "Çok yaklaştın Yusuf! Bir daha dene!"
+  },
+  {
+   "f": "hk_cesit3_13",
+   "t": "Hımm, bu değil galiba. Olsun, tekrar deneyelim!"
   }
  ],
  "uyku": {
@@ -4133,6 +4393,58 @@
   "fx_su_dokme": "7fa122accbaa",
   "fx_tren_gecis": "ebd7eac2e8e4",
   "fx_ucak": "75bfbd5605ca",
+  "hk_cesit1_01": "8565583c4174",
+  "hk_cesit1_02": "d7cd7edb81e1",
+  "hk_cesit1_03": "78919ce10733",
+  "hk_cesit1_04": "bbe68a2fb73a",
+  "hk_cesit1_05": "291032ed5e9a",
+  "hk_cesit1_06": "5a61a450ebc6",
+  "hk_cesit1_07": "f0b02023585e",
+  "hk_cesit1_08": "08f72492b044",
+  "hk_cesit1_09": "5e988c076ed9",
+  "hk_cesit1_10": "f70cb9b1243a",
+  "hk_cesit1_11": "7eafb6d4af73",
+  "hk_cesit1_12": "a8a05cb632dc",
+  "hk_cesit1_13": "021888c0dcad",
+  "hk_cesit1_14": "7dfae6581036",
+  "hk_cesit1_15": "08eb92afd13d",
+  "hk_cesit1_16": "bef6f933f9c0",
+  "hk_cesit1_17": "2f880c881214",
+  "hk_cesit1_18": "f458204219ea",
+  "hk_cesit1_19": "a79b54d3c382",
+  "hk_cesit1_20": "fb85705cfbd6",
+  "hk_cesit1_21": "0bb27362f28b",
+  "hk_cesit2_01": "29a9100d22c1",
+  "hk_cesit2_02": "ce691e9e27ca",
+  "hk_cesit2_03": "dd625dc87335",
+  "hk_cesit2_04": "e738fe890dc6",
+  "hk_cesit2_05": "a1e5c80082d9",
+  "hk_cesit2_06": "c4bd5332e722",
+  "hk_cesit2_07": "841c67eaa6e2",
+  "hk_cesit2_08": "49ed960c11d5",
+  "hk_cesit2_09": "8b5e3449c46b",
+  "hk_cesit2_10": "76a71f00a68a",
+  "hk_cesit2_11": "08174a239b09",
+  "hk_cesit2_12": "f97965673005",
+  "hk_cesit2_13": "3715409e75a6",
+  "hk_cesit2_14": "aebd6d9f3361",
+  "hk_cesit2_15": "83a61019a07b",
+  "hk_cesit2_16": "06a20ac9bb7b",
+  "hk_cesit2_17": "1939f5d341eb",
+  "hk_cesit2_18": "32b109d1b312",
+  "hk_cesit3_01": "908e17f295c5",
+  "hk_cesit3_02": "0ca676912ea0",
+  "hk_cesit3_03": "9fd5e5f040de",
+  "hk_cesit3_04": "05edac1fb2b9",
+  "hk_cesit3_05": "f5a7d2e44a23",
+  "hk_cesit3_06": "f54fd0f41325",
+  "hk_cesit3_07": "25b5a63d8dac",
+  "hk_cesit3_08": "e16eb2e9d684",
+  "hk_cesit3_09": "b32f9902264c",
+  "hk_cesit3_10": "5a6d25d06078",
+  "hk_cesit3_11": "c60c002e3833",
+  "hk_cesit3_12": "0ad39d2ac6e2",
+  "hk_cesit3_13": "6a731ec693e3",
   "hk_ciftlik_01": "7173f60b86c0",
   "hk_ciftlik_02": "83e79645f473",
   "hk_ciftlik_03": "c2fdca36e203",
@@ -4402,5 +4714,101 @@
   "uyku_gece": "57a2272df0e1",
   "uyku_ninni": "7bf26c9b0811",
   "uyku_yagmur": "c5e081f67b71"
+ },
+ "alt": {
+  "pk_tepki1": [
+   "hk_cesit1_01",
+   "hk_cesit1_02",
+   "hk_cesit1_03"
+  ],
+  "pk_tepki2": [
+   "hk_cesit1_04",
+   "hk_cesit1_05",
+   "hk_cesit1_06"
+  ],
+  "pk_tepki3": [
+   "hk_cesit1_07",
+   "hk_cesit1_08",
+   "hk_cesit1_09"
+  ],
+  "pk_tepki4": [
+   "hk_cesit1_10",
+   "hk_cesit1_11",
+   "hk_cesit1_12"
+  ],
+  "pk_tepki5": [
+   "hk_cesit1_13",
+   "hk_cesit1_14",
+   "hk_cesit1_15"
+  ],
+  "pk_tepki6": [
+   "hk_cesit1_16",
+   "hk_cesit1_17",
+   "hk_cesit1_18"
+  ],
+  "pk_tepki7": [
+   "hk_cesit1_19",
+   "hk_cesit1_20",
+   "hk_cesit1_21"
+  ],
+  "pk_gorusuruz": [
+   "hk_cesit2_01",
+   "hk_cesit2_02",
+   "hk_cesit2_03"
+  ],
+  "pk_iyigeceler": [
+   "hk_cesit2_04",
+   "hk_cesit2_05",
+   "hk_cesit2_06"
+  ],
+  "hk_gunluk_01": [
+   "hk_cesit2_07",
+   "hk_cesit2_08"
+  ],
+  "hk_gunluk_02": [
+   "hk_cesit2_09",
+   "hk_cesit2_10"
+  ],
+  "hk_gunluk_03": [
+   "hk_cesit2_11",
+   "hk_cesit2_12"
+  ],
+  "hk_gunluk_04": [
+   "hk_cesit2_13",
+   "hk_cesit2_14"
+  ],
+  "hk_gunluk_05": [
+   "hk_cesit2_15",
+   "hk_cesit2_16"
+  ],
+  "hk_gunluk_06": [
+   "hk_cesit2_17",
+   "hk_cesit2_18"
+  ],
+  "hk_selam_01": [
+   "hk_cesit3_01",
+   "hk_cesit3_02"
+  ],
+  "hk_selam_02": [
+   "hk_cesit3_03",
+   "hk_cesit3_04"
+  ],
+  "hk_selam_03": [
+   "hk_cesit3_05",
+   "hk_cesit3_06"
+  ],
+  "hk_selam_04": [
+   "hk_cesit3_07",
+   "hk_cesit3_08"
+  ],
+  "hk_selam_08": [
+   "hk_cesit3_09",
+   "hk_cesit3_10"
+  ],
+  "hk_oyun_13": [
+   "hk_cesit3_11",
+   "hk_cesit3_12",
+   "hk_cesit3_13"
+  ]
  }
 }

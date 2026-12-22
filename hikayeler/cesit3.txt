@@ -1,0 +1,22 @@
+id: cesit3
+baslik: (Merhaba ve oyun cümlelerinin başka söyleyişleri)
+
+# = hk_selam_01
+> {fx_horoz %60 >} Günaydın Yusuf! Bak, yeni bir gün başladı! {fx_kus %50} Hadi kollarımızı kocaman açalım! Oh, uyandık! Poka poka puuu!
+> {fx_kus %60 2s >} Günaydııın Yusuf! Güneş bize gülümsüyor! Hadi parmak uçlarında yüksel, gökyüzüne uzan! Aferin sana!
+# = hk_selam_02
+> Ben rüyamda bir tavşanla zıplıyordum! {fx_boing %50} Hop, hop, hop! Sen rüyanda ne gördün Yusuf?
+> Ben rüyamda kocaman bir gökkuşağı gördüm! {fx_parilti %50} Çok güzeldi! Peki sen ne gördün Yusuf?
+# = hk_selam_03
+> Karnın acıktı mı Yusuf? Kahvaltıda ne yemek istersin?
+> Mmm, kahvaltı vakti! Bugün soframızda neler var?
+# = hk_selam_04
+> İyi akşamlar Yusuf! Bugün en çok neyi sevdin?
+> Akşam oldu Yusuf! Bugün kiminle oynadın?
+# = hk_selam_08
+> Söyle bakalım Yusuf, bugün nasılsın? İyi misin, üzgün müsün, yoksa yorgun musun?
+> Yusuf, bugün keyfin nasıl? Neşeli misin, üzgün müsün, uykun mu var?
+# = hk_oyun_13
+> Başka bir şey olabilir mi? Hadi bir daha düşünelim!
+> Çok yaklaştın Yusuf! Bir daha dene!
+> Hımm, bu değil galiba. Olsun, tekrar deneyelim!

@@ -26,6 +26,7 @@ Tepki şeridi: “Sonra ne oldu?”, “Puku puku!”, “Aferin!” … ve “�
 | Dosya | Ne işe yarar |
 |---|---|
 | `pokapu.json` | Sekmeler, bölümler, düğme adları ve hangi düğmenin hangi sesi çaldığı. `version` artırılınca uygulama yeni listeyi APK kurmadan alır. |
+| `hikayeler/cesit*.txt` | Sık kullanılan cümlelerin başka söyleyişleri. `tools/hikaye.py` seslendirir, `tools/cesit.py` `pokapu.json` içindeki `alt` listesine yazar; uygulama her seferinde bir öncekinden farklı birini seçer. |
 | `pokapu/*.ogg` | Pokapu'nun sesleri (mono, 44,1 kHz Ogg Vorbis). Uygulamada olmayan bir ses ilk basışta buradan indirilir. |
 | `update.json` | En yeni APK'nın sürümü, adresi ve SHA-256 özeti. |
 | `apk/RobotSes.apk` | En yeni APK. |

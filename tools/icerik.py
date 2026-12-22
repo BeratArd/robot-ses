@@ -51,6 +51,9 @@ def main():
     for s in gruplar:
         for c in s["items"] + s.get("head", []) + s.get("foot", []): dugme(c)
     for a in d.get("acts", []): adimlar(a["auto"])
+    for f, v in d.get("alt", {}).items():   # başka söyleyişler
+        if f not in kullanilan: raise SystemExit(f"söyleyişi eklenen ses içerikte yok: {f}")
+        kullanilan.update(v)
     u = d.get("uyku")
     if u:
         kullanilan.update(x["f"] for x in u["sesler"])

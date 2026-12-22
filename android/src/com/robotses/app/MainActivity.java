@@ -742,7 +742,7 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
             r.addView(b, l);
             ArrayList<Button> list = map.get(c.f);
             if (list == null) { list = new ArrayList<Button>(); map.put(c.f, list); }
-            if (c.alt != null) for (String a : c.alt) map.put(a, list);   // hangisi çalarsa çalsın düğme parlasın
+            for (String a : alts(c.f)) map.put(a, list);   // hangisi çalarsa çalsın düğme parlasın
             list.add(b);
         }
         int rest = total % cols;
@@ -892,27 +892,38 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
     boolean mine(Clip c, String key) {
         if (key == null) return false;
         if (c.f.equals(key)) return true;
-        if (c.alt != null) for (String a : c.alt) if (a.equals(key)) return true;
+        for (String a : alts(c.f)) if (a.equals(key)) return true;
         return false;
     }
 
     final java.util.Random rnd = new java.util.Random();
     final HashMap<String, String> lastAlt = new HashMap<String, String>();
 
-    /** Başka söyleyişi olan düğmede bir öncekinden farklı birini seçer. */
-    Clip variant(Clip c) {
-        if (c.alt == null || c.alt.length == 0) return c;
+    final HashMap<String, String[]> altMap = new HashMap<String, String[]>();   // ses adı -> başka söyleyişleri
+    static final String[] NONE = new String[0];
+
+    String[] alts(String f) { String[] a = altMap.get(f); return a != null ? a : NONE; }
+
+    /** Başka söyleyişi olan ses için bir öncekinden farklı birini seçer. */
+    String pick(String f) {
+        String[] alt = alts(f);
+        if (alt.length == 0) return f;
         ArrayList<String> all = new ArrayList<String>();
-        all.add(c.f);
-        for (String a : c.alt) if (a.matches(Updater.NAME_RE)) all.add(a);
-        String last = lastAlt.get(c.f);
+        all.add(f);
+        for (String a : alt) if (a.matches(Updater.NAME_RE) && (clipFile(a) != null || inAssets(a))) all.add(a);   // inmemiş olan beklenmez
+        String last = lastAlt.get(f);
         if (last != null && all.size() > 1) all.remove(last);
-        String pick = all.get(rnd.nextInt(all.size()));
-        lastAlt.put(c.f, pick);
-        if (pick.equals(c.f)) return c;
+        String p = all.get(rnd.nextInt(all.size()));
+        lastAlt.put(f, p);
+        return p;
+    }
+
+    Clip variant(Clip c) {
+        String p = pick(c.f);
+        if (p.equals(c.f)) return c;
         Clip v = new Clip();
-        v.n = c.n; v.f = pick; v.keepSub = c.keepSub;
-        String t = texts.get(pick);
+        v.n = c.n; v.f = p; v.keepSub = c.keepSub;
+        String t = texts.get(p);
         v.t = t != null ? t : c.t;
         return v;
     }
@@ -940,6 +951,13 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
 
     void startProgram(Clip item, Step[] steps, int[] sa, String[] names) {
         stopAll();
+        // programlar da her seferinde biraz farklı olsun
+        steps = steps.clone();
+        for (int i = 0; i < steps.length; i++) if (steps[i].f != null && alts(steps[i].f).length > 0) {
+            Step x = new Step();
+            x.f = pick(steps[i].f);
+            steps[i] = x;
+        }
         autoItem = item;
         autoSteps = steps;
         stepAct = sa;
@@ -994,14 +1012,15 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
 
     /** Şu an neresindeyiz (sn). */
     double positionSec() {
-        if (autoItem == null || autoSteps == null) return Math.max(0, player.positionMs() / 1000.0);
+        if (autoItem == null || autoSteps == null)
+            return playingKey != null && player.ended(playId) ? lengthSec() : Math.max(0, player.positionMs() / 1000.0);
         int cur = autoIdx - 1;
         double t = 0;
         for (int i = 0; i < cur; i++) t += stepEst[i];
         if (cur < 0) return 0;
         double in;
         if (autoSteps[cur].f == null) in = (SystemClock.uptimeMillis() - stepStart) / 1000.0;
-        else if (autoClipKey == null) in = stepEst[cur];          // cümle bitti, sıradaki adım geliyor
+        else if (autoClipKey == null || player.ended(playId)) in = stepEst[cur];          // cümle bitti, sıradaki adım geliyor
         else in = Math.max(0, player.positionMs() / 1000.0);
         return t + Math.min(stepEst[cur], in);
     }
@@ -1701,6 +1720,7 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         try {
             JSONObject o = new JSONObject(js);
             texts.clear();
+            altMap.clear();
             ArrayList<Section> list = new ArrayList<Section>();
             JSONArray secs = o.getJSONArray("sections");
             for (int i = 0; i < secs.length(); i++) list.add(section(secs.getJSONObject(i)));
@@ -1721,6 +1741,14 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
             durs.clear();
             JSONObject du = o.optJSONObject("dur");
             if (du != null) { JSONArray names = du.names(); if (names != null) for (int i = 0; i < names.length(); i++) durs.put(names.getString(i), du.getDouble(names.getString(i))); }
+            JSONObject al = o.optJSONObject("alt");
+            if (al != null && al.names() != null) for (int i = 0; i < al.names().length(); i++) {
+                String k = al.names().getString(i);
+                JSONArray v = al.getJSONArray(k);
+                String[] r = new String[v.length()];
+                for (int q = 0; q < r.length; q++) r[q] = v.getString(q);
+                altMap.put(k, r);
+            }
             JSONArray tx = o.optJSONArray("texts");
             if (tx != null) for (int i = 0; i < tx.length(); i++) { JSONObject x = tx.getJSONObject(i); texts.put(x.getString("f"), x.getString("t")); }
             acts.clear();
@@ -1805,6 +1833,7 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
             if (al != null && al.length() > 0) {
                 c.alt = new String[al.length()];
                 for (int k = 0; k < al.length(); k++) c.alt[k] = al.getString(k);
+                if (!altMap.containsKey(c.f)) altMap.put(c.f, c.alt);
             }
             r[i] = c;
         }
@@ -1855,11 +1884,11 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         }
         for (Section s : all) for (Clip c : s.items) {
             need.add(c.f);
-            if (c.alt != null) for (String a : c.alt) need.add(a);
             if (c.then != null) for (Clip t : c.then) need.add(t.f);
             if (c.auto != null) addSteps(need, c.auto);
         }
         for (Act a : acts) addSteps(need, a.steps);
+        for (String[] v : altMap.values()) java.util.Collections.addAll(need, v);
         if (sleepCfg != null) {
             if (sleepCfg.intro != null) need.add(sleepCfg.intro);
             for (String f : sleepCfg.files) need.add(f);

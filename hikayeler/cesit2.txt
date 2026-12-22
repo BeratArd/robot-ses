@@ -1,0 +1,29 @@
+id: cesit2
+baslik: (veda ve günlük işlerin başka söyleyişleri)
+
+# = pk_gorusuruz
+> Hoşça kal Yusuf! Yine oynayalım, olur mu?
+> Bay bay Yusuf! Seni özleyeceğim!
+> Görüşmek üzere Yusuf! Poka poka puuu!
+# = pk_iyigeceler
+> İyi uykular Yusuf! Güzel rüyalar gör!
+> İyi geceler Yusuf! Yarın yine oynarız!
+> Tatlı tatlı uyu Yusuf. Seni çok seviyorum!
+# = hk_gunluk_01
+> Dişlerimizi fırçalama zamanı! {fx_dis_fircalama %70 3s} Yukarı, aşağı, yukarı, aşağı! Tertemiz oldu!
+> Haydi Yusuf, diş fırçan nerede? {fx_dis_fircalama %70 3s} Fırça fırça fırça! {fx_parilti %60} Dişlerin parlıyor!
+# = hk_gunluk_02
+> Eller sabunlansın! {fx_banyo %80 2.5s} Köpük köpük, mis gibi!
+> Hadi ellerimizi yıkayalım Yusuf! {fx_banyo %80 2.5s} Önce su, sonra sabun, tertemiz!
+# = hk_gunluk_03
+> {fx_ding >} Yemek hazır! Bakalım bugün ne var?
+> Benim karnım acıktı, ya senin? {fx_ding %80} Hadi sofraya Yusuf!
+# = hk_gunluk_04
+> Oyuncaklar evlerine gitmek istiyor! Hadi onları yerine koyalım! {fx_ksilofon %80}
+> Toplama zamanı! Bir sen, bir ben! Hadi başlayalım Yusuf! {fx_ksilofon %80}
+# = hk_gunluk_05
+> Giyinme zamanı! {fx_fermuar %70 -0.2} Bugün hangi rengi giyeceksin?
+> Hadi giyinelim Yusuf! Bir kol, bir kol daha! {fx_fermuar %70} Hazırsın!
+# = hk_gunluk_06
+> {fx_muzik_kutusu %60 6s -0.6} Gözlerimiz yoruldu, artık uyku vakti. Hadi yatağa Yusuf.
+> {fx_muzik_kutusu %60 6s -0.6} Yıldızlar çıktı Yusuf. Hadi, birlikte uyuyalım.
