@@ -1,7 +1,7 @@
 {
- "versionCode": 8,
- "versionName": "3.1",
+ "versionCode": 9,
+ "versionName": "3.2",
  "apk": "https://raw.githubusercontent.com/BeratArd/robot-ses/main/apk/RobotSes.apk",
- "sha256": "0fd506a64a0d1f1d893f2a676fc6039c48562f17be1f2d097921175fec4953f1",
- "notes": "Yeni: Sekmeler! Merhaba, Okul, Üzgün ve Günlük bölümleri artık üstteki sekmelerde, kaydırmadan bir arada. Yeni Günlük sekmesi: diş fırçalama, el yıkama, yemek, oyuncak toplama, giyinme, uyku vakti. Tepkilere “➕ Daha fazla” paneli: Evet, Hayır, Belki, Tabii ki, Bilmiyorum, Teşekkür ederim, Lütfen, Özür dilerim, Görüşürüz, İyi geceler…"
+ "sha256": "deff84f8a5addc37f114347c667f3a8919cd4d99f4564b9d71bdd0ca56f62d39",
+ "notes": "Yeni: 🎲 Oyun sekmesi! Hayvan tahmin oyunu: Pokapu 12 hayvanı taklit ediyor, Yusuf tahmin ediyor. Bildi, Yanlış dedi, İpucu ve Cevabı söyle düğmeleriyle. “Sıra sende”: Yusuf hayvan sesi yapıyor, Pokapu tahmin ediyor."
 }
