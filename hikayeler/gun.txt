@@ -1,0 +1,69 @@
+id: gun
+baslik: (Günlük: yeni işler, birlikte yapma, istemiyor, bitti)
+tur: kutu
+
+# yeni işler ve ikinci söyleyişleri (_2)
+tuvalet: Çişin geldi mi Yusuf? Hadi tuvalete gidelim, ben kapıda bekliyorum!
+tuvalet_2: Tuvalet zamanı! Tıp tıp tıp, hadi birlikte yürüyelim!
+banyo: Banyo zamanı! {fx_banyo %70 3s} Köpükler seni bekliyor Yusuf!
+banyo_2: Hadi şıpır şıpır banyoya! {fx_kabarcik %70} Bugün suda hangi oyuncağın yüzsün?
+su: Ben biraz susadım, ya sen? {fx_su_dokme %70} Hadi bir bardak su içelim Yusuf!
+su_2: Su içince çiçekler büyür, çocuklar da büyür! Hadi lıkır lıkır içelim!
+disari: Dışarı çıkıyoruz! {fx_kapi_acilma %60} Yaşasın! Ayakkabılarını giyer misin Yusuf?
+disari_2: Hadi dışarı! Bakalım bugün kuşları görecek miyiz? {fx_kus %60}
+araba: Arabaya bindik! Önce kemerimizi takalım: {fx_kemer %80} Tık! Şimdi hazırız!
+araba_2: Koltuğuna otur bakalım Yusuf! {fx_kemer %80} Kemer tık dedi mi? Vınnn, gidiyoruz!
+paylas: Paylaşmak çok güzel bir şey! Biraz sen oyna, biraz arkadaşın oynasın. Sıra sıra!
+paylas_2: Oyuncağını arkadaşına da gösterir misin Yusuf? Birlikte oynayınca daha eğlenceli!
+
+# istemiyorsa: ikna eden, zorlamayan cümle
+dis_yok: Dişlerin diyor ki: Bizi gıdıkla! Fırçayı sen tut, ben sayayım: Bir, iki, üç!
+el_yok: Bak, elinde minik köpükler olacak! {fx_kabarcik %70} Bir tanesini patlatalım mı? Pop!
+tuvalet_yok: Tamam, acelemiz yok. Sen bir dene, olmazsa sonra yine gideriz!
+banyo_yok: Önce sadece ayakların girsin, olur mu? Ayaklar suda balık olsun: Şıp şıp!
+yemek_yok: Sadece bir minik lokma deneyelim mi? Ham! Belki çok seversin!
+su_yok: Bir yudumcuk içelim, kedi gibi! Sonra dudaklarımızı şapırdatalım!
+giyin_yok: Kollar tünelden geçen tren olsun mu? {fx_tren %60} Çuf çuf, elin nerede? İşte çıktı!
+disari_yok: Biraz daha oynamak istiyorsun, anlıyorum. Oyuncağına görüşürüz de, dönünce yine oynarsın!
+araba_yok: Kemer sana sarılmak istiyor! Kemer sarılınca güvende oluruz. Sen mi takarsın, birlikte mi takalım?
+oyuncak_yok: O zaman sadece üç tane toplayalım! Bir, iki, üç, hepsi bu!
+paylas_yok: O senin çok sevdiğin oyuncağın, anlıyorum. Belki başka bir oyuncağını verebilirsin, olur mu?
+uyku_yok: Daha uykun gelmedi mi? O zaman sadece yatağa uzanalım, ben sana sessizce anlatayım.
+
+# bitince: işe özel övgü
+dis_ok: Vay canına, dişlerin parlıyor! {fx_parilti %60} Kocaman gülümse bakalım Yusuf!
+el_ok: Ellerin mis gibi oldu! {fx_parilti %60} Çak bir tertemiz beşlik!
+tuvalet_ok: Aferin Yusuf, kendin başardın! Şimdi sifonu çekelim, ellerimizi yıkayalım!
+banyo_ok: Tertemiz, pamuk gibi oldun! Hadi havluya sarıl, sıcacık bir dürüm ol! Puku puku puku!
+yemek_ok: Afiyet olsun Yusuf! Karnın doydu mu? Sofrayı birlikte toplayalım mı?
+su_ok: Oh, mis gibi! Şimdi içinde minik bir dere akıyor! Afiyet olsun!
+giyin_ok: Kendin giyindin! Ne kadar yakıştı sana! {fx_tada %60}
+disari_ok: Ayakkabılar tamam, mont tamam! El ele tutuşalım ve gidelim!
+araba_ok: Kemer takıldı, herkes güvende! Yolda ne göreceğiz bakalım?
+oyuncak_ok: Bütün oyuncaklar evlerine döndü! {fx_tada %60} Teşekkür ederim Yusuf!
+paylas_ok: Çok güzel paylaştın! Arkadaşın çok mutlu oldu, ben de çok mutlu oldum!
+uyku_ok: Yatağına yattın, ne güzel. İyi geceler Yusuf, tatlı rüyalar.
+
+# birlikte yapalım: yol gösteren kısa programlar
+dis_b1: Hadi birlikte fırçalayalım! Fırçaya minicik macun sürelim. Hazır mısın? Başla!
+dis_b2: Önce ön dişler! {fx_dis_fircalama %70 4s} Yukarı, aşağı, yukarı, aşağı!
+dis_b3: Şimdi arkadaki dişler! Ağzını aslan gibi aç: Aaaa! {fx_dis_fircalama %70 4s}
+dis_b4: Şimdi öbür taraf! {fx_dis_fircalama %70 4s} Fırça fırça fırça, az kaldı!
+dis_b5: Dilimizi de fırçalayalım, gıdı gıdı! Şimdi su al, çalkala, tükür! {fx_su_dokme %60}
+el_b1: Hadi birlikte yıkayalım! Önce ellerimizi ıslatalım. {fx_su_dokme %70}
+el_b2: Şimdi sabun! Avuçlarını birbirine sür, köpük köpük olsun! {fx_kabarcik %70}
+el_b3: Parmakların arasını da yıkayalım. Baş parmak nerede? İşte burada!
+el_b4: Şimdi durulayalım, {fx_banyo %70 2.5s} ve havluyla kurulayalım!
+giyin_b1: Hadi birlikte giyinelim! Önce kafamız: Cee! Kafan nereden çıktı?
+giyin_b2: Şimdi kollar! Bir kol, hop! Öbür kol, hop!
+giyin_b3: Şimdi pantolon! Bir ayak, bir ayak daha, çek çek çek!
+giyin_b4: En son çoraplar! Parmakların nerede? Çorabın içine saklandılar!
+oyuncak_b1: Toplama yarışı! Ben müzik çalacağım, müzik bitmeden toplayalım. Hazır, başla! {fx_muzik_kutusu %80 8s}
+oyuncak_b2: Devam, devam! Arabalar garaja, bloklar kutuya! {fx_ksilofon %70}
+oyuncak_b3: Az kaldı! Yerde bir tane daha var mı? Hadi onu da bulalım!
+banyo_b1: Hadi suya girelim! Önce ayaklar, sonra popo, cup! {fx_sicrama %60}
+banyo_b2: Şimdi yıkanalım! Kolları yıka, göbeği yıka, gıdı gıdı! {fx_banyo %60 3s}
+banyo_b3: Saçlarımıza köpük yapalım! Gözlerini kapat, tavana bak. Su geliyor, şırrr! {fx_su_dokme %70}
+uyku_b1: Hadi uykuya hazırlanalım. Işığı kısalım, yastığımıza sarılalım.
+uyku_b2: Şimdi yavaşça nefes alalım… ve verelim… Bir daha… al… ve ver…
+uyku_b3: Ayaklarımız uyudu. Kollarımız uyudu. Gözlerimiz de yavaş yavaş kapanıyor.

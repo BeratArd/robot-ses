@@ -16,7 +16,7 @@ import java.security.MessageDigest;
 
 /**
  * Güncellemeler GitHub deposundan gelir:
- *  - pokapu.json      : Pokapu'nun düğmeleri ve cümleleri (APK kurmadan güncellenir)
+ *  - icerik.json      : Pokapu'nun düğmeleri ve cümleleri (APK kurmadan güncellenir)
  *  - pokapu/AD.ogg    : Pokapu'nun ses dosyaları
  *  - update.json      : en yeni APK sürümü, adresi ve SHA-256 özeti
  * Yalnızca aşağıdaki HTTPS adreslerinden indirilir; yönlendirmeler izlenmez.
@@ -25,7 +25,7 @@ public final class Updater {
 
     public static final String BASE = "https://raw.githubusercontent.com/BeratArd/robot-ses/main/";
     static final String ALLOWED_PREFIX = "https://raw.githubusercontent.com/BeratArd/robot-ses/";
-    static final int MAX_JSON = 512 * 1024, MAX_APK = 30 * 1024 * 1024, MAX_CLIP = 3 * 1024 * 1024;
+    static final int MAX_JSON = 2 * 1024 * 1024, MAX_APK = 30 * 1024 * 1024, MAX_CLIP = 3 * 1024 * 1024;
     static final String NAME_RE = "[a-z0-9_]{1,40}";
 
     public interface Result<T> { void ok(T value); void fail(String message); }
@@ -40,7 +40,7 @@ public final class Updater {
     public static void fetchContent(final Result<String> r) {
         new Thread(new Runnable() { @Override public void run() {
             try {
-                byte[] b = get(BASE + "pokapu.json?t=" + System.currentTimeMillis(), MAX_JSON, null);
+                byte[] b = get(BASE + "icerik.json?t=" + System.currentTimeMillis(), MAX_JSON, null);
                 final String js = new String(b, "UTF-8");
                 validate(js);
                 post(r, js, null);
@@ -213,6 +213,8 @@ public final class Updater {
                 auto(x.getJSONArray("auto"));
             }
         }
+        clip(o, "own");
+        clip(o, "face");
         JSONArray fl = o.optJSONArray("flow");
         if (fl != null && fl.length() > 30) throw new Exception("akış çok uzun");
         int ft = o.optInt("flowTab", -1);
@@ -256,13 +258,21 @@ public final class Updater {
                     color(y);
                     if (y.has("then")) throw new Exception("iç içe cevap olamaz");
                     if (!y.getString("f").matches(NAME_RE)) throw new Exception("geçersiz ses adı");
+                    if (y.has("auto")) auto(y.getJSONArray("auto"));
                 }
             }
         }
     }
 
-    private static void auto(JSONArray au) throws Exception {
-        if (au.length() == 0 || au.length() > 800) throw new Exception("geçersiz program");
+    private static void auto(JSONArray au) throws Exception { if (au.length() == 0) throw new Exception("geçersiz program"); auto(au, 0); }
+
+    private static void clip(JSONObject j, String k) throws Exception {
+        if (j.has(k) && !j.getString(k).matches(NAME_RE)) throw new Exception("geçersiz ses adı");
+    }
+
+    /** Program: ses, bekleme, seçim (o), önceki seçime göre bölüm (by) ya da rastgele bölüm (rnd). */
+    private static void auto(JSONArray au, int depth) throws Exception {
+        if (au.length() > 800 || depth > 6) throw new Exception("geçersiz program");
         for (int k = 0; k < au.length(); k++) {
             Object st = au.get(k);
             double sec = -1;
@@ -270,8 +280,25 @@ public final class Updater {
             if (st instanceof Number) sec = ((Number) st).doubleValue();
             else if (st instanceof JSONObject) {
                 JSONObject j = (JSONObject) st;
-                sec = j.getDouble("p");
-                if (j.has("bg") && !(j.getString("bg").length() == 0 || j.getString("bg").matches(NAME_RE))) throw new Exception("geçersiz ses adı");
+                if (j.has("bg") && j.getString("bg").length() > 0) clip(j, "bg");
+                if (j.has("o")) {
+                    JSONArray op = j.getJSONArray("o");
+                    if (op.length() < 2 || op.length() > 6) throw new Exception("geçersiz seçim");
+                    for (int i = 0; i < op.length(); i++) { str(op.getJSONObject(i).getString("n"), 40); auto(op.getJSONObject(i).getJSONArray("a"), depth + 1); }
+                    if (j.has("off")) auto(j.getJSONArray("off"), depth + 1);
+                    clip(j, "q");
+                    str(j.optString("id", ""), 20);
+                    str(j.optString("ask", ""), 60);
+                    double t = j.optDouble("t", 25);
+                    if (t < 5 || t > 120) throw new Exception("geçersiz bekleme");
+                    sec = j.optDouble("w", 0);
+                } else if (j.has("a")) {
+                    JSONArray ar = j.getJSONArray("a");
+                    if (ar.length() == 0 || ar.length() > 40) throw new Exception("geçersiz bölüm");
+                    for (int i = 0; i < ar.length(); i++) auto(ar.getJSONArray(i), depth + 1);
+                    if (!j.has("by") && j.getInt("rnd") < 1) throw new Exception("geçersiz bölüm");
+                    continue;
+                } else sec = j.getDouble("p");
             }
             if (sec < 0 || sec > 30) throw new Exception("geçersiz bekleme");
         }

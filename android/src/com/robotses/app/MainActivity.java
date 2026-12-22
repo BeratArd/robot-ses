@@ -40,6 +40,7 @@ import android.widget.CompoundButton;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.SeekBar;
+import android.widget.ProgressBar;
 import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
@@ -84,6 +85,15 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         String f; float sec; boolean answer;
         String bg;        // arka plan sesi: başlat (ad) ya da kapat ("")
         boolean sleep;    // uyku sesi: sec boyunca çalar, sonunda yavaşça kapanır
+        /* seçim: f = soru cümlesi (olmayabilir), opts/of = düğmeler ve yolları, off = seçim kapalıyken ya da "Geç" */
+        String[] opts; Step[][] of; Step[] off;
+        String id, ask, own;     // own: Pokapu seçince söylediği cümle
+        float limit;             // bu kadar sn seçilmezse kendiliğinden sürer
+        Step qs, cs;             // düz programdaki karşılıkları: soru ve bekleme
+        String by;               // önceki seçime göre değişen bölüm: of[o seçim]
+        Step pauseStep() { Step w = new Step(); w.sec = sec; w.answer = true; w.bg = bg; return w; }
+        int rnd;                 // of içinden rastgele bu kadarı, rastgele sırayla
+        boolean plain() { return opts == null && by == null && rnd == 0; }
     }
 
     /** Uyku modunun seçenekleri (içerikten gelir). */
@@ -125,6 +135,24 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
     Clip autoItem;
     Step[] autoSteps;
     int autoIdx, autoGen;
+    /* seçimli program: ham adımlar + yapılan seçimler → düz autoSteps */
+    Step[] rawSteps;
+    int[] rawAct, stepPick;      // stepPick: adım kaçıncı seçime ait (soru/bekleme), yoksa -1
+    final ArrayList<Integer> picks = new ArrayList<Integer>();
+    static final int OWN = 100, SKIP = -1;   // OWN + n: Pokapu seçti; SKIP: seçilmeden geçildi
+    boolean chooseOn = true, progChoose = true;
+    int asked2 = -1;             // sorusu ikinci kez sorulan seçim
+    String ownClip, faceClip;
+    /* duraklatma */
+    boolean paused;
+    double pausePos, pauseLen;
+    Clip curClip;
+    Button pauseBtn;
+    /* seçim penceresi */
+    FrameLayout popBox;
+    int popAt = -1;              // hangi seçim için açık
+    long popEnd;
+    ProgressBar popBar;
     String autoClipKey;
     VoiceWaiter waiter;
     boolean listenOn = false;
@@ -142,7 +170,7 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
     final Handler tickH = new Handler(Looper.getMainLooper());
     final Runnable ticker = new Runnable() { @Override public void run() {
         updateProgress();
-        if (autoItem != null || playingKey != null) tickH.postDelayed(this, 200);
+        if (!paused && (autoItem != null || playingKey != null)) tickH.postDelayed(this, 200);
     } };
     BgLoop bg;
     final HashMap<String, String> hashes = new HashMap<String, String>();
@@ -185,6 +213,7 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         keepScreen = prefs.getBoolean("keepScreen", true);
         curTab = prefs.getInt("tab", 0);
         listenOn = prefs.getBoolean("listen", false) && micGranted();
+        chooseOn = prefs.getBoolean("secim", true);
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
         styleWindow();
         cleanupOldFiles();
@@ -204,6 +233,10 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
     @Override protected void onResume() {
         super.onResume();
         refreshBt();
+    }
+
+    @Override public void onBackPressed() {
+        if (popAt >= 0) stopAll(); else super.onBackPressed();
     }
 
     @Override protected void onDestroy() {
@@ -343,7 +376,7 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         progLabel.setEllipsize(TextUtils.TruncateAt.END);
         progLabel.setVisibility(View.GONE);
         side.addView(progLabel);
-        subtitle = text("Bir düğmeye bas, Pokapu konuşsun!", 14, INK, false);
+        subtitle = text("Bir düğmeye bas ya da kafama dokun!", 14, INK, false);
         subtitle.setMaxLines(3);
         subtitle.setEllipsize(TextUtils.TruncateAt.END);
         side.addView(subtitle);
@@ -373,25 +406,53 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         progTime.setMinWidth(px(34));
         ctrlRow.addView(progTime, new LinearLayout.LayoutParams(-2, -2));
         ctrlRow.addView(stepBtn("⏩", "İleri sar", new View.OnClickListener() { @Override public void onClick(View v) { skip(1); } }), new LinearLayout.LayoutParams(px(42), px(42)));
-        stopBtn = button("■ Dur", RED, Color.WHITE);
+        pauseBtn = stepBtn("⏸", "Duraklat", new View.OnClickListener() { @Override public void onClick(View v) { if (paused) resume(); else pause(); } });
+        LinearLayout.LayoutParams pbl = new LinearLayout.LayoutParams(px(46), px(42));
+        pbl.leftMargin = px(4);
+        ctrlRow.addView(pauseBtn, pbl);
+        stopBtn = button("■", RED, Color.WHITE);
+        stopBtn.setContentDescription("Dur");
         stopBtn.setTypeface(Typeface.DEFAULT_BOLD);
         stopBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
         stopBtn.setSingleLine(true);
-        stopBtn.setPadding(px(12), 0, px(12), 0);
+        stopBtn.setPadding(0, 0, 0, 0);
         stopBtn.setMinWidth(0); stopBtn.setMinimumWidth(0);
         stopBtn.setBackground(ripple(RED, 20, 0, 0));
         stopBtn.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { stopAll(); } });
-        LinearLayout.LayoutParams stl = new LinearLayout.LayoutParams(-2, px(42));
+        LinearLayout.LayoutParams stl = new LinearLayout.LayoutParams(px(42), px(42));
         stl.leftMargin = px(4);
         ctrlRow.addView(stopBtn, stl);
         ctrlRow.setVisibility(View.GONE);
         stage.addView(ctrlRow, new LinearLayout.LayoutParams(-1, -2));
-        face.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { if (playingKey != null || autoItem != null) stopAll(); } });
+        // kafasına dokununca kendini tanıtır; başka bir şey çalarken (ya da duraklatılmışken) dokunmak bir şeyi bozmaz
+        face.setContentDescription("Pokapu. Dokununca kendini tanıtır.");
+        face.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+            if (faceClip == null) return;
+            if (faceClip.equals(playingKey) && autoItem == null) { stopAll(); return; }
+            if (playingKey != null || waitingKey != null || autoItem != null || paused) return;
+            v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+            Clip c = new Clip();
+            c.n = "Pokapu"; c.f = faceClip; c.t = texts.get(faceClip);
+            play(c);
+        } });
         LinearLayout.LayoutParams stg = new LinearLayout.LayoutParams(-1, px(132));
         stg.setMargins(px(12), px(6), px(12), 0);
         root.addView(stage, stg);
 
-        // sekmeler
+        // sekmeler, bölümler ve tepkiler; seçim penceresi bunların üstünde açılır (sarma çubuğu açıkta kalır)
+        LinearLayout page = root;
+        FrameLayout lower = new FrameLayout(this);
+        root = col();
+        lower.addView(root, new FrameLayout.LayoutParams(-1, -1));
+        popBox = new FrameLayout(this);
+        popBox.setBackgroundColor(0xB31E2A3A);
+        popBox.setClickable(true);
+        popBox.setElevation(px(12));
+        popBox.setVisibility(View.GONE);
+        lower.addView(popBox, new FrameLayout.LayoutParams(-1, -1));
+        LinearLayout.LayoutParams lwl = new LinearLayout.LayoutParams(-1, 0, 1);
+        page.addView(lower, lwl);
+
         tabBar = row();
         LinearLayout.LayoutParams tbl = new LinearLayout.LayoutParams(-1, -2);
         tbl.setMargins(px(12), px(8), px(12), 0);
@@ -412,7 +473,7 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         dockBox.setPadding(px(10), px(6), px(10), px(8));
         root.addView(dockBox, new LinearLayout.LayoutParams(-1, -2));
 
-        setContentView(root);
+        setContentView(page);
     }
 
     /** Pokapu'nun kendi sesi (0..100). Telefonun ses tuşlarından bağımsızdır, hatırlanır. */
@@ -588,19 +649,6 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
                 for (Clip c : s.items) if (asked.contains(c.f)) done++;
                 TextView prog = text(done + " / " + s.items.length, 14, SOFT, false);
                 head.addView(prog);
-                Button reset = button("Baştan", CARD, TEAL_D);
-                reset.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-                reset.setBackground(ripple(CARD, 16, 1, LINE));
-                reset.setPadding(px(12), 0, px(12), 0);
-                LinearLayout.LayoutParams rl = new LinearLayout.LayoutParams(-2, px(36));
-                rl.leftMargin = px(8);
-                head.addView(reset, rl);
-                reset.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
-                    for (Clip c : s.items) asked.remove(c.f);
-                    nextIdx.put(s, 0);
-                    renderBody();
-                } });
-
                 final int ni = nextIndex(s);
                 Button next;
                 if (ni >= 0) {
@@ -627,7 +675,7 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
 
             int cols = s.cols >= 1 && s.cols <= 4 ? s.cols : s.items.length == 1 ? 1 : s.items.length == 3 ? 3 : 2;
             LinearLayout grid = col();
-            card.addView(grid, lp(-1, -2, 10));
+            card.addView(grid, lp(-1, -2, card.getChildCount() == 0 ? 0 : 10));
             grid(grid, s, s.items, cols, s.c, s.items.length == 1 ? 18 : cols >= 3 ? 15 : 16, bodyBtns, null);
 
             if (!s.seq) addAnswerBox(card, s, false);
@@ -875,6 +923,7 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         }
         if (c.auto != null) { startAuto(c); return; }
         if (mine(c, playingKey) || mine(c, waitingKey)) { stopAll(); return; }
+        paused = false;
         boolean rerender = false;
         if (s.seq && java.util.Arrays.asList(s.items).contains(c)) {
             asked.add(c.f);
@@ -936,6 +985,7 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
 
     void stopAll() {
         cancelAuto();
+        paused = false;
         waitingKey = null;
         player.stop();
         showControls();
@@ -951,20 +1001,18 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
 
     void startProgram(Clip item, Step[] steps, int[] sa, String[] names) {
         stopAll();
-        // programlar da her seferinde biraz farklı olsun
-        steps = steps.clone();
-        for (int i = 0; i < steps.length; i++) if (steps[i].f != null && alts(steps[i].f).length > 0) {
-            Step x = new Step();
-            x.f = pick(steps[i].f);
-            steps[i] = x;
-        }
+        // programlar da her seferinde biraz farklı olsun: söyleyişler ve rastgele bölümler baştan seçilir
+        ArrayList<Step> raw = new ArrayList<Step>();
+        ArrayList<Integer> ra = new ArrayList<Integer>();
+        for (int i = 0; i < steps.length; i++) for (Step x : prep(new Step[]{steps[i]})) { raw.add(x); ra.add(sa[i]); }
+        rawSteps = raw.toArray(new Step[0]);
+        rawAct = ints(ra);
+        picks.clear();
+        progChoose = chooseOn;
+        asked2 = -1;
         autoItem = item;
-        autoSteps = steps;
-        stepAct = sa;
         actNames = names;
-        stepEst = new double[steps.length];
-        totalEst = 0;
-        for (int i = 0; i < steps.length; i++) { stepEst[i] = est(steps[i]); totalEst += stepEst[i]; }
+        build();
         autoIdx = 0;
         final int g = ++autoGen;
         showControls();
@@ -975,19 +1023,142 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         tickH.post(ticker);
     }
 
+    static int[] ints(ArrayList<Integer> a) { int[] r = new int[a.size()]; for (int i = 0; i < r.length; i++) r[i] = a.get(i); return r; }
+
+    /** Adımların bu çalışa özel kopyası: söyleyişler seçilir, rastgele bölümler karıştırılır. */
+    Step[] prep(Step[] in) {
+        ArrayList<Step> r = new ArrayList<Step>();
+        if (in != null) for (Step st : in) {
+            if (st.rnd > 0) {
+                ArrayList<Step[]> all = new ArrayList<Step[]>(java.util.Arrays.asList(st.of));
+                java.util.Collections.shuffle(all, rnd);
+                for (int i = 0; i < Math.min(st.rnd, all.size()); i++) java.util.Collections.addAll(r, prep(all.get(i)));
+                continue;
+            }
+            Step x = new Step();
+            x.f = st.f != null ? pick(st.f) : null;
+            x.sec = st.sec; x.answer = st.answer; x.bg = st.bg; x.sleep = st.sleep;
+            x.opts = st.opts; x.id = st.id; x.ask = st.ask; x.limit = st.limit; x.by = st.by;
+            if (st.of != null) { x.of = new Step[st.of.length][]; for (int i = 0; i < x.of.length; i++) x.of[i] = prep(st.of[i]); }
+            if (st.off != null) x.off = prep(st.off);
+            if (st.opts != null) {
+                if (ownClip != null) x.own = pick(ownClip);
+                if (x.f != null) { x.qs = new Step(); x.qs.f = x.f; }
+                x.cs = new Step();
+                x.cs.opts = x.opts; x.cs.ask = x.ask; x.cs.limit = x.limit; x.cs.off = x.off; x.cs.of = x.of; x.cs.bg = x.bg;
+                x.cs.sec = CHOICE_SEC;
+            }
+            r.add(x);
+        }
+        return r.toArray(new Step[0]);
+    }
+
+    static final float CHOICE_SEC = 6;   // seçim için sayılan süre (yalnızca süre göstergesinde)
+
+    /** Ham programı yapılan seçimlere göre düz adımlara çevirir. Seçilmemiş yer için ilk yol varsayılır. */
+    void build() {
+        ArrayList<Step> out = new ArrayList<Step>();
+        ArrayList<Integer> oa = new ArrayList<Integer>(), op = new ArrayList<Integer>();
+        HashMap<String, Integer> seen = new HashMap<String, Integer>();
+        int[] n = {0};
+        for (int i = 0; i < rawSteps.length; i++) flat(new Step[]{rawSteps[i]}, rawAct[i], out, oa, op, seen, n);
+        autoSteps = out.toArray(new Step[0]);
+        stepAct = ints(oa);
+        stepPick = ints(op);
+        stepEst = new double[autoSteps.length];
+        totalEst = 0;
+        for (int i = 0; i < autoSteps.length; i++) { stepEst[i] = est(autoSteps[i]); totalEst += stepEst[i]; }
+    }
+
+    void flat(Step[] in, int a, ArrayList<Step> out, ArrayList<Integer> oa, ArrayList<Integer> op, HashMap<String, Integer> seen, int[] n) {
+        for (Step st : in) {
+            if (st.plain()) { put(st, a, -1, out, oa, op); continue; }
+            if (st.by != null) {
+                Integer p = seen.get(a + ":" + st.by);
+                flat(st.of[p != null && p >= 0 && p < st.of.length ? p : 0], a, out, oa, op, seen, n);
+                continue;
+            }
+            int k = n[0];
+            if (!progChoose && st.off != null) {          // seçim kapalı oyun: bekler, kendisi sürdürür
+                if (st.qs != null) put(st.qs, a, -1, out, oa, op);
+                if (st.sec > 0) { Step w = st.pauseStep(); put(w, a, -1, out, oa, op); }
+                flat(st.off, a, out, oa, op, seen, n);
+                continue;
+            }
+            n[0]++;
+            if (!progChoose && k >= picks.size()) picks.add(OWN + freePick(st));   // seçim kapalı hikaye: Pokapu seçer
+            if (progChoose) {
+                if (st.qs != null) put(st.qs, a, k, out, oa, op);
+                put(st.cs, a, k, out, oa, op);
+            }
+            int p = k < picks.size() ? picks.get(k) : st.off != null ? SKIP : 0;
+            if (p == SKIP) { flat(st.off, a, out, oa, op, seen, n); continue; }
+            if (p >= OWN) {
+                p -= OWN;
+                if (st.own != null) { Step o = new Step(); o.f = st.own; put(o, a, -1, out, oa, op); }
+            }
+            if (st.id != null) seen.put(a + ":" + st.id, p);
+            flat(st.of[p], a, out, oa, op, seen, n);
+        }
+    }
+
+    static void put(Step st, int a, int k, ArrayList<Step> out, ArrayList<Integer> oa, ArrayList<Integer> op) { out.add(st); oa.add(a); op.add(k); }
+
+    /** Pokapu'nun kendi seçimi: geçen seferkinden farklı bir yol. */
+    int freePick(Step st) {
+        String key = "yol_" + (st.f != null ? st.f : st.id);
+        int last = prefs.getInt(key, -1), p = rnd.nextInt(st.of.length);
+        if (p == last && st.of.length > 1) p = (p + 1 + rnd.nextInt(st.of.length - 1)) % st.of.length;
+        prefs.edit().putInt(key, p).apply();
+        return p;
+    }
+
+    /** Ekrandan (ya da süre dolunca kendiliğinden) seçim yapılır, program o yoldan sürer. */
+    void choose(int p) {
+        if (popAt < 0 || autoItem == null) return;
+        int k = popAt, at = -1;
+        for (int i = 0; i < stepPick.length; i++) if (stepPick[i] == k) at = i;   // seçimin bekleme adımı
+        if (at < 0) return;
+        if (p == OWN) p = OWN + freePick(autoSteps[at]);
+        hidePopup();
+        while (picks.size() > k) picks.remove(picks.size() - 1);
+        picks.add(p);
+        build();
+        goToStep(at + 1, 0);
+        updateProgress();
+    }
+
     double est(Step st) {
         if (st.f == null) return st.sec;
         Double d = durs.get(st.f);
         return (d != null ? d : 2.0) + 0.25;
     }
 
-    static double est(Step[] steps, HashMap<String, Double> durs) {
+    /** Bir etkinliğin yaklaşık süresi: seçimlerde yolların ortalaması alınır. */
+    double est(Step[] steps) {
         double t = 0;
-        for (Step st : steps) {
-            if (st.f == null) t += st.sec;
-            else { Double d = durs.get(st.f); t += (d != null ? d : 2.0) + 0.25; }
+        if (steps != null) for (Step st : steps) {
+            if (st.plain()) { t += est(st); continue; }
+            double sum = 0;
+            for (Step[] x : st.of) sum += est(x);
+            double avg = sum / Math.max(1, st.of.length);
+            if (st.rnd > 0) { t += avg * Math.min(st.rnd, st.of.length); continue; }
+            if (st.opts != null) {
+                if (st.f != null) t += est(st);
+                t += !chooseOn && st.off != null ? st.sec : CHOICE_SEC;
+                if (!chooseOn && st.off != null) avg = est(st.off);
+            }
+            t += avg;
         }
         return t;
+    }
+
+    static boolean hasChoice(Step[] steps) {
+        if (steps != null) for (Step st : steps) {
+            if (st.opts != null) return true;
+            if (st.of != null) for (Step[] x : st.of) if (hasChoice(x)) return true;
+        }
+        return false;
     }
 
     static String mmss(double sec) {
@@ -997,7 +1168,10 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
 
     /** Çubuk, bir ses ya da program çalarken görünür. */
     void showControls() {
-        boolean on = playingKey != null || autoItem != null;
+        boolean on = playingKey != null || autoItem != null || paused;
+        pauseBtn.setText(paused ? "▶" : "⏸");
+        pauseBtn.setContentDescription(paused ? "Sürdür" : "Duraklat");
+        pauseBtn.setBackground(ripple(paused ? YELLOW : CARD, 21, 1, LINE));
         ctrlRow.setVisibility(on ? View.VISIBLE : View.GONE);
         subtitle.setMaxLines(on && getResources().getConfiguration().fontScale > 1.1f ? 2 : 3);
         if (autoItem == null) progLabel.setVisibility(View.GONE);
@@ -1007,11 +1181,13 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
     /** Çalanın toplam süresi (sn): program ya da tek cümle. */
     double lengthSec() {
         if (autoItem != null) return totalEst;
+        if (paused) return pauseLen;
         return Math.max(0, player.durationMs() / 1000.0);
     }
 
     /** Şu an neresindeyiz (sn). */
     double positionSec() {
+        if (paused) return pausePos;
         if (autoItem == null || autoSteps == null)
             return playingKey != null && player.ended(playId) ? lengthSec() : Math.max(0, player.positionMs() / 1000.0);
         int cur = autoIdx - 1;
@@ -1033,6 +1209,7 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
             progLabel.setText(actNames.length > 1 ? (a + 1) + "/" + actNames.length + " · " + name : name);
             progLabel.setVisibility(View.VISIBLE);
         }
+        if (popAt >= 0 && popBar != null) popBar.setProgress((int) Math.max(0, Math.min(1000, popEnd > 0 ? 1000 * (popEnd - SystemClock.uptimeMillis()) / popLen : 1000)));
         if (dragging) return;
         double len = lengthSec(), pos = positionSec();
         progTime.setText(mmss(len - pos));
@@ -1046,6 +1223,7 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         double len = lengthSec();
         if (len <= 0) return;
         t = Math.max(0, Math.min(len, t));
+        if (paused) { pausePos = t; updateProgress(); return; }
         if (autoItem == null) {
             if (playingKey != null) player.seekTo(Math.round(t * 1000));
             updateProgress();
@@ -1053,6 +1231,12 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         }
         int k = 0;
         while (k < autoSteps.length - 1 && t >= stepEst[k]) { t -= stepEst[k]; k++; }
+        // henüz yapılmamış seçimin ötesine sarılamaz: soruya gidilir
+        for (int i = 0; i < k; i++) if (stepPick[i] >= picks.size() && stepPick[i] >= 0) {
+            if (popAt == stepPick[i]) return;   // zaten soruyor
+            k = i; t = 0;
+            break;
+        }
         if (k == autoIdx - 1 && autoSteps[k].f != null && autoClipKey != null && player.positionMs() >= 0) {
             player.seekTo(Math.round(t * 1000));   // aynı cümlenin içinde
             if (bg.playing() != null) bg.stop(200);
@@ -1066,9 +1250,11 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         final int g = ++autoGen;
         autoH.removeCallbacksAndMessages(null);
         if (waiter != null) { waiter.cancel(); waiter = null; }
+        if (k >= autoSteps.length || stepPick[k] < 0 || stepPick[k] != popAt) hidePopup();
         autoClipKey = null;
         waitingKey = null;
         player.stop();
+        if (k >= autoSteps.length) { autoIdx = k; runStep(g); return; }
         endSleepScreen();
         String want = null;   // beklemeye sarıldıysa sahnenin ortam sesi de gelsin
         if (autoSteps[k].f == null && !autoSteps[k].sleep)
@@ -1083,6 +1269,11 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
     void runStep(final int g) {
         if (g != autoGen || autoItem == null) return;
         if (autoIdx >= autoSteps.length) { cancelAuto(); showControls(); highlight(); return; }
+        int ord = stepPick[autoIdx];
+        if (ord >= 0 && picks.size() > ord) {   // geri sarıldı: bu seçim (ve sonrakiler) yeniden sorulur
+            while (picks.size() > ord) picks.remove(picks.size() - 1);
+            build();
+        }
         Step st = autoSteps[autoIdx++];
         final double skipSec = stepOff;
         stepOff = 0;
@@ -1106,9 +1297,11 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
             }
             autoClipKey = st.f;
             play(c, Math.round(skipSec * 1000));
+            if (ord >= 0) showPopup(ord, autoSteps[autoIdx], c.t);   // soru sorulurken de seçilebilsin
             return;
         }
         face.setTalking(false);
+        if (st.opts != null) { waitChoice(st, ord, g); return; }
         long ms = Math.max(0, Math.round((st.sec - skipSec) * 1000));
         if (st.answer && listenOn && micGranted()) {
             subtitle.setTextColor(TEAL_D);
@@ -1136,8 +1329,125 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         }
     }
 
+    /** Seçim beklenir. Seçilmezse soru bir kez yinelenir, sonra Pokapu seçer (oyunda: cevabı söyleyip sürer). */
+    void waitChoice(final Step st, final int ord, final int g) {
+        showPopup(ord, st, null);
+        subtitle.setTextColor(TEAL_D);
+        subtitle.setText("🙋 Sıra Yusuf'ta… Dediğini ekrandan seçin.");
+        popLen = Math.round((st.limit > 0 ? st.limit : 25) * 1000);
+        popEnd = SystemClock.uptimeMillis() + popLen;
+        final int q = autoIdx - 2;
+        final boolean again = st.off == null && q >= 0 && stepPick[q] == ord && asked2 != ord;
+        autoH.postDelayed(new Runnable() { @Override public void run() {
+            if (g != autoGen || popAt != ord) return;
+            if (again) { asked2 = ord; popEnd = 0; goToStep(q, 0); }
+            else choose(st.off != null ? SKIP : OWN);
+        } }, popLen);
+    }
+
+    long popLen = 1;
+
+    void showPopup(int ord, final Step st, String question) {
+        if (popAt == ord) return;
+        popAt = ord;
+        popEnd = 0;
+        popBox.removeAllViews();
+        LinearLayout card = col();
+        card.setBackground(round(CARD, 26, 0, 0));
+        card.setPadding(px(16), px(14), px(16), px(12));
+        TextView h = text(st.ask != null && st.ask.length() > 0 ? st.ask : "🙋 Yusuf hangisini seçti?", 20, INK, true);
+        h.setGravity(Gravity.CENTER);
+        card.addView(h, new LinearLayout.LayoutParams(-1, -2));
+        int n = st.opts.length, cols = n >= 4 ? 2 : 1;
+        LinearLayout r = null;
+        int[] colors = {0xFFFFE9A8, 0xFFCFE8FF, 0xFFC9F0D8, 0xFFFFD9E8, 0xFFE3E0FF, 0xFFFFD6A8};
+        for (int i = 0; i < n; i++) {
+            final int p = i;
+            if (i % cols == 0) { r = row(); r.setGravity(Gravity.FILL_VERTICAL); card.addView(r, lp(-1, -2, 10)); }
+            int cc = st.opts[i].startsWith("✅") ? YES : st.opts[i].startsWith("❌") ? NO : colors[i % colors.length];
+            Button b = button(st.opts[i], cc, INK);
+            b.setTypeface(Typeface.DEFAULT_BOLD);
+            fitWords(b, cols == 1 ? 22 : 18, (screenW() - px(64) - px(10) * (cols - 1)) / (float) cols - px(16));
+            b.setGravity(Gravity.CENTER);
+            b.setMinHeight(px(68)); b.setMinimumHeight(px(68));
+            b.setBackground(ripple(cc, 20, 0, 0));
+            b.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+                v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+                choose(p);
+            } });
+            LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1);
+            if (i % cols != 0) l.leftMargin = px(10);
+            r.addView(b, l);
+        }
+        popBar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        popBar.setMax(1000);
+        popBar.setProgress(1000);
+        popBar.setProgressTintList(ColorStateList.valueOf(TEAL));
+        card.addView(popBar, lp(-1, px(8), 12));
+        Button own = button(st.off != null ? "⏭ Seçmeden devam et" : "🎲 Pokapu seçsin", STAGE, TEAL_D);
+        own.setTypeface(Typeface.DEFAULT_BOLD);
+        own.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
+        own.setBackground(ripple(STAGE, 18, 0, 0));
+        own.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) {
+            v.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY);
+            choose(st.off != null ? SKIP : OWN);
+        } });
+        card.addView(own, lp(-1, px(48), 8));
+        ScrollView sv = new ScrollView(this);   // çok küçük ekranda da hepsine ulaşılsın
+        sv.addView(card, new FrameLayout.LayoutParams(-1, -2));
+        FrameLayout.LayoutParams l = new FrameLayout.LayoutParams(-1, -2, Gravity.CENTER);
+        l.setMargins(px(16), px(8), px(16), px(8));
+        popBox.addView(sv, l);
+        popBox.setVisibility(View.VISIBLE);
+    }
+
+    void hidePopup() {
+        popAt = -1;
+        popEnd = 0;
+        popBar = null;
+        if (popBox != null) { popBox.removeAllViews(); popBox.setVisibility(View.GONE); }
+    }
+
+    /* ================= duraklat / sürdür ================= */
+
+    void pause() {
+        if (paused || (playingKey == null && waitingKey == null && autoItem == null)) return;
+        double pos = positionSec(), len = lengthSec();
+        if (autoItem != null) {
+            autoGen++;
+            autoH.removeCallbacksAndMessages(null);
+            if (waiter != null) { waiter.cancel(); waiter = null; }
+            autoClipKey = null;
+            hidePopup();
+            if (bg.playing() != null) bg.stop(250);
+            endSleepScreen();
+        } else if (curClip == null) return;
+        pausePos = pos;
+        pauseLen = len;
+        paused = true;
+        waitingKey = null;
+        player.stop();
+        face.setTalking(false);
+        showControls();
+        updateProgress();
+    }
+
+    void resume() {
+        if (!paused) return;
+        paused = false;
+        if (autoItem != null) {
+            seekToSec(pausePos);
+            tickH.removeCallbacks(ticker);
+            tickH.post(ticker);
+        } else if (curClip != null) play(curClip, Math.round(pausePos * 1000));
+        showControls();
+        updateProgress();
+    }
+
     void cancelAuto() {
         autoGen++;
+        paused = false;
+        hidePopup();
         autoH.removeCallbacksAndMessages(null);
         if (waiter != null) { waiter.cancel(); waiter = null; }
         if (bg != null && bg.playing() != null) bg.stop(400);
@@ -1490,26 +1800,58 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         renderBody();
     }
 
+    /** "Yusuf seçsin" anahtarı: kapalıyken hikayelerin yolunu Pokapu seçer, oyunlar kendiliğinden akar. */
+    void setChoose(boolean on) {
+        chooseOn = on;
+        prefs.edit().putBoolean("secim", on).apply();
+        for (Act a : acts) a.est = est(a.steps);
+        renderBody();
+    }
+
+    boolean choiceHere() {
+        ArrayList<String> gs = tabGroups();
+        String grp = curGroup(gs);
+        if (curTab == flowTab && G_FLOW.equals(grp)) return true;
+        for (Section s : sections) if (visible(s, grp)) for (Clip c : s.items) if (hasChoice(c.auto)) return true;
+        return false;
+    }
+
+    /** Program anahtarları: “Pokapu dinlesin” ve (seçimli içerik varsa) yanında “Yusuf seçsin”. */
     View listenCard() {
-        LinearLayout card = col();
-        card.setBackground(round(listenOn ? 0xFFE3F6F3 : CARD, 22, listenOn ? 2 : 1, listenOn ? TEAL : LINE));
-        card.setPadding(px(14), px(4), px(10), px(4));
         LinearLayout r = row();
-        r.setMinimumHeight(px(40));
-        LinearLayout tx = col();
-        tx.addView(text("👂 Pokapu dinlesin", 15, INK, true));
-        tx.addView(text(listenOn ? "Yusuf'un cevabı bitince devam eder" : "Sorudan sonra birkaç saniye bekler", 12, SOFT, false));
-        r.addView(tx, new LinearLayout.LayoutParams(0, -2, 1));
+        r.setGravity(Gravity.FILL_VERTICAL);
+        r.addView(toggle("👂 Pokapu dinlesin", listenOn, new CompoundButton.OnCheckedChangeListener() {
+            @Override public void onCheckedChanged(CompoundButton b, boolean c) {
+                setListen(c);
+                if (listenOn == c) toast(c ? "Pokapu, Yusuf'un cevabı bitince devam eder." : "Pokapu sorudan sonra birkaç saniye bekler.");
+            }
+        }), new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1));
+        if (!choiceHere()) return r;
+        LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1);
+        l.leftMargin = px(6);
+        r.addView(toggle("🙋 Yusuf seçsin", chooseOn, new CompoundButton.OnCheckedChangeListener() {
+            @Override public void onCheckedChanged(CompoundButton b, boolean c) {
+                setChoose(c);
+                toast(autoItem != null && hasChoice(rawSteps) ? "Bir sonraki başlatışta geçerli olacak."
+                        : c ? "Seçim yerinde ekranda seçenekler açılır." : "Seçimleri Pokapu kendisi yapar.");
+            }
+        }), l);
+        return r;
+    }
+
+    View toggle(String label, boolean on, CompoundButton.OnCheckedChangeListener l) {
+        LinearLayout r = row();
+        r.setBackground(round(on ? STAGE : CARD, 18, on ? 2 : 1, on ? TEAL : LINE));
+        r.setPadding(px(10), px(2), px(4), px(2));
+        r.setMinimumHeight(px(46));
+        r.addView(text(label, 13, INK, true), new LinearLayout.LayoutParams(0, -2, 1));
         final Switch sw = new Switch(this);
-        sw.setChecked(listenOn);
-        sw.setContentDescription("Pokapu dinlesin");
-        sw.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override public void onCheckedChanged(CompoundButton b, boolean c) { setListen(c); }
-        });
+        sw.setChecked(on);
+        sw.setContentDescription(label);
+        sw.setOnCheckedChangeListener(l);
         r.addView(sw);
-        card.addView(r);
-        card.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { sw.toggle(); } });
-        return card;
+        r.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { sw.toggle(); } });
+        return r;
     }
 
     File clipFile(String f) {
@@ -1526,6 +1868,8 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
     void play(final Clip c, final long startMs) {
         final String f = c.f;
         if (!f.matches(Updater.NAME_RE)) return;
+        curClip = c;
+        paused = false;
         AudioManager am = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
         if (am != null && am.getStreamVolume(AudioManager.STREAM_MUSIC) == 0) toast("Telefonun medya sesi kapalı. Ses açma tuşuna basın.");
         else if (volume == 0) toast("Pokapu'nun sesi kapalı. Üstteki 🔇 düğmesinden açın.");
@@ -1759,7 +2103,7 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
                 a.id = x.getString("id");
                 a.n = x.getString("n");
                 a.steps = steps(x.getJSONArray("auto"));
-                a.est = est(a.steps, durs);
+                a.est = est(a.steps);
                 acts.add(a);
             }
             HashMap<String, String> hs = new HashMap<String, String>();
@@ -1781,6 +2125,8 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
             }
             sleepCfg = sc;
             flowTab = o.optInt("flowTab", -1);
+            ownClip = o.has("own") ? o.getString("own") : null;
+            faceClip = o.has("face") ? o.getString("face") : null;
             loadFlow(o.optJSONArray("flow"));
             sections.clear();
             sections.addAll(list);
@@ -1850,8 +2196,24 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
             else if (o instanceof Number) { st.sec = ((Number) o).floatValue(); st.answer = true; }
             else if (o instanceof JSONObject) {
                 JSONObject j = (JSONObject) o;
-                st.sec = (float) j.getDouble("p");
                 if (j.has("bg")) st.bg = j.getString("bg");
+                if (j.has("o")) {              // seçim
+                    JSONArray op = j.getJSONArray("o");
+                    st.opts = new String[op.length()];
+                    st.of = new Step[op.length()][];
+                    for (int k = 0; k < st.opts.length; k++) { st.opts[k] = op.getJSONObject(k).getString("n"); st.of[k] = steps(op.getJSONObject(k).getJSONArray("a")); }
+                    if (j.has("off")) st.off = steps(j.getJSONArray("off"));
+                    st.f = j.has("q") ? j.getString("q") : null;
+                    st.id = j.optString("id", null);
+                    st.ask = j.optString("ask", null);
+                    st.sec = (float) j.optDouble("w", 0);
+                    st.limit = (float) j.optDouble("t", 25);
+                } else if (j.has("a")) {       // önceki seçime göre ya da rastgele
+                    JSONArray ar = j.getJSONArray("a");
+                    st.of = new Step[ar.length()][];
+                    for (int k = 0; k < st.of.length; k++) st.of[k] = steps(ar.getJSONArray(k));
+                    if (j.has("by")) st.by = j.getString("by"); else st.rnd = j.getInt("rnd");
+                } else st.sec = (float) j.getDouble("p");
             }
             else throw new Exception("geçersiz adım");
             r[i] = st;
@@ -1884,11 +2246,13 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         }
         for (Section s : all) for (Clip c : s.items) {
             need.add(c.f);
-            if (c.then != null) for (Clip t : c.then) need.add(t.f);
+            if (c.then != null) for (Clip t : c.then) { need.add(t.f); if (t.auto != null) addSteps(need, t.auto); }
             if (c.auto != null) addSteps(need, c.auto);
         }
         for (Act a : acts) addSteps(need, a.steps);
         for (String[] v : altMap.values()) java.util.Collections.addAll(need, v);
+        if (ownClip != null) need.add(ownClip);
+        if (faceClip != null) need.add(faceClip);
         if (sleepCfg != null) {
             if (sleepCfg.intro != null) need.add(sleepCfg.intro);
             for (String f : sleepCfg.files) need.add(f);
@@ -1924,6 +2288,8 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         for (Step st : steps) {
             if (st.f != null) need.add(st.f);
             if (st.bg != null && st.bg.length() > 0) need.add(st.bg);
+            if (st.of != null) for (Step[] x : st.of) addSteps(need, x);
+            if (st.off != null) addSteps(need, st.off);
         }
     }
 

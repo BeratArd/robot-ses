@@ -1,0 +1,244 @@
+{
+ "id": "hazine",
+ "baslik": "🗺️ Hazine haritası",
+ "auto": [
+  "hk_hazine_0_1",
+  "hk_hazine_0_2",
+  {
+   "q": "hk_hazine_1s1",
+   "id": "yer",
+   "o": [
+    {
+     "n": "🌲 Orman",
+     "a": [
+      "hk_hazine_1a1",
+      "hk_hazine_1a2"
+     ]
+    },
+    {
+     "n": "🏖️ Kumsal",
+     "a": [
+      "hk_hazine_1b1",
+      "hk_hazine_1b2"
+     ]
+    },
+    {
+     "n": "⛄ Karlı tepe",
+     "a": [
+      "hk_hazine_1c1",
+      "hk_hazine_1c2"
+     ]
+    }
+   ],
+   "bg": "bg_kus_sabah_70"
+  },
+  {
+   "p": 0.5
+  },
+  "hk_hazine_2_1",
+  {
+   "q": "hk_hazine_3s1",
+   "id": "dost",
+   "o": [
+    {
+     "n": "🐶 Köpek Boncuk",
+     "a": [
+      "hk_hazine_3a1",
+      "hk_hazine_3a2"
+     ]
+    },
+    {
+     "n": "🐘 Fil Tombik",
+     "a": [
+      "hk_hazine_3b1",
+      "hk_hazine_3b2"
+     ]
+    },
+    {
+     "n": "🐦 Kuş Mavi",
+     "a": [
+      "hk_hazine_3c1",
+      "hk_hazine_3c2"
+     ]
+    }
+   ],
+   "bg": "bg_orman_70"
+  },
+  {
+   "p": 0.5
+  },
+  "hk_hazine_4_1",
+  {
+   "q": "hk_hazine_5s1",
+   "id": "oyun",
+   "o": [
+    {
+     "n": "💃 Dans edelim",
+     "a": [
+      "hk_hazine_5a1",
+      "hk_hazine_5a2"
+     ]
+    },
+    {
+     "n": "👏 Alkış yapalım",
+     "a": [
+      "hk_hazine_5b1",
+      "hk_hazine_5b2"
+     ]
+    },
+    {
+     "n": "🤭 Gıdıklayalım",
+     "a": [
+      "hk_hazine_5c1",
+      "hk_hazine_5c2"
+     ]
+    }
+   ],
+   "bg": "bg_orman_70"
+  },
+  {
+   "p": 0.3
+  },
+  "hk_hazine_6_1",
+  {
+   "by": "dost",
+   "a": [
+    [
+     "hk_hazine_7a1"
+    ],
+    [
+     "hk_hazine_7b1"
+    ],
+    [
+     "hk_hazine_7c1"
+    ]
+   ]
+  },
+  {
+   "p": 0.5
+  },
+  "hk_hazine_8_1"
+ ],
+ "metin": [
+  {
+   "f": "hk_hazine_0_1",
+   "t": "Poka poka puuu! Yusuf, bak ne buldum! Bir harita! Üstünde kocaman bir yıldız var. Yıldızın olduğu yerde bir hazine saklı!"
+  },
+  {
+   "f": "hk_hazine_0_2",
+   "t": "Ama hazine sandığı kapalı. Açmak için önce altın anahtarı bulmamız lazım."
+  },
+  {
+   "f": "hk_hazine_1s1",
+   "t": "Anahtarı nerede arayalım Yusuf? Ormanda mı, kumsalda mı, karlı tepede mi?"
+  },
+  {
+   "f": "hk_hazine_1a1",
+   "t": "Ormana geldik! Kocaman ağaçlar, yemyeşil yapraklar! Yapraklara basınca hışır hışır ses çıkıyor. Hadi sen de bas Yusuf!"
+  },
+  {
+   "f": "hk_hazine_1a2",
+   "t": "Eğilip bir yaprağın altına baktık. Bir uğur böceği! Sırtında da bir şey parlıyor… Altın anahtar! Teşekkürler uğur böceği!"
+  },
+  {
+   "f": "hk_hazine_1b1",
+   "t": "Kumsala geldik! Dalgalar gelip gidiyor: Fışşş, fışşş! Hadi kumu kazalım Yusuf! Kaz, kaz, kaz!"
+  },
+  {
+   "f": "hk_hazine_1b2",
+   "t": "Kumun içinden bir yengeç çıktı! Yan yan yürüyor! Kıskacında da bir şey parlıyor… Altın anahtar! Teşekkürler yengeç!"
+  },
+  {
+   "f": "hk_hazine_1c1",
+   "t": "Karlı tepeye geldik! Her yer bembeyaz! Kırt, kırt, kırt! Hadi kocaman adımlarla yürüyelim Yusuf!"
+  },
+  {
+   "f": "hk_hazine_1c2",
+   "t": "Tepede bir kardan adam duruyor. Havuç burnunun ucunda bir şey parlıyor… Altın anahtar! Teşekkürler kardan adam!"
+  },
+  {
+   "f": "hk_hazine_2_1",
+   "t": "Anahtarı bulduk! Şimdi sandığı bulalım. Ama yol çok uzun, bize bir yardımcı lazım."
+  },
+  {
+   "f": "hk_hazine_3s1",
+   "t": "Kim bize yardım etsin Yusuf? Köpek Boncuk mu, fil Tombik mi, yoksa minik kuş Mavi mi?"
+  },
+  {
+   "f": "hk_hazine_3a1",
+   "t": "Hav hav! Köpek Boncuk geldi! Boncuk'un burnu çok iyi koku alır. Hadi sen de kokla Yusuf: Snif, snif, snif!"
+  },
+  {
+   "f": "hk_hazine_3a2",
+   "t": "Boncuk kokladı, kokladı ve bir ağacın dibinde durdu. Patileriyle kazdı. Aaa, bir sandık!"
+  },
+  {
+   "f": "hk_hazine_3b1",
+   "t": "Fil Tombik geldi! Tombik çok güçlüdür. Hadi sen de fil gibi yürü Yusuf: Güm, güm, güm!"
+  },
+  {
+   "f": "hk_hazine_3b2",
+   "t": "Yolda kocaman bir taş vardı. Tombik hortumuyla itti: Hoooop! Taş yuvarlandı, arkasından ne çıktı? Bir sandık!"
+  },
+  {
+   "f": "hk_hazine_3c1",
+   "t": "Cik cik! Minik kuş Mavi geldi! Mavi yukarıdan her yeri görür. Hadi sen de kanat çırp Yusuf: Pır, pır, pır!"
+  },
+  {
+   "f": "hk_hazine_3c2",
+   "t": "Mavi gökyüzüne uçtu, etrafa baktı. Cik cik, buldum, burada! dedi. Çiçeklerin arasında bir sandık var!"
+  },
+  {
+   "f": "hk_hazine_4_1",
+   "t": "İşte hazine sandığı! Anahtarı taktık… Tık! Ama kapağı açılmadı. Üstünde bir yazı var: Beni eğlendirin, açılayım!"
+  },
+  {
+   "f": "hk_hazine_5s1",
+   "t": "Sandığı nasıl eğlendirelim Yusuf? Dans mı edelim, alkış mı yapalım, yoksa gıdıklayalım mı?"
+  },
+  {
+   "f": "hk_hazine_5a1",
+   "t": "Hadi dans edelim! Sağa sallan, sola sallan, kendi etrafında dön! Poka poka, poka poka!"
+  },
+  {
+   "f": "hk_hazine_5a2",
+   "t": "Sandık da bizimle birlikte sallandı! Hop, hop!"
+  },
+  {
+   "f": "hk_hazine_5b1",
+   "t": "Hadi kocaman bir alkış! Şak, şak, şak! Daha hızlı Yusuf! Şak, şak, şak!"
+  },
+  {
+   "f": "hk_hazine_5b2",
+   "t": "Sandık alkışı duyunca çok sevindi! Kapağı tıkır tıkır oynamaya başladı!"
+  },
+  {
+   "f": "hk_hazine_5c1",
+   "t": "Hadi sandığı gıdıklayalım! Gıdı gıdı gıdı! Parmaklarını oynat Yusuf: Gıdı gıdı gıdı!"
+  },
+  {
+   "f": "hk_hazine_5c2",
+   "t": "Sandık gülmeye başladı! Puku puku puku! Meğer çok gıdıklanıyormuş!"
+  },
+  {
+   "f": "hk_hazine_6_1",
+   "t": "Ve işte… kapağı açıldı! Vay canına!"
+  },
+  {
+   "f": "hk_hazine_7a1",
+   "t": "Sandığın içinde rengârenk toplar var! Bir tanesini Boncuk'a verdik. Boncuk çok sevindi, kuyruğunu salladı!"
+  },
+  {
+   "f": "hk_hazine_7b1",
+   "t": "Sandığın içinde bir sürü kitap var! Tombik en kalın olanını hortumuyla tuttu. Birlikte oturduk, resimlere baktık."
+  },
+  {
+   "f": "hk_hazine_7c1",
+   "t": "Sandığın içinde kocaman bir müzik kutusu var! Mavi de müziğe eşlik etti: Cik cik cik!"
+  },
+  {
+   "f": "hk_hazine_8_1",
+   "t": "Biliyor musun Yusuf, bugün bulduğumuz en güzel hazine ne? Yeni bir arkadaş! Haritada daha gidilmemiş yerler var. Bir dahaki sefere başka yol seçelim! Poka poka puuu!"
+  }
+ ]
+}

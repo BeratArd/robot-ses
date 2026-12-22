@@ -77,3 +77,12 @@ Oyunlar da aynı biçimle yazılabilir (`sesne.txt`, `hareket.txt`): bunları `-
 Bütün efektler `efektler/` klasöründedir. Listesi, kaynakları ve süreleri `efektler/kutuphane.json` dosyasındadır, tablosu da `efektler/BENIOKU.md` dosyasında. Hepsi Freesound'dan seçilmiş **CC0 (kamu malı)** kayıtlardır. Seçilirken bir ses-tanıma modeliyle (CLAP) içerik doğrulandı, gürültü ve bant genişliği ölçüldü. Sonra en iyi bölüm kesildi, temizlendi ve seviyesi eşitlendi.
 
 Yeni bir efekt gerekirse kütüphaneye eklenir, adı `fx_...` (tek efekt) ya da `amb_...` (ortam) olur.
+
+## Seçmeli hikaye ve cümle kutusu
+
+Başlığında `tur: secmeli` ya da `tur: kutu` olan dosyalar `tools/secmeli.py` ile seslendirilir; biçimleri o dosyanın başında yazılıdır.
+Örnek: `parti.txt` (seçmeli), `bilmece.txt` (kutu). Sonra:
+
+```
+python3 tools/etkilesim.py && python3 tools/icerik.py --surum
+```

@@ -1,0 +1,47 @@
+{
+ "id": "teker",
+ "baslik": "🎵 Tekerlemeler",
+ "auto": null,
+ "metin": [
+  {
+   "f": "hk_teker_basla",
+   "t": "Tekerleme zamanı! Önce ben söyleyeyim, sonra birlikte söyleyelim Yusuf! Poka poka puuu!"
+  },
+  {
+   "f": "hk_teker_birlikte",
+   "t": "Şimdi birlikte! Hazır mısın?"
+  },
+  {
+   "f": "hk_teker_birlikte2",
+   "t": "Çok güzel! Hadi bir de sen söyle, ben dinleyeyim!"
+  },
+  {
+   "f": "hk_teker_portakal",
+   "t": "Portakalı soydum, baş ucuma koydum. Ben bir yalan uydurdum, duma duma dum!"
+  },
+  {
+   "f": "hk_teker_leylek",
+   "t": "Leylek leylek havada, yumurtası tavada! Lak lak lak!"
+  },
+  {
+   "f": "hk_teker_kutu",
+   "t": "Kutu kutu pense, elmamı yerse, arkadaşım Yusuf, arkasını dönse!"
+  },
+  {
+   "f": "hk_teker_piti",
+   "t": "O piti piti, karamela sepeti! Terazi lastik, jimnastik!"
+  },
+  {
+   "f": "hk_teker_kus",
+   "t": "Bir, iki, üç, hadi kuşum uç! Dört, beş, altı, güneş dağa battı! Yedi, sekiz, dokuz, hepimiz mutluyuz!"
+  },
+  {
+   "f": "hk_teker_tip",
+   "t": "Tıp tıp tıp, yağmur damlası! Hop hop hop, kurbağa yavrusu! Poka poka puuu, Pokapu'nun şarkısı!"
+  },
+  {
+   "f": "hk_teker_bitti",
+   "t": "Tekerlemeler bitti! Dilimiz ne güzel döndü! Puku puku puku!"
+  }
+ ]
+}

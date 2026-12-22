@@ -1,0 +1,17 @@
+id: sec
+baslik: (Pokapu seçiyor; ne oynayalım)
+tur: kutu
+
+ben1: Hımmm… Bu sefer ben seçeyim! Dıt dıt dıt… {fx_ding %70} Buldum!
+ben2: Şimdi seçme sırası bende! Hımmm, hangisi olsun? {fx_ding %70} Tamam, seçtim!
+ben3: Düşünüyorum, düşünüyorum… {fx_ding %70} Aaa, buldum!
+ben4: Bir, iki, üç, seçimi yaptım! {fx_ding %70} Hazır mısın Yusuf?
+oyun: {fx_ksilofon >} Poka poka puuu! Oyun zamanı! Ne oynayalım Yusuf? Hayvanları mı bilelim, zıplayıp hareket mi edelim, yoksa evde bir şeyler mi arayalım?
+hayvan: Hayvan oyununu seçtik! Ben bir hayvanı taklit edeceğim, sen bileceksin!
+hareket: Hareket oyununu seçtik! Hadi ayağa kalk! Ben ne dersem onu yap!
+bul: Bul getir oyununu seçtik! Hazır ol, etrafına iyi bak!
+daha: Çok eğlendik! Bir oyun daha oynayalım mı? Bilmece mi, tekerleme mi, yoksa sakin sakin dinlenelim mi?
+bilmece: Bilmece oyununu seçtik! Kulaklarını aç Yusuf!
+tekerleme: Tekerlemeyi seçtik! Dilimiz hazır mı? Lay lay lay!
+dinlen: Dinlenmeyi seçtik. Yere otur, derin bir nefes al… ve ver… Oh, ne güzel!
+son: Seninle oynamak çok güzeldi Yusuf! Puku puku puku!

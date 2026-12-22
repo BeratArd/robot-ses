@@ -1,0 +1,14 @@
+id: teker
+baslik: 🎵 Tekerlemeler
+tur: kutu
+
+basla: Tekerleme zamanı! Önce ben söyleyeyim, sonra birlikte söyleyelim Yusuf! Poka poka puuu!
+birlikte: Şimdi birlikte! Hazır mısın?
+birlikte2: Çok güzel! Hadi bir de sen söyle, ben dinleyeyim!
+portakal: Portakalı soydum, baş ucuma koydum. Ben bir yalan uydurdum, duma duma dum!
+leylek: Leylek leylek havada, yumurtası tavada! Lak lak lak!
+kutu: Kutu kutu pense, elmamı yerse, arkadaşım Yusuf, arkasını dönse!
+piti: O piti piti, karamela sepeti! Terazi lastik, jimnastik!
+kus: Bir, iki, üç, hadi kuşum uç! Dört, beş, altı, güneş dağa battı! Yedi, sekiz, dokuz, hepimiz mutluyuz!
+tip: Tıp tıp tıp, yağmur damlası! Hop hop hop, kurbağa yavrusu! Poka poka puuu, Pokapu'nun şarkısı!
+bitti: Tekerlemeler bitti! Dilimiz ne güzel döndü! Puku puku puku!

@@ -1,0 +1,31 @@
+id: bilmece
+baslik: ❓ Bilmeceler
+tur: kutu
+
+# AD: bilmece, AD_ip: ipucu, AD_c: cevap
+basla: {fx_ksilofon >} Bilmece zamanı! Ben sana bir şey anlatacağım, sen ne olduğunu bileceksin. Kulaklarını aç Yusuf!
+gunes: Sapsarıdır, sıcacıktır. Sabah gökyüzüne çıkar, bizi ısıtır. Bil bakalım, bu ne?
+gunes_ip: Sana bir ipucu: Gündüz parlar, gece uyumaya gider. Gü, gü, gü…
+gunes_c: Bu, güneş! {fx_parilti %60} Sıcacık, sapsarı güneş!
+balik: Suda yaşar, hiç ıslandım demez. Yüzer yüzer, hiç yorulmaz. Bil bakalım, bu ne?
+balik_ip: Sana bir ipucu: Denizde yaşar, kuyruğunu sallar. {fx_kabarcik %70} Bulup, bulup!
+balik_c: Bu, balık! {fx_kabarcik %60} Hadi balık gibi ağzını aç kapat: Bulup, bulup!
+muz: Sarı bir elbisesi var. Elbisesini soyarsın, ham diye yersin! Bil bakalım, bu ne?
+muz_ip: Sana bir ipucu: Bu bir meyve! Maymunlar onu çok sever!
+muz_c: Bu, muz! {fx_parilti %60} Mmm, tatlı mı tatlı muz!
+semsiye: Yağmur yağınca açılır, başımızı ıslatmaz. Bil bakalım, bu ne?
+semsiye_ip: Sana bir ipucu: Dışarıda yağmur var, şıp şıp şıp! Elimizde ne tutarız?
+semsiye_c: Bu, şemsiye! {fx_pop %70} Hop diye açılır, altında kuru kalırız!
+araba: Dört tekerleği var, yolda gider. Düt düt, der! Bil bakalım, bu ne?
+araba_ip: Sana bir ipucu: Binince kemerimizi takarız. {fx_korna %60} Düt düt!
+araba_c: Bu, araba! {fx_araba_gecis %60 3s} Vınnn, gidiyoruz!
+firca: Sabah akşam ağzımıza girer, dişlerimizi pırıl pırıl yapar. Bil bakalım, bu ne?
+firca_ip: Sana bir ipucu: Üstüne macun süreriz! {fx_dis_fircalama %60 2s}
+firca_c: Bu, diş fırçası! {fx_parilti %60} Dişlerimiz onu çok sever!
+kardan: Bembeyazdır, karda yaşar. Burnu havuçtan, şapkası var! Bil bakalım, bu kim?
+kardan_ip: Sana bir ipucu: Kar yağınca onu biz yaparız. Yuvarla, yuvarla, üst üste koy!
+kardan_c: Bu, kardan adam! {fx_kar_adim %60 2s} Merhaba kardan adam!
+top: Yuvarlaktır, zıplar. Ayağınla vurursun, kaçar gider! Bil bakalım, bu ne?
+top_ip: Sana bir ipucu: Dinle bak! {fx_top %80} Hop, hop, hop!
+top_c: Bu, top! {fx_top %60} Hadi zıpla Yusuf, top gibi!
+bitti: Bilmeceler bitti! {fx_alkis %60} Sen ne çok şey biliyorsun Yusuf! Poka poka puuu!

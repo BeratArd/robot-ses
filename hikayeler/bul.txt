@@ -1,0 +1,30 @@
+id: bul
+baslik: 🔎 Bul getir
+tur: kutu
+
+# AD: cümle → pokapu/hk_bul_AD.ogg. "x" görevin kendisi, "x_ok" Yusuf bulunca.
+basla: {fx_ksilofon >} Yeni oyun! Adı: Bul getir! Ben sana bir şey söyleyeceğim, sen de evde onu bulup getireceksin. Hazır mısın Yusuf? Poka poka puuu!
+kirmizi: Bana kırmızı bir şey bul! {fx_ding %60} Hadi Yusuf, etrafına bak!
+kirmizi_ok: Göster bakalım! Kırmızı! {fx_parilti %60} Elma da kırmızı, itfaiye arabası da kırmızı!
+mavi: Şimdi mavi bir şey arıyoruz! {fx_ding %60} Nerede mavi, nerede mavi?
+mavi_ok: Göster bakalım! Mavi! {fx_parilti %60} Gökyüzü de mavi, deniz de mavi!
+sari: Bana sarı bir şey getirir misin? {fx_ding %60} Hadi bul Yusuf!
+sari_ok: Göster bakalım! Sarı! {fx_parilti %60} Güneş de sarı, muz da sarı!
+yesil: Şimdi yeşil bir şey bulalım! {fx_ding %60} Yeşil, yeşil, neredesin?
+yesil_ok: Göster bakalım! Yeşil! {fx_parilti %60} Yapraklar da yeşil, kurbağa da yeşil! Vırak!
+yuvarlak: Bana yuvarlak bir şey bul! {fx_ding %60} Top gibi yuvarlak!
+yuvarlak_ok: Göster bakalım! Yuvarlak! {fx_top %60} Yuvarlak şeyler yuvarlanır, döner, döner, döner!
+yumusak: Şimdi yumuşacık bir şey getir! {fx_ding %60} Dokununca pofuduk olsun!
+yumusak_ok: Göster bakalım! Oh, yumuşacık! {fx_parilti %60} Hadi ona kocaman sarıl!
+teker: Bana tekerlekli bir şey bul! {fx_ding %60} Dönüp dönüp gitsin!
+teker_ok: Göster bakalım! Tekerlekleri var! {fx_korna %50} Vınnn, düt düt!
+minik: Şimdi minicik bir şey bul! {fx_ding %60} Avucunun içine sığsın!
+minik_ok: Göster bakalım! Ne kadar minik! {fx_parilti %60} Karınca kadar küçücük!
+kitap: Bana bir kitap getirir misin? {fx_ding %60} En sevdiğin kitap olsun!
+kitap_ok: Göster bakalım! Ne güzel bir kitap! {fx_parilti %60} Kapağında ne var, bana anlatır mısın?
+ayak: Ayağımıza ne giyeriz? {fx_ding %60} Hadi onu bul getir Yusuf!
+ayak_ok: Göster bakalım! Ayaklarımız çok sevindi! {fx_ayak_cimen %60 2s} Tıp, tıp, tıp!
+araniyor: Aramaya devam! Odanın içine bak, yatağın üstüne bak, sepetin içine bak!
+araniyor2: Ben de seninle arıyorum! Hımm, belki öbür odadadır?
+gec: Olsun, o iyi saklanmış! Hadi başka bir şey bulalım!
+bitti: {fx_kutlama %70 >} Oyun bitti! Sen harika bir kâşifsin Yusuf! Şimdi bulduklarımızı yerlerine koyalım mı? Puku puku puku!

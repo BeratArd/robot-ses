@@ -320,29 +320,28 @@ def karistir(soz, kel, isr, T, onceki_ortam, ortam, son_bekleme, ilk):
 
 # ---------------------------------------------------------------- ana akış
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("dosya")
-    ap.add_argument("--onizle", help="dinlemek için tek parça mp3 (beklemeler sessizlik olarak)")
-    ap.add_argument("--json", default=os.path.join(KOK, "pokapu.json"))
-    ap.add_argument("--sadece-ses", action="store_true", help="pokapu.json'a dokunma")
-    a = ap.parse_args()
-    bas, govde = oku(a.dosya)
-    hid = bas["id"]; on = bas.get("onek", "hk_" + hid)
+def derle(on, govde, ortam=None, adlar=None, ilk=True, devam=None):
+    """Doğrusal bir parçayı seslendirip karıştırır. Döner: (adımlar, metinler, süreler, önizleme).
+    adlar: çıktıların adları (yoksa {on}_01, _02 …); devam: parçadan sonra ne geliyor (ör. ("bekle", 4))."""
     os.makedirs(SES, exist_ok=True)
-    ortam = Ortam(); onceki = None
+    ortam = ortam or Ortam(); onceki = None
     adimlar, metinler, sureler, onizleme = [], [], {}, []
     soz_no = 0
     yazilan = set()
+    ilk_parca = ilk
     for i, g in enumerate(govde):
         if g[0] == "ortam":
             ortam.ad, ortam.vol = g[1], g[2]; continue
-        if g[0] != "soz": continue
+        if g[0] != "soz":
+            if soz_no == 0:   # parça beklemeyle başlıyor
+                adimlar.append(g[1] if g[0] == "bekle" else {"p": g[1]}); onizleme.append(np.zeros(int(g[1] * SR)))
+            continue
         soz_no += 1
+        cikti = adlar[soz_no - 1] if adlar else f"{on}_{soz_no:02d}"
         _, ses_ad, metin, satir = g
         temiz, kel, isr = parcala(metin)
         if ses_ad is None:
-            ses_ad = f"{on}_s{soz_no:02d}"
+            ses_ad = cikti + "_s" if adlar else f"{on}_s{soz_no:02d}"
             yol = os.path.join(SES, ses_ad + ".ogg")
             imza = os.path.join(SES, ses_ad + ".txt")
             if not os.path.exists(yol) or open(imza, encoding="utf-8").read() != temiz:
@@ -358,11 +357,10 @@ def main():
         for h in govde[i + 1:]:
             if h[0] in ("bekle", "dur"): sonraki = h; break
             if h[0] == "soz": break
-        if sonraki is None and not any(h[0] == "soz" for h in govde[i + 1:]): sonraki = ("son", 0)
-        ilk = soz_no == 1
+        if sonraki is None and not any(h[0] == "soz" for h in govde[i + 1:]): sonraki = devam or ("son", 0)
+        ilk = ilk_parca and soz_no == 1
         y, emilen, bekleme = karistir(yukle(yol), kel, isr, T, onceki, ortam, sonraki, ilk)
         onceki = None if (sonraki and sonraki[0] == "bekle") else ortam.ad   # beklemede ortam susar, sonra yeniden açılır
-        cikti = f"{on}_{soz_no:02d}"
         if not NAME_RE.match(cikti): raise SystemExit(f"ad çok uzun: {cikti}")
         yaz_ogg(y, os.path.join(POK, cikti + ".ogg"))
         sureler[cikti] = round(sure(os.path.join(POK, cikti + ".ogg")), 2)
@@ -383,6 +381,18 @@ def main():
             elif kalan > 0.05:
                 adimlar.append({"p": kalan}); onizleme.append(np.zeros(int(kalan * SR)))
         print(f"{cikti}  {sureler[cikti]:5.1f} sn  {temiz[:50]}", flush=True)
+    return adimlar, metinler, sureler, onizleme
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("dosya")
+    ap.add_argument("--onizle", help="dinlemek için tek parça mp3 (beklemeler sessizlik olarak)")
+    ap.add_argument("--json", default=os.path.join(KOK, "pokapu.json"))
+    ap.add_argument("--sadece-ses", action="store_true", help="pokapu.json'a dokunma")
+    a = ap.parse_args()
+    bas, govde = oku(a.dosya)
+    hid = bas["id"]; on = bas.get("onek", "hk_" + hid)
+    adimlar, metinler, sureler, onizleme = derle(on, govde)
     toplam = sum(sureler[x] + 0.25 if isinstance(x, str) else (x["p"] if isinstance(x, dict) else x) for x in adimlar)
     print(f"toplam ≈ {int(toplam // 60)}:{int(toplam % 60):02d}")
     if a.onizle:

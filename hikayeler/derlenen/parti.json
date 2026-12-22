@@ -1,0 +1,263 @@
+{
+ "id": "parti",
+ "baslik": "🎂 Fındık'ın doğum günü",
+ "auto": [
+  "hk_parti_0_1",
+  "hk_parti_0_2",
+  {
+   "q": "hk_parti_1s1",
+   "id": "hediye",
+   "o": [
+    {
+     "n": "🎈 Kırmızı balon",
+     "a": [
+      "hk_parti_1a1"
+     ]
+    },
+    {
+     "n": "🧣 Sıcacık atkı",
+     "a": [
+      "hk_parti_1b1"
+     ]
+    },
+    {
+     "n": "🏀 Zıp zıp top",
+     "a": [
+      "hk_parti_1c1"
+     ]
+    }
+   ],
+   "bg": "bg_kus_sabah_70"
+  },
+  {
+   "p": 2.0
+  },
+  "hk_parti_2_1",
+  {
+   "q": "hk_parti_3s1",
+   "id": "yol",
+   "o": [
+    {
+     "n": "🚂 Tren",
+     "a": [
+      "hk_parti_3a1",
+      "hk_parti_3a2"
+     ]
+    },
+    {
+     "n": "🚣 Kayık",
+     "a": [
+      "hk_parti_3b1",
+      "hk_parti_3b2"
+     ]
+    },
+    {
+     "n": "🐴 At",
+     "a": [
+      "hk_parti_3c1",
+      "hk_parti_3c2"
+     ]
+    }
+   ],
+   "bg": "bg_kus_sabah_70"
+  },
+  {
+   "p": 2.0
+  },
+  "hk_parti_4_1",
+  {
+   "p": 0,
+   "bg": "bg_orman"
+  },
+  3.0,
+  {
+   "by": "hediye",
+   "a": [
+    [
+     "hk_parti_5a1"
+    ],
+    [
+     "hk_parti_5b1"
+    ],
+    [
+     "hk_parti_5c1"
+    ]
+   ]
+  },
+  {
+   "p": 0.5
+  },
+  "hk_parti_6_1",
+  "hk_parti_6_2",
+  {
+   "q": "hk_parti_7s1",
+   "id": "pasta",
+   "o": [
+    {
+     "n": "🍓 Çilek",
+     "a": [
+      "hk_parti_7a1"
+     ]
+    },
+    {
+     "n": "🍌 Muz",
+     "a": [
+      "hk_parti_7b1"
+     ]
+    },
+    {
+     "n": "🍫 Çikolata",
+     "a": [
+      "hk_parti_7c1"
+     ]
+    }
+   ],
+   "bg": "bg_orman"
+  },
+  {
+   "p": 0.5
+  },
+  "hk_parti_8_1",
+  {
+   "p": 0,
+   "bg": "bg_orman"
+  },
+  3.0,
+  {
+   "by": "hediye",
+   "a": [
+    [
+     "hk_parti_9a1"
+    ],
+    [
+     "hk_parti_9b1"
+    ],
+    [
+     "hk_parti_9c1"
+    ]
+   ]
+  },
+  {
+   "p": 0.5
+  },
+  "hk_parti_10_1"
+ ],
+ "metin": [
+  {
+   "f": "hk_parti_0_1",
+   "t": "Poka poka puuu! Yusuf, bize bir mektup geldi! Bakalım ne yazıyor?"
+  },
+  {
+   "f": "hk_parti_0_2",
+   "t": "Mektupta diyor ki: Bugün benim doğum günüm! Hadi siz de gelin! İmza: Sincap Fındık. Yaşasın, doğum günü partisi!"
+  },
+  {
+   "f": "hk_parti_1s1",
+   "t": "Partiye hediye götürelim Yusuf! Hangisini seçelim? Kırmızı balon mu, sıcacık atkı mı, zıp zıp top mu?"
+  },
+  {
+   "f": "hk_parti_1a1",
+   "t": "Kırmızı balonu aldık! İpini sıkı tut Yusuf, uçup gitmesin! Bak, havada nasıl da sallanıyor!"
+  },
+  {
+   "f": "hk_parti_1b1",
+   "t": "Sıcacık atkıyı aldık! Yumuşacık, sapsarı bir atkı. Boynuna dola bakalım Yusuf! Oh, ne sıcak!"
+  },
+  {
+   "f": "hk_parti_1c1",
+   "t": "Zıp zıp topu aldık! Hop, hop, hop! Bu top yerinde duramıyor! Sen de onun gibi zıpla Yusuf!"
+  },
+  {
+   "f": "hk_parti_2_1",
+   "t": "Şimdi yola çıkalım. Fındık'ın evi, ormanın öbür ucunda."
+  },
+  {
+   "f": "hk_parti_3s1",
+   "t": "Oraya neyle gidelim Yusuf? Trenle mi, kayıkla mı, yoksa atla mı?"
+  },
+  {
+   "f": "hk_parti_3a1",
+   "t": "Trene bindik! Çuf çuf çuf! Hadi Yusuf, kollarınla tekerlek yap: Çuf çuf çuf!"
+  },
+  {
+   "f": "hk_parti_3a2",
+   "t": "Trenin camından inekleri gördük, koyunları gördük. Hepsi bize baktı! El salla Yusuf!"
+  },
+  {
+   "f": "hk_parti_3b1",
+   "t": "Kayığa bindik! Kürekleri çekelim Yusuf: Bir çek, bir daha çek!"
+  },
+  {
+   "f": "hk_parti_3b2",
+   "t": "Suda minik balıklar gördük. Bulup, bulup, bulup! Bir balık zıpladı , bize merhaba dedi! El salla Yusuf!"
+  },
+  {
+   "f": "hk_parti_3c1",
+   "t": "Atın sırtına bindik! Adı Karamel. Dıgıdık, dıgıdık! Sen de at gibi zıpla Yusuf: Dıgıdık, dıgıdık!"
+  },
+  {
+   "f": "hk_parti_3c2",
+   "t": "Karamel çiçeklerin arasından geçti. Mis gibi koktu! Hadi sen de çiçekleri kokla Yusuf: Hımmm!"
+  },
+  {
+   "f": "hk_parti_4_1",
+   "t": "Aaa, bak Yusuf! Yolun kenarında küçük bir ayıcık oturuyor. Adı Ponçik. Hadi Ponçik'e merhaba diyelim!"
+  },
+  {
+   "f": "hk_parti_5a1",
+   "t": "Ponçik balonumuzu gördü ve gülümsedi. Balonun ipini ona da verdik. Birlikte tuttuk, birlikte salladık! Paylaşınca daha eğlenceli!"
+  },
+  {
+   "f": "hk_parti_5b1",
+   "t": "Ponçik biraz üşümüş. Atkımızın bir ucunu ona sardık, bir ucunu kendimize! Oh, hepimiz ısındık! Paylaşmak ne güzel!"
+  },
+  {
+   "f": "hk_parti_5c1",
+   "t": "Ponçik topumuzu gördü ve ayağa kalktı. Topu ona attık , o da bize attı! Birlikte oynamak ne güzel!"
+  },
+  {
+   "f": "hk_parti_6_1",
+   "t": "Ponçik de partiye gelmek istedi. Hadi hep beraber yürüyelim! Tıp, tıp, tıp!"
+  },
+  {
+   "f": "hk_parti_6_2",
+   "t": "Tak tak tak! Kapıyı sincap Fındık açtı. Hoş geldiniz arkadaşlarım! dedi. İçeride kocaman bir pasta var ama üstü bomboş!"
+  },
+  {
+   "f": "hk_parti_7s1",
+   "t": "Pastanın üstüne ne koyalım Yusuf? Çilek mi, muz mu, çikolata mı?"
+  },
+  {
+   "f": "hk_parti_7a1",
+   "t": "Çilekleri dizdik! Kırmızı kırmızı, bir, iki, üç! Pastamız çilekli oldu! Mmm, mis gibi!"
+  },
+  {
+   "f": "hk_parti_7b1",
+   "t": "Muzları dizdik! Sarı sarı, yuvarlak yuvarlak! Pastamız muzlu oldu! Mmm, çok lezzetli!"
+  },
+  {
+   "f": "hk_parti_7c1",
+   "t": "Çikolatayı döktük! Şıııp, her yer çikolata oldu! Ponçik'in burnu bile çikolata oldu! Puku puku puku!"
+  },
+  {
+   "f": "hk_parti_8_1",
+   "t": "Mumu yaktık. Hadi Yusuf, birlikte üfleyelim! Bir, iki, üç… Fuuuuu!"
+  },
+  {
+   "f": "hk_parti_9a1",
+   "t": "Sonra Fındık hediyesini aldı. Kırmızı balon! diye sevindi. Balonu ağacının tepesine bağladı. Artık evini herkes uzaktan görecek!"
+  },
+  {
+   "f": "hk_parti_9b1",
+   "t": "Sonra Fındık hediyesini açtı. Sapsarı bir atkı! diye sevindi. Boynuna doladı, bir daha hiç çıkarmadı. Çok yakıştı!"
+  },
+  {
+   "f": "hk_parti_9c1",
+   "t": "Sonra Fındık hediyesini açtı. Zıp zıp top! diye sevindi. Bütün arkadaşlar bahçede top oynadı!"
+  },
+  {
+   "f": "hk_parti_10_1",
+   "t": "İyi ki doğdun Fındık! Ve iyi ki benim arkadaşımsın Yusuf! Bir dahaki sefere başka şeyler seçelim, bakalım neler olacak? Poka poka puuu!"
+  }
+ ]
+}

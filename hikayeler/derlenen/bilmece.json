@@ -1,0 +1,111 @@
+{
+ "id": "bilmece",
+ "baslik": "❓ Bilmeceler",
+ "auto": null,
+ "metin": [
+  {
+   "f": "hk_bilmece_basla",
+   "t": "Bilmece zamanı! Ben sana bir şey anlatacağım, sen ne olduğunu bileceksin. Kulaklarını aç Yusuf!"
+  },
+  {
+   "f": "hk_bilmece_gunes",
+   "t": "Sapsarıdır, sıcacıktır. Sabah gökyüzüne çıkar, bizi ısıtır. Bil bakalım, bu ne?"
+  },
+  {
+   "f": "hk_bilmece_gunes_ip",
+   "t": "Sana bir ipucu: Gündüz parlar, gece uyumaya gider. Gü, gü, gü…"
+  },
+  {
+   "f": "hk_bilmece_gunes_c",
+   "t": "Bu, güneş! Sıcacık, sapsarı güneş!"
+  },
+  {
+   "f": "hk_bilmece_balik",
+   "t": "Suda yaşar, hiç ıslandım demez. Yüzer yüzer, hiç yorulmaz. Bil bakalım, bu ne?"
+  },
+  {
+   "f": "hk_bilmece_balik_ip",
+   "t": "Sana bir ipucu: Denizde yaşar, kuyruğunu sallar. Bulup, bulup!"
+  },
+  {
+   "f": "hk_bilmece_balik_c",
+   "t": "Bu, balık! Hadi balık gibi ağzını aç kapat: Bulup, bulup!"
+  },
+  {
+   "f": "hk_bilmece_muz",
+   "t": "Sarı bir elbisesi var. Elbisesini soyarsın, ham diye yersin! Bil bakalım, bu ne?"
+  },
+  {
+   "f": "hk_bilmece_muz_ip",
+   "t": "Sana bir ipucu: Bu bir meyve! Maymunlar onu çok sever!"
+  },
+  {
+   "f": "hk_bilmece_muz_c",
+   "t": "Bu, muz! Mmm, tatlı mı tatlı muz!"
+  },
+  {
+   "f": "hk_bilmece_semsiye",
+   "t": "Yağmur yağınca açılır, başımızı ıslatmaz. Bil bakalım, bu ne?"
+  },
+  {
+   "f": "hk_bilmece_semsiye_ip",
+   "t": "Sana bir ipucu: Dışarıda yağmur var, şıp şıp şıp! Elimizde ne tutarız?"
+  },
+  {
+   "f": "hk_bilmece_semsiye_c",
+   "t": "Bu, şemsiye! Hop diye açılır, altında kuru kalırız!"
+  },
+  {
+   "f": "hk_bilmece_araba",
+   "t": "Dört tekerleği var, yolda gider. Düt düt, der! Bil bakalım, bu ne?"
+  },
+  {
+   "f": "hk_bilmece_araba_ip",
+   "t": "Sana bir ipucu: Binince kemerimizi takarız. Düt düt!"
+  },
+  {
+   "f": "hk_bilmece_araba_c",
+   "t": "Bu, araba! Vınnn, gidiyoruz!"
+  },
+  {
+   "f": "hk_bilmece_firca",
+   "t": "Sabah akşam ağzımıza girer, dişlerimizi pırıl pırıl yapar. Bil bakalım, bu ne?"
+  },
+  {
+   "f": "hk_bilmece_firca_ip",
+   "t": "Sana bir ipucu: Üstüne macun süreriz!"
+  },
+  {
+   "f": "hk_bilmece_firca_c",
+   "t": "Bu, diş fırçası! Dişlerimiz onu çok sever!"
+  },
+  {
+   "f": "hk_bilmece_kardan",
+   "t": "Bembeyazdır, karda yaşar. Burnu havuçtan, şapkası var! Bil bakalım, bu kim?"
+  },
+  {
+   "f": "hk_bilmece_kardan_ip",
+   "t": "Sana bir ipucu: Kar yağınca onu biz yaparız. Yuvarla, yuvarla, üst üste koy!"
+  },
+  {
+   "f": "hk_bilmece_kardan_c",
+   "t": "Bu, kardan adam! Merhaba kardan adam!"
+  },
+  {
+   "f": "hk_bilmece_top",
+   "t": "Yuvarlaktır, zıplar. Ayağınla vurursun, kaçar gider! Bil bakalım, bu ne?"
+  },
+  {
+   "f": "hk_bilmece_top_ip",
+   "t": "Sana bir ipucu: Dinle bak! Hop, hop, hop!"
+  },
+  {
+   "f": "hk_bilmece_top_c",
+   "t": "Bu, top! Hadi zıpla Yusuf, top gibi!"
+  },
+  {
+   "f": "hk_bilmece_bitti",
+   "t": "Bilmeceler bitti! Sen ne çok şey biliyorsun Yusuf! Poka poka puuu!"
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+id: yardim
+baslik: 🚒 Yardım ekibi
+tur: secmeli
+
+[ortam: amb_kus_sabah %60]
+> {fx_ding %80 >} {fx_ding %80 >} Poka poka puuu! Yusuf, zil çaldı! Bugün biz yardım ekibiyiz! Birisi yardım isterse hemen gideceğiz!
+~ 0.5
+> Önce şapkalarımızı takalım. Şapkanı tak Yusuf! {fx_pat %60} Kemerimizi bağlayalım! {fx_kemer %80} Tık!
+~ 2
+?? arac: Şimdi aracımızı seçelim. İtfaiye mi olsun, traktör mü, yoksa uçak mı?
+- 🚒 İtfaiye
+> Kıpkırmızı itfaiyeye bindik! {fx_korna %60} Direksiyonu çevir Yusuf: Bir sağa, bir sola! Vınnn!
+- 🚜 Traktör
+> Kocaman tekerlekli traktöre bindik! {fx_traktor %70 4s} Pat pat pat! Hadi birlikte zıplaya zıplaya gidelim Yusuf: Pat pat pat!
+- ✈️ Uçak
+> Uçağa bindik! {fx_ucak %70 4s} Kollarını kocaman aç Yusuf! Vuuuu, bulutların üstünden uçuyoruz!
+..
+~ 3
+> {fx_kapi_zili %60 >} Alo? Burası yardım ekibi! Aaa, üç arkadaşımız bizi bekliyormuş!
+~ 0.3
+?? kim: Önce kime yardım edelim Yusuf? Ağaçtaki kediye mi, yolunu arayan civcivlere mi, yoksa çamurdaki ineğe mi?
+- 🐱 Kedi
+[ortam: amb_orman %60]
+> {fx_kedi %70 >} Miyav! Kedi Pamuk ağaca çıkmış, inmek istiyor. Merdiveni uzatalım! Hadi tırman Yusuf: Bir, iki, üç, dört!
+~ 3
+> Pamuk'u yavaşça kucağımıza aldık. Yumuşacık! {fx_mirlama %80} Mır mır mır! Teşekkür ederim, diyor. Hadi onu nazikçe sev Yusuf.
+- 🐥 Civcivler
+[ortam: amb_ciftlik %60]
+> {fx_civciv %70 >} Cik cik cik! Üç minik civciv, annelerini arıyor. Hadi onları sayalım Yusuf: Bir, iki, üç!
+~ 3
+> Civcivler arkamızda sıraya girdi, birlikte yürüdük. {fx_tavuk %70} Gıt gıt gıdak! İşte anne tavuk! Hepsi annelerinin kanadının altına girdi.
+- 🐮 İnek
+[ortam: amb_ciftlik %60]
+> {fx_inek %70 >} Mööö! İnek Benekli'nin ayağı çamura batmış. Hadi birlikte çekelim Yusuf: Bir, iki, üç, çeeek!
+~ 3
+> {fx_pop %80 >} Hop! Ayağı çıktı! Ama Benekli çamur içinde kalmış! Onu güzelce yıkadık. {fx_su_dokme %70} Şimdi pırıl pırıl oldu!
+..
+~ 0.5
+[ortam: amb_kus_sabah %60]
+> Öteki arkadaşlarımıza da tek tek yardım ettik. Hepsi çok mutlu oldu! {fx_alkis %60} Aferin yardım ekibi!
+~ 0.5
+> Çok çalıştık ve biraz acıktık. Arkadaşlarımız bize teşekkür etmek istiyor.
+~ 0.3
+?? odul: Şimdi ne yapalım Yusuf? Dondurma mı yiyelim, parkta kayalım mı, yoksa hep birlikte müzik mi yapalım?
+- 🍦 Dondurma
+> Dondurmacıya geldik! Çilekli, limonlu, çikolatalı! Hadi yala Yusuf: Yam, yam, yam! Ooo, burnuma da bulaştı! Puku puku puku!
+- 🛝 Park
+> Parka geldik! Kaydırağa çıktık, tepeden aşağı… {fx_kayma} Vuuuu! Bir daha, bir daha! Kollarını kaldır Yusuf!
+- 🥁 Müzik
+> Hadi müzik yapalım! {fx_ksilofon} Ellerinle dizine vur Yusuf: Dum, dum, tak! Dum, dum, tak! Ne güzel bir orkestra olduk!
+..
+~ 3
+<< arac
+-
+> Akşam oldu, itfaiyemize bindik ve eve döndük. İtfaiyemizi güzelce yıkadık, {fx_su_dokme %50} kıpkırmızı parladı. İyi uykular itfaiye!
+-
+> Akşam oldu, traktörümüzle eve döndük. {fx_traktor %50 3s} Pat pat pat! Traktörümüzü ahıra koyduk. İyi uykular traktör!
+-
+> Akşam oldu, uçağımızla eve döndük. Aşağıda bütün evlerin ışıkları yanıyordu, tıpkı yıldızlar gibi! İyi uykular uçak!
+..
+~ 0.5
+> Yardım etmek ne güzel bir şey, değil mi Yusuf? Sen harika bir yardımcısın! Yarın yine zil çalarsa, bu sefer başka bir araç seçelim! Poka poka puuu! {fx_yildiz %60}

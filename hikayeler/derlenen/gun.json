@@ -1,0 +1,239 @@
+{
+ "id": "gun",
+ "baslik": "(Günlük: yeni işler, birlikte yapma, istemiyor, bitti)",
+ "auto": null,
+ "metin": [
+  {
+   "f": "hk_gun_tuvalet",
+   "t": "Çişin geldi mi Yusuf? Hadi tuvalete gidelim, ben kapıda bekliyorum!"
+  },
+  {
+   "f": "hk_gun_tuvalet_2",
+   "t": "Tuvalet zamanı! Tıp tıp tıp, hadi birlikte yürüyelim!"
+  },
+  {
+   "f": "hk_gun_banyo",
+   "t": "Banyo zamanı! Köpükler seni bekliyor Yusuf!"
+  },
+  {
+   "f": "hk_gun_banyo_2",
+   "t": "Hadi şıpır şıpır banyoya! Bugün suda hangi oyuncağın yüzsün?"
+  },
+  {
+   "f": "hk_gun_su",
+   "t": "Ben biraz susadım, ya sen? Hadi bir bardak su içelim Yusuf!"
+  },
+  {
+   "f": "hk_gun_su_2",
+   "t": "Su içince çiçekler büyür, çocuklar da büyür! Hadi lıkır lıkır içelim!"
+  },
+  {
+   "f": "hk_gun_disari",
+   "t": "Dışarı çıkıyoruz! Yaşasın! Ayakkabılarını giyer misin Yusuf?"
+  },
+  {
+   "f": "hk_gun_disari_2",
+   "t": "Hadi dışarı! Bakalım bugün kuşları görecek miyiz?"
+  },
+  {
+   "f": "hk_gun_araba",
+   "t": "Arabaya bindik! Önce kemerimizi takalım: Tık! Şimdi hazırız!"
+  },
+  {
+   "f": "hk_gun_araba_2",
+   "t": "Koltuğuna otur bakalım Yusuf! Kemer tık dedi mi? Vınnn, gidiyoruz!"
+  },
+  {
+   "f": "hk_gun_paylas",
+   "t": "Paylaşmak çok güzel bir şey! Biraz sen oyna, biraz arkadaşın oynasın. Sıra sıra!"
+  },
+  {
+   "f": "hk_gun_paylas_2",
+   "t": "Oyuncağını arkadaşına da gösterir misin Yusuf? Birlikte oynayınca daha eğlenceli!"
+  },
+  {
+   "f": "hk_gun_dis_yok",
+   "t": "Dişlerin diyor ki: Bizi gıdıkla! Fırçayı sen tut, ben sayayım: Bir, iki, üç!"
+  },
+  {
+   "f": "hk_gun_el_yok",
+   "t": "Bak, elinde minik köpükler olacak! Bir tanesini patlatalım mı? Pop!"
+  },
+  {
+   "f": "hk_gun_tuvalet_yok",
+   "t": "Tamam, acelemiz yok. Sen bir dene, olmazsa sonra yine gideriz!"
+  },
+  {
+   "f": "hk_gun_banyo_yok",
+   "t": "Önce sadece ayakların girsin, olur mu? Ayaklar suda balık olsun: Şıp şıp!"
+  },
+  {
+   "f": "hk_gun_yemek_yok",
+   "t": "Sadece bir minik lokma deneyelim mi? Ham! Belki çok seversin!"
+  },
+  {
+   "f": "hk_gun_su_yok",
+   "t": "Bir yudumcuk içelim, kedi gibi! Sonra dudaklarımızı şapırdatalım!"
+  },
+  {
+   "f": "hk_gun_giyin_yok",
+   "t": "Kollar tünelden geçen tren olsun mu? Çuf çuf, elin nerede? İşte çıktı!"
+  },
+  {
+   "f": "hk_gun_disari_yok",
+   "t": "Biraz daha oynamak istiyorsun, anlıyorum. Oyuncağına görüşürüz de, dönünce yine oynarsın!"
+  },
+  {
+   "f": "hk_gun_araba_yok",
+   "t": "Kemer sana sarılmak istiyor! Kemer sarılınca güvende oluruz. Sen mi takarsın, birlikte mi takalım?"
+  },
+  {
+   "f": "hk_gun_oyuncak_yok",
+   "t": "O zaman sadece üç tane toplayalım! Bir, iki, üç, hepsi bu!"
+  },
+  {
+   "f": "hk_gun_paylas_yok",
+   "t": "O senin çok sevdiğin oyuncağın, anlıyorum. Belki başka bir oyuncağını verebilirsin, olur mu?"
+  },
+  {
+   "f": "hk_gun_uyku_yok",
+   "t": "Daha uykun gelmedi mi? O zaman sadece yatağa uzanalım, ben sana sessizce anlatayım."
+  },
+  {
+   "f": "hk_gun_dis_ok",
+   "t": "Vay canına, dişlerin parlıyor! Kocaman gülümse bakalım Yusuf!"
+  },
+  {
+   "f": "hk_gun_el_ok",
+   "t": "Ellerin mis gibi oldu! Çak bir tertemiz beşlik!"
+  },
+  {
+   "f": "hk_gun_tuvalet_ok",
+   "t": "Aferin Yusuf, kendin başardın! Şimdi sifonu çekelim, ellerimizi yıkayalım!"
+  },
+  {
+   "f": "hk_gun_banyo_ok",
+   "t": "Tertemiz, pamuk gibi oldun! Hadi havluya sarıl, sıcacık bir dürüm ol! Puku puku puku!"
+  },
+  {
+   "f": "hk_gun_yemek_ok",
+   "t": "Afiyet olsun Yusuf! Karnın doydu mu? Sofrayı birlikte toplayalım mı?"
+  },
+  {
+   "f": "hk_gun_su_ok",
+   "t": "Oh, mis gibi! Şimdi içinde minik bir dere akıyor! Afiyet olsun!"
+  },
+  {
+   "f": "hk_gun_giyin_ok",
+   "t": "Kendin giyindin! Ne kadar yakıştı sana!"
+  },
+  {
+   "f": "hk_gun_disari_ok",
+   "t": "Ayakkabılar tamam, mont tamam! El ele tutuşalım ve gidelim!"
+  },
+  {
+   "f": "hk_gun_araba_ok",
+   "t": "Kemer takıldı, herkes güvende! Yolda ne göreceğiz bakalım?"
+  },
+  {
+   "f": "hk_gun_oyuncak_ok",
+   "t": "Bütün oyuncaklar evlerine döndü! Teşekkür ederim Yusuf!"
+  },
+  {
+   "f": "hk_gun_paylas_ok",
+   "t": "Çok güzel paylaştın! Arkadaşın çok mutlu oldu, ben de çok mutlu oldum!"
+  },
+  {
+   "f": "hk_gun_uyku_ok",
+   "t": "Yatağına yattın, ne güzel. İyi geceler Yusuf, tatlı rüyalar."
+  },
+  {
+   "f": "hk_gun_dis_b1",
+   "t": "Hadi birlikte fırçalayalım! Fırçaya minicik macun sürelim. Hazır mısın? Başla!"
+  },
+  {
+   "f": "hk_gun_dis_b2",
+   "t": "Önce ön dişler! Yukarı, aşağı, yukarı, aşağı!"
+  },
+  {
+   "f": "hk_gun_dis_b3",
+   "t": "Şimdi arkadaki dişler! Ağzını aslan gibi aç: Aaaa!"
+  },
+  {
+   "f": "hk_gun_dis_b4",
+   "t": "Şimdi öbür taraf! Fırça fırça fırça, az kaldı!"
+  },
+  {
+   "f": "hk_gun_dis_b5",
+   "t": "Dilimizi de fırçalayalım, gıdı gıdı! Şimdi su al, çalkala, tükür!"
+  },
+  {
+   "f": "hk_gun_el_b1",
+   "t": "Hadi birlikte yıkayalım! Önce ellerimizi ıslatalım."
+  },
+  {
+   "f": "hk_gun_el_b2",
+   "t": "Şimdi sabun! Avuçlarını birbirine sür, köpük köpük olsun!"
+  },
+  {
+   "f": "hk_gun_el_b3",
+   "t": "Parmakların arasını da yıkayalım. Baş parmak nerede? İşte burada!"
+  },
+  {
+   "f": "hk_gun_el_b4",
+   "t": "Şimdi durulayalım, ve havluyla kurulayalım!"
+  },
+  {
+   "f": "hk_gun_giyin_b1",
+   "t": "Hadi birlikte giyinelim! Önce kafamız: Cee! Kafan nereden çıktı?"
+  },
+  {
+   "f": "hk_gun_giyin_b2",
+   "t": "Şimdi kollar! Bir kol, hop! Öbür kol, hop!"
+  },
+  {
+   "f": "hk_gun_giyin_b3",
+   "t": "Şimdi pantolon! Bir ayak, bir ayak daha, çek çek çek!"
+  },
+  {
+   "f": "hk_gun_giyin_b4",
+   "t": "En son çoraplar! Parmakların nerede? Çorabın içine saklandılar!"
+  },
+  {
+   "f": "hk_gun_oyuncak_b1",
+   "t": "Toplama yarışı! Ben müzik çalacağım, müzik bitmeden toplayalım. Hazır, başla!"
+  },
+  {
+   "f": "hk_gun_oyuncak_b2",
+   "t": "Devam, devam! Arabalar garaja, bloklar kutuya!"
+  },
+  {
+   "f": "hk_gun_oyuncak_b3",
+   "t": "Az kaldı! Yerde bir tane daha var mı? Hadi onu da bulalım!"
+  },
+  {
+   "f": "hk_gun_banyo_b1",
+   "t": "Hadi suya girelim! Önce ayaklar, sonra popo, cup!"
+  },
+  {
+   "f": "hk_gun_banyo_b2",
+   "t": "Şimdi yıkanalım! Kolları yıka, göbeği yıka, gıdı gıdı!"
+  },
+  {
+   "f": "hk_gun_banyo_b3",
+   "t": "Saçlarımıza köpük yapalım! Gözlerini kapat, tavana bak. Su geliyor, şırrr!"
+  },
+  {
+   "f": "hk_gun_uyku_b1",
+   "t": "Hadi uykuya hazırlanalım. Işığı kısalım, yastığımıza sarılalım."
+  },
+  {
+   "f": "hk_gun_uyku_b2",
+   "t": "Şimdi yavaşça nefes alalım… ve verelim… Bir daha… al… ve ver…"
+  },
+  {
+   "f": "hk_gun_uyku_b3",
+   "t": "Ayaklarımız uyudu. Kollarımız uyudu. Gözlerimiz de yavaş yavaş kapanıyor."
+  }
+ ]
+}

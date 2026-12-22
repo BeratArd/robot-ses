@@ -1,7 +1,7 @@
 {
- "versionCode": 14,
- "versionName": "3.7",
- "apk": "https://raw.githubusercontent.com/BeratArd/robot-ses/main/apk/RobotSes.apk",
- "sha256": "6e34f729c833731a4ef2b51eaf9d80db4bbcdd3d45a12edcd3b23768aa2281a5",
- "notes": "Yeni: 🔊 Pokapu'nun kendi ses ayarı, ⏪ ⏩ ileri geri sarma. Pokapu sık kullandığı cümleleri her seferinde başka türlü söyler (52 yeni ses). Bütün bölümler kaydırmadan görünür. Üzgün, Duygular'ın altında. Görünmeyen düğmeler (Sarılma, Yorgun, Bir yerim acıyor…) düzeltildi."
+  "versionCode": 15,
+  "versionName": "3.8",
+  "apk": "https://raw.githubusercontent.com/BeratArd/robot-ses/main/apk/RobotSes.apk",
+  "sha256": "8fb52a054b6b7f7f43e7c4d8677a81a0641bfc8e5ac1b13b9dbaf28d9e5a85e6",
+  "notes": "• 3 seçmeli hikaye: Fındık'ın doğum günü, Hazine haritası, Yardım ekibi. Seçim yerinde seçenekler ekranda açılır\n• “Yusuf seçsin” kapalıysa yolu Pokapu seçer; oyunlarda da seçim pencereleri\n• Yeni oyunlar: Bul getir, Bilmeceler, Tekerlemeler, Ne oynayalım?\n• Günlük: 12 iş; Birlikte yapalım, İstemiyor ve Bitti düğmeleri\n• Duraklat / sürdür düğmesi\n• Pokapu'nun kafasına dokununca kendini tanıtır"
 }

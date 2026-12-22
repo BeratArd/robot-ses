@@ -1,0 +1,107 @@
+{
+ "id": "bul",
+ "baslik": "🔎 Bul getir",
+ "auto": null,
+ "metin": [
+  {
+   "f": "hk_bul_basla",
+   "t": "Yeni oyun! Adı: Bul getir! Ben sana bir şey söyleyeceğim, sen de evde onu bulup getireceksin. Hazır mısın Yusuf? Poka poka puuu!"
+  },
+  {
+   "f": "hk_bul_kirmizi",
+   "t": "Bana kırmızı bir şey bul! Hadi Yusuf, etrafına bak!"
+  },
+  {
+   "f": "hk_bul_kirmizi_ok",
+   "t": "Göster bakalım! Kırmızı! Elma da kırmızı, itfaiye arabası da kırmızı!"
+  },
+  {
+   "f": "hk_bul_mavi",
+   "t": "Şimdi mavi bir şey arıyoruz! Nerede mavi, nerede mavi?"
+  },
+  {
+   "f": "hk_bul_mavi_ok",
+   "t": "Göster bakalım! Mavi! Gökyüzü de mavi, deniz de mavi!"
+  },
+  {
+   "f": "hk_bul_sari",
+   "t": "Bana sarı bir şey getirir misin? Hadi bul Yusuf!"
+  },
+  {
+   "f": "hk_bul_sari_ok",
+   "t": "Göster bakalım! Sarı! Güneş de sarı, muz da sarı!"
+  },
+  {
+   "f": "hk_bul_yesil",
+   "t": "Şimdi yeşil bir şey bulalım! Yeşil, yeşil, neredesin?"
+  },
+  {
+   "f": "hk_bul_yesil_ok",
+   "t": "Göster bakalım! Yeşil! Yapraklar da yeşil, kurbağa da yeşil! Vırak!"
+  },
+  {
+   "f": "hk_bul_yuvarlak",
+   "t": "Bana yuvarlak bir şey bul! Top gibi yuvarlak!"
+  },
+  {
+   "f": "hk_bul_yuvarlak_ok",
+   "t": "Göster bakalım! Yuvarlak! Yuvarlak şeyler yuvarlanır, döner, döner, döner!"
+  },
+  {
+   "f": "hk_bul_yumusak",
+   "t": "Şimdi yumuşacık bir şey getir! Dokununca pofuduk olsun!"
+  },
+  {
+   "f": "hk_bul_yumusak_ok",
+   "t": "Göster bakalım! Oh, yumuşacık! Hadi ona kocaman sarıl!"
+  },
+  {
+   "f": "hk_bul_teker",
+   "t": "Bana tekerlekli bir şey bul! Dönüp dönüp gitsin!"
+  },
+  {
+   "f": "hk_bul_teker_ok",
+   "t": "Göster bakalım! Tekerlekleri var! Vınnn, düt düt!"
+  },
+  {
+   "f": "hk_bul_minik",
+   "t": "Şimdi minicik bir şey bul! Avucunun içine sığsın!"
+  },
+  {
+   "f": "hk_bul_minik_ok",
+   "t": "Göster bakalım! Ne kadar minik! Karınca kadar küçücük!"
+  },
+  {
+   "f": "hk_bul_kitap",
+   "t": "Bana bir kitap getirir misin? En sevdiğin kitap olsun!"
+  },
+  {
+   "f": "hk_bul_kitap_ok",
+   "t": "Göster bakalım! Ne güzel bir kitap! Kapağında ne var, bana anlatır mısın?"
+  },
+  {
+   "f": "hk_bul_ayak",
+   "t": "Ayağımıza ne giyeriz? Hadi onu bul getir Yusuf!"
+  },
+  {
+   "f": "hk_bul_ayak_ok",
+   "t": "Göster bakalım! Ayaklarımız çok sevindi! Tıp, tıp, tıp!"
+  },
+  {
+   "f": "hk_bul_araniyor",
+   "t": "Aramaya devam! Odanın içine bak, yatağın üstüne bak, sepetin içine bak!"
+  },
+  {
+   "f": "hk_bul_araniyor2",
+   "t": "Ben de seninle arıyorum! Hımm, belki öbür odadadır?"
+  },
+  {
+   "f": "hk_bul_gec",
+   "t": "Olsun, o iyi saklanmış! Hadi başka bir şey bulalım!"
+  },
+  {
+   "f": "hk_bul_bitti",
+   "t": "Oyun bitti! Sen harika bir kâşifsin Yusuf! Şimdi bulduklarımızı yerlerine koyalım mı? Puku puku puku!"
+  }
+ ]
+}
