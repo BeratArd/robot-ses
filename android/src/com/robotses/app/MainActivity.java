@@ -62,11 +62,11 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
 
     /* içerik */
     static final class Clip {
-        String n, f, t, ask; Clip[] then;
+        String n, f, t, ask; Clip[] then; int c;
     }
 
     static final class Section {
-        String h; int c; boolean seq; Clip[] items; int tab = -1;
+        String h, next; int c, cols; boolean seq; Clip[] items; int tab = -1;
     }
 
     static final class Tab {
@@ -349,7 +349,7 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
                 final int ni = nextIndex(s);
                 Button next;
                 if (ni >= 0) {
-                    next = button("▶  Sıradaki soru\n" + s.items[ni].n, TEAL, Color.WHITE);
+                    next = button("▶  " + s.next + "\n" + s.items[ni].n, TEAL, Color.WHITE);
                     next.setOnClickListener(new View.OnClickListener() { @Override public void onClick(View v) { tap(s, s.items[ni], v); } });
                 } else {
                     next = button("✓  Hepsi soruldu · Baştan başla", TEAL, Color.WHITE);
@@ -366,30 +366,38 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
                 next.setPadding(px(12), px(10), px(12), px(10));
                 next.setMinHeight(px(64));
                 card.addView(next, lp(-1, -2, 10));
+                // sıralı bölümde cevap kutusu "Sıradaki" düğmesinin hemen altında
+                addAnswerBox(card, s, true);
             }
 
-            int cols = s.items.length == 1 ? 1 : s.items.length == 3 ? 3 : 2;
+            int cols = s.cols >= 1 && s.cols <= 4 ? s.cols : s.items.length == 1 ? 1 : s.items.length == 3 ? 3 : 2;
             LinearLayout grid = col();
             card.addView(grid, lp(-1, -2, 10));
-            grid(grid, s, s.items, cols, s.c, s.items.length == 1 ? 18 : 16, bodyBtns, null);
+            grid(grid, s, s.items, cols, s.c, s.items.length == 1 ? 18 : cols >= 3 ? 15 : 16, bodyBtns, null);
 
-            for (final Clip c : s.items) {
-                if (c.then == null || !c.f.equals(askOpen)) continue;
-                LinearLayout fb = col();
-                fb.setBackground(round(0xFFF4FBFA, 18, 2, TEAL));
-                fb.setPadding(px(12), px(10), px(12), px(12));
-                TextView q = text(c.ask != null && c.ask.length() > 0 ? c.ask : "Cevabı seç:", 15, INK, true);
-                fb.addView(q);
-                LinearLayout g2 = col();
-                fb.addView(g2, lp(-1, -2, 8));
-                grid(g2, s, c.then, Math.min(3, c.then.length), 0, 17, bodyBtns, null);
-                card.addView(fb, lp(-1, -2, 12));
-            }
+            if (!s.seq) addAnswerBox(card, s, false);
         }
         TextView tip = text("İpucu: Yusuf anlatırken alttaki tepkilere basın; daha fazlası “➕ Daha fazla”da. Çalan düğmeye yeniden basınca susar.", 13, SOFT, false);
         tip.setGravity(Gravity.CENTER);
         body.addView(tip, lp(-1, -2, 16));
         highlight();
+    }
+
+    /** Açık sorunun cevap düğmeleri (ör. Günaydın → Evet / Hayır, hayvan → Bildi / İpucu …). */
+    void addAnswerBox(LinearLayout card, Section s, boolean showName) {
+        for (final Clip c : s.items) {
+            if (c.then == null || !c.f.equals(askOpen)) continue;
+            LinearLayout fb = col();
+            fb.setBackground(round(0xFFF4FBFA, 18, 2, TEAL));
+            fb.setPadding(px(12), px(10), px(12), px(12));
+            String ask = c.ask != null && c.ask.length() > 0 ? c.ask : "Cevabı seç:";
+            fb.addView(text(showName ? c.n + "  ·  " + ask : ask, 15, INK, true));
+            LinearLayout g2 = col();
+            fb.addView(g2, lp(-1, -2, 8));
+            int cols = c.then.length == 4 ? 2 : Math.min(3, c.then.length);
+            grid(g2, s, c.then, cols, 0, 17, bodyBtns, null);
+            card.addView(fb, lp(-1, -2, 12));
+        }
     }
 
     void renderDock() {
@@ -439,7 +447,7 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
                 continue;
             }
             final Clip c = items[i];
-            int bg = color != 0 ? color : (c.f.endsWith("hayir") ? NO : YES);
+            int bg = c.c != 0 ? c.c : color != 0 ? color : (c.f.endsWith("hayir") ? NO : YES);
             boolean done = s.seq && asked.contains(c.f);
             final Button b = button((done ? "✓ " : "") + c.n, bg, INK);
             b.setTag(new int[]{bg});
@@ -738,6 +746,8 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
         s.c = parseColor(o.optString("c", "#FFFFFF"));
         s.seq = o.optBoolean("seq", false);
         s.tab = o.optInt("tab", -1);
+        s.next = o.optString("next", "Sıradaki soru");
+        s.cols = o.optInt("cols", 0);
         s.items = clips(o.getJSONArray("items"));
         return s;
     }
@@ -751,6 +761,7 @@ public final class MainActivity extends Activity implements PokapuPlayer.Listene
             c.f = x.getString("f");
             c.t = x.optString("t", "");
             c.ask = x.optString("ask", "");
+            c.c = x.has("c") ? parseColor(x.getString("c")) : 0;
             JSONArray th = x.optJSONArray("then");
             if (th != null) c.then = clips(th);
             r[i] = c;

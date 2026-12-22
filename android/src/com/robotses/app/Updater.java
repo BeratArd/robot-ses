@@ -115,6 +115,9 @@ public final class Updater {
             JSONObject s = secs.getJSONObject(i);
             str(s.getString("h"), 40);
             color(s);
+            str(s.optString("next", ""), 30);
+            int cols = s.optInt("cols", 0);
+            if (cols < 0 || cols > 4) throw new Exception("geçersiz sütun sayısı");
             if (s.has("tab")) {
                 int t = s.getInt("tab");
                 if (t < 0 || t >= nTabs) throw new Exception("geçersiz sekme");
@@ -159,6 +162,7 @@ public final class Updater {
                     JSONObject y = th.getJSONObject(k);
                     str(y.getString("n"), 40);
                     str(y.optString("t", ""), 1200);
+                    color(y);
                     if (y.has("then")) throw new Exception("iç içe cevap olamaz");
                     if (!y.getString("f").matches(NAME_RE)) throw new Exception("geçersiz ses adı");
                 }

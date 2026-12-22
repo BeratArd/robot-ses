@@ -1,5 +1,5 @@
 {
- "version": 2,
+ "version": 3,
  "sections": [
   {
    "h": "Tanışma",
@@ -196,6 +196,502 @@
      "t": "Uykum geldi… Haaaa…"
     }
    ]
+  },
+  {
+   "h": "Hayvan tahmin",
+   "c": "#FFCF99",
+   "tab": 4,
+   "items": [
+    {
+     "n": "🎬 Oyunu başlat",
+     "f": "pk_oyun_basla",
+     "t": "Hayvan tahmin oyunu başlıyor! Ben bir hayvan sesi yapacağım, sen de hangi hayvan olduğunu bileceksin. Hazır mısın? Poka poka puuu!"
+    },
+    {
+     "n": "🏁 Oyun bitti",
+     "f": "pk_oyun_bitis",
+     "t": "Oyun bitti! Bütün hayvanları tanıdın! Sen bir hayvan uzmanısın Yusuf! Puku puku puku!"
+    }
+   ]
+  },
+  {
+   "h": "Hangi hayvan?",
+   "c": "#FFE0B8",
+   "tab": 4,
+   "seq": true,
+   "next": "Sıradaki hayvan",
+   "cols": 3,
+   "items": [
+    {
+     "n": "🐱 Kedi",
+     "f": "pk_h_kedi_soru",
+     "t": "Miyaaav! Miyaaav! Bil bakalım, ben hangi hayvanım?",
+     "ask": "Yusuf ne dedi?",
+     "then": [
+      {
+       "n": "✅ Bildi",
+       "f": "pk_h_kedi_bildi",
+       "t": "Evet! Ben bir kediyim! Miyav! Aferin Yusuf, bildin!",
+       "c": "#B9F3C9"
+      },
+      {
+       "n": "❌ Yanlış dedi",
+       "f": "pk_oyun_yanlis",
+       "t": "Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!",
+       "c": "#FFD1D1"
+      },
+      {
+       "n": "💡 İpucu",
+       "f": "pk_h_kedi_ipucu",
+       "t": "Sana bir ipucu vereyim: Bıyıkları var, süt içer, mır mır diye uyur. Bir daha dinle: Miyaaav! Miyaaav!",
+       "c": "#FFF1A8"
+      },
+      {
+       "n": "🗣️ Cevabı söyle",
+       "f": "pk_h_kedi_cevap",
+       "t": "Ben bir kediyim! Hadi beraber yapalım: Miyav!",
+       "c": "#CFE8FF"
+      }
+     ]
+    },
+    {
+     "n": "🐶 Köpek",
+     "f": "pk_h_kopek_soru",
+     "t": "Hav hav! Hav hav hav! Bil bakalım, ben hangi hayvanım?",
+     "ask": "Yusuf ne dedi?",
+     "then": [
+      {
+       "n": "✅ Bildi",
+       "f": "pk_h_kopek_bildi",
+       "t": "Evet! Ben bir köpeğim! Hav hav! Aferin Yusuf, bildin!",
+       "c": "#B9F3C9"
+      },
+      {
+       "n": "❌ Yanlış dedi",
+       "f": "pk_oyun_yanlis",
+       "t": "Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!",
+       "c": "#FFD1D1"
+      },
+      {
+       "n": "💡 İpucu",
+       "f": "pk_h_kopek_ipucu",
+       "t": "Sana bir ipucu vereyim: Kuyruğunu sallar, kemik sever. Bir daha dinle: Hav hav! Hav hav hav!",
+       "c": "#FFF1A8"
+      },
+      {
+       "n": "🗣️ Cevabı söyle",
+       "f": "pk_h_kopek_cevap",
+       "t": "Ben bir köpeğim! Hadi beraber yapalım: Hav hav!",
+       "c": "#CFE8FF"
+      }
+     ]
+    },
+    {
+     "n": "🐮 İnek",
+     "f": "pk_h_inek_soru",
+     "t": "Mööö! Mööö! Bil bakalım, ben hangi hayvanım?",
+     "ask": "Yusuf ne dedi?",
+     "then": [
+      {
+       "n": "✅ Bildi",
+       "f": "pk_h_inek_bildi",
+       "t": "Evet! Ben bir ineğim! Mööö! Aferin Yusuf, bildin!",
+       "c": "#B9F3C9"
+      },
+      {
+       "n": "❌ Yanlış dedi",
+       "f": "pk_oyun_yanlis",
+       "t": "Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!",
+       "c": "#FFD1D1"
+      },
+      {
+       "n": "💡 İpucu",
+       "f": "pk_h_inek_ipucu",
+       "t": "Sana bir ipucu vereyim: Bize süt verir, çayırda ot yer. Bir daha dinle: Mööö! Mööö!",
+       "c": "#FFF1A8"
+      },
+      {
+       "n": "🗣️ Cevabı söyle",
+       "f": "pk_h_inek_cevap",
+       "t": "Ben bir ineğim! Hadi beraber yapalım: Mööö!",
+       "c": "#CFE8FF"
+      }
+     ]
+    },
+    {
+     "n": "🦆 Ördek",
+     "f": "pk_h_ordek_soru",
+     "t": "Vak vak vak! Bil bakalım, ben hangi hayvanım?",
+     "ask": "Yusuf ne dedi?",
+     "then": [
+      {
+       "n": "✅ Bildi",
+       "f": "pk_h_ordek_bildi",
+       "t": "Evet! Ben bir ördeğim! Vak vak! Aferin Yusuf, bildin!",
+       "c": "#B9F3C9"
+      },
+      {
+       "n": "❌ Yanlış dedi",
+       "f": "pk_oyun_yanlis",
+       "t": "Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!",
+       "c": "#FFD1D1"
+      },
+      {
+       "n": "💡 İpucu",
+       "f": "pk_h_ordek_ipucu",
+       "t": "Sana bir ipucu vereyim: Gölde yüzer, paytak paytak yürür. Bir daha dinle: Vak vak vak!",
+       "c": "#FFF1A8"
+      },
+      {
+       "n": "🗣️ Cevabı söyle",
+       "f": "pk_h_ordek_cevap",
+       "t": "Ben bir ördeğim! Hadi beraber yapalım: Vak vak!",
+       "c": "#CFE8FF"
+      }
+     ]
+    },
+    {
+     "n": "🐑 Koyun",
+     "f": "pk_h_koyun_soru",
+     "t": "Meee! Meee! Bil bakalım, ben hangi hayvanım?",
+     "ask": "Yusuf ne dedi?",
+     "then": [
+      {
+       "n": "✅ Bildi",
+       "f": "pk_h_koyun_bildi",
+       "t": "Evet! Ben bir koyunum! Meee! Aferin Yusuf, bildin!",
+       "c": "#B9F3C9"
+      },
+      {
+       "n": "❌ Yanlış dedi",
+       "f": "pk_oyun_yanlis",
+       "t": "Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!",
+       "c": "#FFD1D1"
+      },
+      {
+       "n": "💡 İpucu",
+       "f": "pk_h_koyun_ipucu",
+       "t": "Sana bir ipucu vereyim: Üstü pamuk gibi yumuşacık yün. Bir daha dinle: Meee! Meee!",
+       "c": "#FFF1A8"
+      },
+      {
+       "n": "🗣️ Cevabı söyle",
+       "f": "pk_h_koyun_cevap",
+       "t": "Ben bir koyunum! Hadi beraber yapalım: Meee!",
+       "c": "#CFE8FF"
+      }
+     ]
+    },
+    {
+     "n": "🐓 Horoz",
+     "f": "pk_h_horoz_soru",
+     "t": "Ü-ürü-üüü! Ü-ürü-üüü! Bil bakalım, ben hangi hayvanım?",
+     "ask": "Yusuf ne dedi?",
+     "then": [
+      {
+       "n": "✅ Bildi",
+       "f": "pk_h_horoz_bildi",
+       "t": "Evet! Ben bir horozum! Ü-ürü-üüü! Aferin Yusuf, bildin!",
+       "c": "#B9F3C9"
+      },
+      {
+       "n": "❌ Yanlış dedi",
+       "f": "pk_oyun_yanlis",
+       "t": "Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!",
+       "c": "#FFD1D1"
+      },
+      {
+       "n": "💡 İpucu",
+       "f": "pk_h_horoz_ipucu",
+       "t": "Sana bir ipucu vereyim: Sabahları herkesi uyandırır, kırmızı ibiği var. Bir daha dinle: Ü-ürü-üüü! Ü-ürü-üüü!",
+       "c": "#FFF1A8"
+      },
+      {
+       "n": "🗣️ Cevabı söyle",
+       "f": "pk_h_horoz_cevap",
+       "t": "Ben bir horozum! Hadi beraber yapalım: Ü-ürü-üüü!",
+       "c": "#CFE8FF"
+      }
+     ]
+    },
+    {
+     "n": "🐸 Kurbağa",
+     "f": "pk_h_kurbaga_soru",
+     "t": "Vırak vırak! Vırak! Bil bakalım, ben hangi hayvanım?",
+     "ask": "Yusuf ne dedi?",
+     "then": [
+      {
+       "n": "✅ Bildi",
+       "f": "pk_h_kurbaga_bildi",
+       "t": "Evet! Ben bir kurbağayım! Vırak vırak! Aferin Yusuf, bildin!",
+       "c": "#B9F3C9"
+      },
+      {
+       "n": "❌ Yanlış dedi",
+       "f": "pk_oyun_yanlis",
+       "t": "Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!",
+       "c": "#FFD1D1"
+      },
+      {
+       "n": "💡 İpucu",
+       "f": "pk_h_kurbaga_ipucu",
+       "t": "Sana bir ipucu vereyim: Yeşildir, hop hop zıplar, gölde yaşar. Bir daha dinle: Vırak vırak! Vırak!",
+       "c": "#FFF1A8"
+      },
+      {
+       "n": "🗣️ Cevabı söyle",
+       "f": "pk_h_kurbaga_cevap",
+       "t": "Ben bir kurbağayım! Hadi beraber yapalım: Vırak vırak!",
+       "c": "#CFE8FF"
+      }
+     ]
+    },
+    {
+     "n": "🦁 Aslan",
+     "f": "pk_h_aslan_soru",
+     "t": "Rooaar! Rooaar! Ama ben çok sevimliyim! Bil bakalım, ben hangi hayvanım?",
+     "ask": "Yusuf ne dedi?",
+     "then": [
+      {
+       "n": "✅ Bildi",
+       "f": "pk_h_aslan_bildi",
+       "t": "Evet! Ben bir aslanım! Rooaar! Aferin Yusuf, bildin!",
+       "c": "#B9F3C9"
+      },
+      {
+       "n": "❌ Yanlış dedi",
+       "f": "pk_oyun_yanlis",
+       "t": "Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!",
+       "c": "#FFD1D1"
+      },
+      {
+       "n": "💡 İpucu",
+       "f": "pk_h_aslan_ipucu",
+       "t": "Sana bir ipucu vereyim: Ormanın kralıdır, kocaman yelesi var. Bir daha dinle: Rooaar! Rooaar!",
+       "c": "#FFF1A8"
+      },
+      {
+       "n": "🗣️ Cevabı söyle",
+       "f": "pk_h_aslan_cevap",
+       "t": "Ben bir aslanım! Hadi beraber yapalım: Rooaar!",
+       "c": "#CFE8FF"
+      }
+     ]
+    },
+    {
+     "n": "🐥 Civciv",
+     "f": "pk_h_civciv_soru",
+     "t": "Cik cik cik! Cik cik! Bil bakalım, ben hangi hayvanım?",
+     "ask": "Yusuf ne dedi?",
+     "then": [
+      {
+       "n": "✅ Bildi",
+       "f": "pk_h_civciv_bildi",
+       "t": "Evet! Ben bir civcivim! Cik cik! Aferin Yusuf, bildin!",
+       "c": "#B9F3C9"
+      },
+      {
+       "n": "❌ Yanlış dedi",
+       "f": "pk_oyun_yanlis",
+       "t": "Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!",
+       "c": "#FFD1D1"
+      },
+      {
+       "n": "💡 İpucu",
+       "f": "pk_h_civciv_ipucu",
+       "t": "Sana bir ipucu vereyim: Minicik ve sapsarıdır, yumurtadan çıkar. Bir daha dinle: Cik cik cik! Cik cik!",
+       "c": "#FFF1A8"
+      },
+      {
+       "n": "🗣️ Cevabı söyle",
+       "f": "pk_h_civciv_cevap",
+       "t": "Ben bir civcivim! Hadi beraber yapalım: Cik cik!",
+       "c": "#CFE8FF"
+      }
+     ]
+    },
+    {
+     "n": "🐴 At",
+     "f": "pk_h_at_soru",
+     "t": "İhihihiii! Dıgıdık dıgıdık! Bil bakalım, ben hangi hayvanım?",
+     "ask": "Yusuf ne dedi?",
+     "then": [
+      {
+       "n": "✅ Bildi",
+       "f": "pk_h_at_bildi",
+       "t": "Evet! Ben bir atım! İhihihiii! Aferin Yusuf, bildin!",
+       "c": "#B9F3C9"
+      },
+      {
+       "n": "❌ Yanlış dedi",
+       "f": "pk_oyun_yanlis",
+       "t": "Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!",
+       "c": "#FFD1D1"
+      },
+      {
+       "n": "💡 İpucu",
+       "f": "pk_h_at_ipucu",
+       "t": "Sana bir ipucu vereyim: Sırtına binip dıgıdık dıgıdık koşarız. Bir daha dinle: İhihihiii! Dıgıdık dıgıdık!",
+       "c": "#FFF1A8"
+      },
+      {
+       "n": "🗣️ Cevabı söyle",
+       "f": "pk_h_at_cevap",
+       "t": "Ben bir atım! Hadi beraber yapalım: İhihihiii!",
+       "c": "#CFE8FF"
+      }
+     ]
+    },
+    {
+     "n": "🐝 Arı",
+     "f": "pk_h_ari_soru",
+     "t": "Vızzzz! Vızzzz! Bil bakalım, ben hangi hayvanım?",
+     "ask": "Yusuf ne dedi?",
+     "then": [
+      {
+       "n": "✅ Bildi",
+       "f": "pk_h_ari_bildi",
+       "t": "Evet! Ben bir arıyım! Vızzz! Aferin Yusuf, bildin!",
+       "c": "#B9F3C9"
+      },
+      {
+       "n": "❌ Yanlış dedi",
+       "f": "pk_oyun_yanlis",
+       "t": "Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!",
+       "c": "#FFD1D1"
+      },
+      {
+       "n": "💡 İpucu",
+       "f": "pk_h_ari_ipucu",
+       "t": "Sana bir ipucu vereyim: Çiçekten çiçeğe uçar, bal yapar. Bir daha dinle: Vızzzz! Vızzzz!",
+       "c": "#FFF1A8"
+      },
+      {
+       "n": "🗣️ Cevabı söyle",
+       "f": "pk_h_ari_cevap",
+       "t": "Ben bir arıyım! Hadi beraber yapalım: Vızzz!",
+       "c": "#CFE8FF"
+      }
+     ]
+    },
+    {
+     "n": "🦉 Baykuş",
+     "f": "pk_h_baykus_soru",
+     "t": "Hu huuu! Hu huuu! Bil bakalım, ben hangi hayvanım?",
+     "ask": "Yusuf ne dedi?",
+     "then": [
+      {
+       "n": "✅ Bildi",
+       "f": "pk_h_baykus_bildi",
+       "t": "Evet! Ben bir baykuşum! Hu huuu! Aferin Yusuf, bildin!",
+       "c": "#B9F3C9"
+      },
+      {
+       "n": "❌ Yanlış dedi",
+       "f": "pk_oyun_yanlis",
+       "t": "Hımm, bu o değil! Ama çok güzel tahmin. Bir daha dene!",
+       "c": "#FFD1D1"
+      },
+      {
+       "n": "💡 İpucu",
+       "f": "pk_h_baykus_ipucu",
+       "t": "Sana bir ipucu vereyim: Geceleri uyanıktır, kocaman gözleri var. Bir daha dinle: Hu huuu! Hu huuu!",
+       "c": "#FFF1A8"
+      },
+      {
+       "n": "🗣️ Cevabı söyle",
+       "f": "pk_h_baykus_cevap",
+       "t": "Ben bir baykuşum! Hadi beraber yapalım: Hu huuu!",
+       "c": "#CFE8FF"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "h": "Sıra sende",
+   "c": "#D9C8FF",
+   "tab": 4,
+   "items": [
+    {
+     "n": "🔄 Sıra sende!",
+     "f": "pk_oyun_sira",
+     "t": "Şimdi sıra sende! Sen bir hayvan sesi yap, ben bileyim!"
+    },
+    {
+     "n": "🎉 Pokapu bildi",
+     "f": "pk_oyun_pbildi",
+     "t": "Yaşasın, bildim! Poka poka puuu!"
+    }
+   ]
+  },
+  {
+   "h": "Yusuf hangi sesi yaptı?",
+   "c": "#E8DEFF",
+   "tab": 4,
+   "cols": 3,
+   "items": [
+    {
+     "n": "🐱 Kedi",
+     "f": "pk_h_kedi_tahmin",
+     "t": "Hımm… Bu ses… Sen bir kedi misin? Bildim mi?"
+    },
+    {
+     "n": "🐶 Köpek",
+     "f": "pk_h_kopek_tahmin",
+     "t": "Hımm… Bu ses… Sen bir köpek misin? Bildim mi?"
+    },
+    {
+     "n": "🐮 İnek",
+     "f": "pk_h_inek_tahmin",
+     "t": "Hımm… Bu ses… Sen bir inek misin? Bildim mi?"
+    },
+    {
+     "n": "🦆 Ördek",
+     "f": "pk_h_ordek_tahmin",
+     "t": "Hımm… Bu ses… Sen bir ördek misin? Bildim mi?"
+    },
+    {
+     "n": "🐑 Koyun",
+     "f": "pk_h_koyun_tahmin",
+     "t": "Hımm… Bu ses… Sen bir koyun musun? Bildim mi?"
+    },
+    {
+     "n": "🐓 Horoz",
+     "f": "pk_h_horoz_tahmin",
+     "t": "Hımm… Bu ses… Sen bir horoz musun? Bildim mi?"
+    },
+    {
+     "n": "🐸 Kurbağa",
+     "f": "pk_h_kurbaga_tahmin",
+     "t": "Hımm… Bu ses… Sen bir kurbağa mısın? Bildim mi?"
+    },
+    {
+     "n": "🦁 Aslan",
+     "f": "pk_h_aslan_tahmin",
+     "t": "Hımm… Bu ses… Sen bir aslan mısın? Bildim mi?"
+    },
+    {
+     "n": "🐥 Civciv",
+     "f": "pk_h_civciv_tahmin",
+     "t": "Hımm… Bu ses… Sen bir civciv misin? Bildim mi?"
+    },
+    {
+     "n": "🐴 At",
+     "f": "pk_h_at_tahmin",
+     "t": "Hımm… Bu ses… Sen bir at mısın? Bildim mi?"
+    },
+    {
+     "n": "🐝 Arı",
+     "f": "pk_h_ari_tahmin",
+     "t": "Hımm… Bu ses… Sen bir arı mısın? Bildim mi?"
+    },
+    {
+     "n": "🦉 Baykuş",
+     "f": "pk_h_baykus_tahmin",
+     "t": "Hımm… Bu ses… Sen bir baykuş musun? Bildim mi?"
+    }
+   ]
   }
  ],
  "dock": {
@@ -259,6 +755,11 @@
    "h": "Günlük",
    "e": "🪥",
    "c": "#BDE0FE"
+  },
+  {
+   "h": "Oyun",
+   "e": "🎲",
+   "c": "#FFCF99"
   }
  ],
  "more": [
